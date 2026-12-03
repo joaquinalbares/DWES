@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut05-mvc-frameworks/teoria/06-modelo/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>UT5 · EL MODELO - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../css/estilo.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var properdocs_page_name = "UT5 \u00b7 EL MODELO";
+        var properdocs_page_input_path = "ut05-mvc-frameworks/teoria/06-modelo.md";
+        var properdocs_page_url = "/DWES/ut05-mvc-frameworks/teoria/06-modelo/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Desarrollo Web en Entorno Servidor 2026/27
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" title="Escriba el término de búsqueda aquí" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegación">
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://joaquinalbares.github.io/">HOME</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Inicio</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Antes de empezar</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/buenas-practicas/">Buenas prácticas en desarrollo web</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/configuracion-vscode/">Configuración de VS Code para PHP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT1 · ARQUITECTURA Y DESARROLLO WEB</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut01-arquitectura-web/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut01-arquitectura-web/practicas/p01-postman-http/">P01 · Postman y peticiones HTTP (GET/POST)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT2 · SINTAXIS BÁSICA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT3 · SINTAXIS AVANZADA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/guia-resolucion/">Guía de Resolución de ejercicios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/P03-resuelta/">Práctica 03 resuelta</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Ejercicios de Clase</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c01-tabla/">Tabla E-P-S</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/ejemplos-formularios/">Ejemplos de uso de formularios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c03-subida-ficheros/">Subida de Ficheros</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT4 · UT4 · COOKIES, SESIONES Y SEGURIDAD</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Teoría</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../">Presentación</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menú de navegación en móvil">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Desarrollo Web en Entorno Servidor 2026/27</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
+      <li class="breadcrumb-item active">UT5 · EL MODELO</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="ut5-el-modelo">UT5 · EL MODELO</h1>
+<p><em>RA5 – CE b), f) · RA8 – CE g)</em></p>
+<hr />
+<h2 id="14-base-de-datos-modelos-migraciones-y-seeders">14. BASE DE DATOS, MODELOS, MIGRACIONES Y <em>SEEDERS</em></h2>
+<p>El <strong>modelo</strong> es la capa que conoce los datos: dónde están, cómo se leen, cómo se guardan y qué reglas cumplen. En este apartado vas a sustituir el modelo provisional <code>CatalogoLibros</code> (apartado 12.5) por un modelo real que trabaja con MySQL. Verás que el controlador <strong>apenas cambia</strong>: esa es la ventaja de separar capas.</p>
+<div class="admonition note">
+<p class="admonition-title">Qué se ve aquí y qué en la UT6</p>
+<p>Aquí verás lo justo para que tu aplicación guarde datos: conexión, tablas, un modelo y las operaciones básicas. En la <strong>UT6</strong> profundizarás en el constructor de consultas, la paginación, las relaciones entre tablas, las entidades y las transacciones.</p>
+</div>
+<h3 id="141-conectar-con-la-base-de-datos">14.1. Conectar con la base de datos</h3>
+<p>La conexión se configura en el <code>.env</code> (apartado 9.1):</p>
+<div class="highlight"><pre><span></span><code><span class="na">database.default.hostname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">127.0.0.1</span>
+<span class="na">database.default.database</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">ut05_biblioteca</span>
+<span class="na">database.default.username</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">root</span>
+<span class="na">database.default.password</span><span class="w"> </span><span class="o">=</span>
+<span class="na">database.default.DBDriver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">MySQLi</span>
+<span class="na">database.default.port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">3306</span>
+</code></pre></div>
+<p>Crea la base de datos desde Spark (o desde tu cliente de MySQL):</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>spark<span class="w"> </span>db:create<span class="w"> </span>ut05_biblioteca
+</code></pre></div>
+<h3 id="142-migraciones-las-tablas-tambien-se-versionan">14.2. Migraciones: las tablas también se versionan</h3>
+<p>Una <strong>migración</strong> es una clase PHP que describe un cambio en la estructura de la base de datos: crear una tabla, añadir una columna… Tiene dos métodos:</p>
+<ul>
+<li><code>up()</code>: aplica el cambio.</li>
+<li><code>down()</code>: lo deshace.</li>
+</ul>
+<p>¿Por qué no crear la tabla a mano en phpMyAdmin? Porque la migración <strong>va en Git</strong> con el resto del código. Quien clone tu proyecto (tu profesor, un compañero, el servidor de producción) obtiene la misma estructura con un solo comando.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>spark<span class="w"> </span>make:migration<span class="w"> </span>CrearLibros
+</code></pre></div>
+<p>Crea <code>app/Database/Migrations/2026-12-01-083000_CrearLibros.php</code> (la fecha y hora serán las tuyas: así se ordenan las migraciones).</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Database\Migrations</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Database\Migration</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">CrearLibros</span> <span class="k">extends</span> <span class="nx">Migration</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">up</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">forge</span><span class="o">-&gt;</span><span class="na">addField</span><span class="p">([</span>
+            <span class="s1">'id'</span>         <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'type'</span> <span class="o">=&gt;</span> <span class="s1">'INT'</span><span class="p">,</span> <span class="s1">'unsigned'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">,</span> <span class="s1">'auto_increment'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">],</span>
+            <span class="s1">'titulo'</span>     <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'type'</span> <span class="o">=&gt;</span> <span class="s1">'VARCHAR'</span><span class="p">,</span> <span class="s1">'constraint'</span> <span class="o">=&gt;</span> <span class="mi">150</span><span class="p">],</span>
+            <span class="s1">'autor'</span>      <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'type'</span> <span class="o">=&gt;</span> <span class="s1">'VARCHAR'</span><span class="p">,</span> <span class="s1">'constraint'</span> <span class="o">=&gt;</span> <span class="mi">100</span><span class="p">],</span>
+            <span class="s1">'anio'</span>       <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'type'</span> <span class="o">=&gt;</span> <span class="s1">'SMALLINT'</span><span class="p">,</span> <span class="s1">'unsigned'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">,</span> <span class="s1">'null'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">],</span>
+            <span class="s1">'isbn'</span>       <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'type'</span> <span class="o">=&gt;</span> <span class="s1">'VARCHAR'</span><span class="p">,</span> <span class="s1">'constraint'</span> <span class="o">=&gt;</span> <span class="mi">17</span><span class="p">,</span> <span class="s1">'null'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">],</span>
+            <span class="s1">'genero'</span>     <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'type'</span> <span class="o">=&gt;</span> <span class="s1">'VARCHAR'</span><span class="p">,</span> <span class="s1">'constraint'</span> <span class="o">=&gt;</span> <span class="mi">30</span><span class="p">,</span> <span class="s1">'default'</span> <span class="o">=&gt;</span> <span class="s1">'novela'</span><span class="p">],</span>
+            <span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'type'</span> <span class="o">=&gt;</span> <span class="s1">'TINYINT'</span><span class="p">,</span> <span class="s1">'constraint'</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'default'</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">],</span>
+            <span class="s1">'created_at'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'type'</span> <span class="o">=&gt;</span> <span class="s1">'DATETIME'</span><span class="p">,</span> <span class="s1">'null'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">],</span>
+            <span class="s1">'updated_at'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'type'</span> <span class="o">=&gt;</span> <span class="s1">'DATETIME'</span><span class="p">,</span> <span class="s1">'null'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">],</span>
+        <span class="p">]);</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">forge</span><span class="o">-&gt;</span><span class="na">addPrimaryKey</span><span class="p">(</span><span class="s1">'id'</span><span class="p">);</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">forge</span><span class="o">-&gt;</span><span class="na">addUniqueKey</span><span class="p">(</span><span class="s1">'isbn'</span><span class="p">);</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">forge</span><span class="o">-&gt;</span><span class="na">createTable</span><span class="p">(</span><span class="s1">'libros'</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">down</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">forge</span><span class="o">-&gt;</span><span class="na">dropTable</span><span class="p">(</span><span class="s1">'libros'</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>php spark migrate</code></td>
+<td>Ejecuta las migraciones que aún no se han aplicado.</td>
+</tr>
+<tr>
+<td><code>php spark migrate:status</code></td>
+<td>Muestra qué migraciones están aplicadas.</td>
+</tr>
+<tr>
+<td><code>php spark migrate:rollback</code></td>
+<td>Deshace el último lote de migraciones (llama a <code>down()</code>).</td>
+</tr>
+<tr>
+<td><code>php spark migrate:refresh</code></td>
+<td>Deshace todas y las vuelve a aplicar. <strong>Borra los datos.</strong></td>
+</tr>
+</tbody>
+</table>
+<p>CodeIgniter apunta las migraciones ejecutadas en la tabla <code>migrations</code>, que crea él solo.</p>
+<div class="admonition warning">
+<p class="admonition-title">No modifiques una migración ya ejecutada</p>
+<p>Si necesitas cambiar una tabla que ya existe (por ejemplo, añadir una columna), crea <strong>otra</strong> migración. Modificar la antigua no tiene efecto en las bases de datos donde ya se aplicó. Mientras estás empezando y en tu propio ordenador, puedes usar <code>migrate:refresh</code> para rehacerlo todo.</p>
+</div>
+<h3 id="143-seeders-datos-iniciales">14.3. <em>Seeders</em>: datos iniciales</h3>
+<p>Un <em><strong>seeder</strong></em> (sembrador) inserta datos de partida o de prueba.</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>spark<span class="w"> </span>make:seeder<span class="w"> </span>LibroSeeder
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Database\Seeds</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Database\Seeder</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">Faker\Factory</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">LibroSeeder</span> <span class="k">extends</span> <span class="nx">Seeder</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">run</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="c1">// Algunos libros fijos…</span>
+        <span class="nv">$libros</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">[</span><span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'El Quijote'</span><span class="p">,</span>       <span class="s1">'autor'</span> <span class="o">=&gt;</span> <span class="s1">'Miguel de Cervantes'</span><span class="p">,</span>    <span class="s1">'anio'</span> <span class="o">=&gt;</span> <span class="mi">1605</span><span class="p">,</span> <span class="s1">'genero'</span> <span class="o">=&gt;</span> <span class="s1">'novela'</span><span class="p">,</span> <span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">],</span>
+            <span class="p">[</span><span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'La Regenta'</span><span class="p">,</span>       <span class="s1">'autor'</span> <span class="o">=&gt;</span> <span class="s1">'Leopoldo Alas'</span><span class="p">,</span>          <span class="s1">'anio'</span> <span class="o">=&gt;</span> <span class="mi">1884</span><span class="p">,</span> <span class="s1">'genero'</span> <span class="o">=&gt;</span> <span class="s1">'novela'</span><span class="p">,</span> <span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="mi">0</span><span class="p">],</span>
+            <span class="p">[</span><span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'Luces de bohemia'</span><span class="p">,</span> <span class="s1">'autor'</span> <span class="o">=&gt;</span> <span class="s1">'Ramón del Valle-Inclán'</span><span class="p">,</span> <span class="s1">'anio'</span> <span class="o">=&gt;</span> <span class="mi">1924</span><span class="p">,</span> <span class="s1">'genero'</span> <span class="o">=&gt;</span> <span class="s1">'teatro'</span><span class="p">,</span> <span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">],</span>
+        <span class="p">];</span>
+
+        <span class="c1">// …y veinte inventados con Faker (apartado 5.6)</span>
+        <span class="nv">$faker</span> <span class="o">=</span> <span class="nx">Factory</span><span class="o">::</span><span class="na">create</span><span class="p">(</span><span class="s1">'es_ES'</span><span class="p">);</span>
+        <span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;</span> <span class="mi">20</span><span class="p">;</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$libros</span><span class="p">[]</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="s1">'titulo'</span>     <span class="o">=&gt;</span> <span class="nb">rtrim</span><span class="p">(</span><span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">sentence</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="s1">'.'</span><span class="p">),</span>
+                <span class="s1">'autor'</span>      <span class="o">=&gt;</span> <span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">(),</span>
+                <span class="s1">'anio'</span>       <span class="o">=&gt;</span> <span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">numberBetween</span><span class="p">(</span><span class="mi">1950</span><span class="p">,</span> <span class="mi">2026</span><span class="p">),</span>
+                <span class="s1">'isbn'</span>       <span class="o">=&gt;</span> <span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">unique</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">isbn13</span><span class="p">(),</span>
+                <span class="s1">'genero'</span>     <span class="o">=&gt;</span> <span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">randomElement</span><span class="p">(</span><span class="nb">array_keys</span><span class="p">(</span><span class="nx">config</span><span class="p">(</span><span class="s1">'Biblioteca'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">generos</span><span class="p">)),</span>
+                <span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">boolean</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span> <span class="o">?</span> <span class="mi">1</span> <span class="o">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="p">];</span>
+        <span class="p">}</span>
+
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">db</span><span class="o">-&gt;</span><span class="na">table</span><span class="p">(</span><span class="s1">'libros'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">insertBatch</span><span class="p">(</span><span class="nv">$libros</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>spark<span class="w"> </span>db:seed<span class="w"> </span>LibroSeeder
+</code></pre></div>
+<h3 id="144-el-modelo">14.4. El modelo</h3>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>spark<span class="w"> </span>make:model<span class="w"> </span>LibroModel
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Model</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">LibroModel</span> <span class="k">extends</span> <span class="nx">Model</span>
+<span class="p">{</span>
+    <span class="k">protected</span> <span class="nv">$table</span>          <span class="o">=</span> <span class="s1">'libros'</span><span class="p">;</span>
+    <span class="k">protected</span> <span class="nv">$primaryKey</span>     <span class="o">=</span> <span class="s1">'id'</span><span class="p">;</span>
+    <span class="k">protected</span> <span class="nv">$returnType</span>     <span class="o">=</span> <span class="s1">'array'</span><span class="p">;</span>      <span class="c1">// cada fila, un array asociativo</span>
+    <span class="k">protected</span> <span class="nv">$useTimestamps</span>  <span class="o">=</span> <span class="k">true</span><span class="p">;</span>         <span class="c1">// rellena created_at y updated_at</span>
+    <span class="k">protected</span> <span class="nv">$allowedFields</span>  <span class="o">=</span> <span class="p">[</span><span class="s1">'titulo'</span><span class="p">,</span> <span class="s1">'autor'</span><span class="p">,</span> <span class="s1">'anio'</span><span class="p">,</span> <span class="s1">'isbn'</span><span class="p">,</span> <span class="s1">'genero'</span><span class="p">,</span> <span class="s1">'disponible'</span><span class="p">];</span>
+
+    <span class="c1">// Convierte los tipos al leer: MySQL devuelve todo como texto</span>
+    <span class="k">protected</span> <span class="k">array</span> <span class="nv">$casts</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s1">'id'</span>         <span class="o">=&gt;</span> <span class="s1">'int'</span><span class="p">,</span>
+        <span class="s1">'anio'</span>       <span class="o">=&gt;</span> <span class="s1">'?int'</span><span class="p">,</span>
+        <span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="s1">'boolean'</span><span class="p">,</span>
+    <span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$table</code></td>
+<td>Tabla con la que trabaja el modelo.</td>
+</tr>
+<tr>
+<td><code>$primaryKey</code></td>
+<td>Clave primaria.</td>
+</tr>
+<tr>
+<td><code>$returnType</code></td>
+<td>Cómo devuelve las filas: <code>'array'</code>, <code>'object'</code> o una clase entidad (UT6).</td>
+</tr>
+<tr>
+<td><code>$allowedFields</code></td>
+<td><strong>Lista blanca</strong> de columnas que se pueden insertar o modificar. Lo que no esté aquí se ignora.</td>
+</tr>
+<tr>
+<td><code>$useTimestamps</code></td>
+<td>Rellena automáticamente las fechas de creación y modificación.</td>
+</tr>
+<tr>
+<td><code>$casts</code></td>
+<td>Convierte tipos al leer y al guardar.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title"><code>$allowedFields</code> es una medida de seguridad</p>
+<p>Si pasas al modelo todo lo que llega por POST, un usuario podría añadir al formulario un campo que tú no pusiste (por ejemplo, <code>rol=admin</code> en una tabla de usuarios). Con <code>$allowedFields</code>, ese campo se descarta. Esto se llama protección frente a la <strong>asignación masiva</strong> (<em>mass assignment</em>).</p>
+</div>
+<h3 id="145-operaciones-basicas">14.5. Operaciones básicas</h3>
+<div class="highlight"><pre><span></span><code><span class="x">$modelo = model(LibroModel::class);   // crea el modelo (o devuelve el ya creado)</span>
+
+<span class="x">// LEER</span>
+<span class="x">$todos  = $modelo-&gt;findAll();                          // todas las filas</span>
+<span class="x">$libro  = $modelo-&gt;find(3);                            // por clave primaria (null si no existe)</span>
+<span class="x">$varios = $modelo-&gt;find([1, 2, 3]);                    // varias claves</span>
+<span class="x">$libres = $modelo-&gt;where('disponible', 1)-&gt;findAll();</span>
+<span class="x">$primero = $modelo-&gt;where('isbn', '978-84-376-0494-7')-&gt;first();</span>
+<span class="x">$busca  = $modelo-&gt;like('titulo', 'luces')-&gt;orderBy('titulo')-&gt;findAll();</span>
+<span class="x">$total  = $modelo-&gt;where('disponible', 0)-&gt;countAllResults();</span>
+
+<span class="x">// INSERTAR</span>
+<span class="x">$id = $modelo-&gt;insert([</span>
+<span class="x">    'titulo' =&gt; 'Fortunata y Jacinta',</span>
+<span class="x">    'autor'  =&gt; 'Benito Pérez Galdós',</span>
+<span class="x">    'anio'   =&gt; 1887,</span>
+<span class="x">]);                                                    // devuelve el id nuevo</span>
+
+<span class="x">// MODIFICAR</span>
+<span class="x">$modelo-&gt;update(3, ['disponible' =&gt; 0]);</span>
+
+<span class="x">// INSERTAR O MODIFICAR (si los datos llevan 'id', modifica)</span>
+<span class="x">$modelo-&gt;save(['id' =&gt; 3, 'disponible' =&gt; 1]);</span>
+
+<span class="x">// BORRAR</span>
+<span class="x">$modelo-&gt;delete(3);</span>
+</code></pre></div>
+<ul>
+<li>Los métodos <code>where()</code>, <code>like()</code>, <code>orderBy()</code>, <code>limit()</code>… se <strong>encadenan</strong> y terminan con <code>findAll()</code>, <code>first()</code> o <code>countAllResults()</code>.</li>
+<li>Todos los valores se <strong>escapan</strong> automáticamente: no hay riesgo de inyección SQL como el que tendrías concatenando cadenas.</li>
+<li>En la pestaña <em>Database</em> de la barra de depuración ves el SQL que ha generado cada llamada.</li>
+</ul>
+<h3 id="146-logica-de-negocio-en-el-modelo">14.6. Lógica de negocio en el modelo</h3>
+<p>El modelo no solo lee y guarda: también es el lugar de las <strong>reglas de negocio</strong>. Añade a <code>LibroModel</code> métodos con nombre propio:</p>
+<div class="highlight"><pre><span></span><code><span class="x">    /**</span>
+<span class="x">     * Busca libros por título o autor.</span>
+<span class="x">     */</span>
+<span class="x">    public function buscar(string $texto): array</span>
+<span class="x">    {</span>
+<span class="x">        if ($texto === '') {</span>
+<span class="x">            return $this-&gt;orderBy('titulo')-&gt;findAll();</span>
+<span class="x">        }</span>
+
+<span class="x">        return $this-&gt;groupStart()</span>
+<span class="x">                        -&gt;like('titulo', $texto)</span>
+<span class="x">                        -&gt;orLike('autor', $texto)</span>
+<span class="x">                    -&gt;groupEnd()</span>
+<span class="x">                    -&gt;orderBy('titulo')</span>
+<span class="x">                    -&gt;findAll();</span>
+<span class="x">    }</span>
+
+<span class="x">    /**</span>
+<span class="x">     * Marca un libro como prestado. Devuelve false si ya lo estaba.</span>
+<span class="x">     */</span>
+<span class="x">    public function prestar(int $id): bool</span>
+<span class="x">    {</span>
+<span class="x">        $libro = $this-&gt;find($id);</span>
+
+<span class="x">        if ($libro === null || ! $libro['disponible']) {</span>
+<span class="x">            return false;</span>
+<span class="x">        }</span>
+
+<span class="x">        return $this-&gt;update($id, ['disponible' =&gt; 0]);</span>
+<span class="x">    }</span>
+</code></pre></div>
+<p>La regla «un libro prestado no se puede volver a prestar» está ahora en <strong>un único sitio</strong>, la puede usar cualquier controlador y se puede probar (apartado 21).</p>
+<h3 id="147-el-controlador-con-el-modelo-real">14.7. El controlador, con el modelo real</h3>
+<p>Compara con el apartado 12.5: solo cambia la clase del modelo y el nombre de un método.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Controllers</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">App\Models\LibroModel</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Exceptions\PageNotFoundException</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Libros</span> <span class="k">extends</span> <span class="nx">BaseController</span>
+<span class="p">{</span>
+    <span class="k">private</span> <span class="nx">LibroModel</span> <span class="nv">$libros</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">libros</span> <span class="o">=</span> <span class="nx">model</span><span class="p">(</span><span class="nx">LibroModel</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="nv">$buscar</span> <span class="o">=</span> <span class="nb">trim</span><span class="p">((</span><span class="nx">string</span><span class="p">)</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getGet</span><span class="p">(</span><span class="s1">'buscar'</span><span class="p">));</span>
+
+        <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">'libros/index'</span><span class="p">,</span> <span class="p">[</span>
+            <span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'Catálogo'</span><span class="p">,</span>
+            <span class="s1">'buscar'</span> <span class="o">=&gt;</span> <span class="nv">$buscar</span><span class="p">,</span>
+            <span class="s1">'libros'</span> <span class="o">=&gt;</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">libros</span><span class="o">-&gt;</span><span class="na">buscar</span><span class="p">(</span><span class="nv">$buscar</span><span class="p">),</span>
+        <span class="p">]);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">ver</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$id</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="nv">$libro</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">libros</span><span class="o">-&gt;</span><span class="na">find</span><span class="p">((</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$id</span><span class="p">);</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$libro</span> <span class="o">===</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">throw</span> <span class="nx">PageNotFoundException</span><span class="o">::</span><span class="na">forPageNotFound</span><span class="p">(</span><span class="s2">"No existe el libro </span><span class="si">{</span><span class="nv">$id</span><span class="si">}</span><span class="s2">"</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">'libros/ver'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="nv">$libro</span><span class="p">[</span><span class="s1">'titulo'</span><span class="p">],</span> <span class="s1">'libro'</span> <span class="o">=&gt;</span> <span class="nv">$libro</span><span class="p">]);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Las <strong>vistas no cambian nada</strong>. Ya puedes borrar <code>CatalogoLibros.php</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<ol>
+<li>Escribe la sentencia SQL que crees que genera cada una de estas llamadas y compruébala después en la barra de depuración: <code>find(3)</code>, <code>where('disponible', 1)-&gt;findAll()</code>, <code>like('titulo', 'luz')-&gt;orderBy('anio', 'DESC')-&gt;findAll()</code>, <code>update(3, ['disponible' =&gt; 0])</code>.</li>
+<li>Explica qué ocurre si haces <code>$modelo-&gt;insert(['titulo' =&gt; 'X', 'autor' =&gt; 'Y', 'prestamos' =&gt; 99])</code> y por qué.</li>
+</ol>
+</div>
+<hr />
+<p><a href="../05-vistas/">← Anterior: Vistas</a> · <a href="../07-formularios-validacion/">Siguiente: Formularios y validación →</a></p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Construído con <a href="https://properdocs.org/">ProperDocs</a> usando un <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> provisto por <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versiones">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+      <script src="../../../js/copy-button.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut05-mvc-frameworks/teoria/09-paginas-dinamicas/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>UT5 · PÁGINAS DINÁMICAS - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../css/estilo.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var properdocs_page_name = "UT5 \u00b7 P\u00c1GINAS DIN\u00c1MICAS";
+        var properdocs_page_input_path = "ut05-mvc-frameworks/teoria/09-paginas-dinamicas.md";
+        var properdocs_page_url = "/DWES/ut05-mvc-frameworks/teoria/09-paginas-dinamicas/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Desarrollo Web en Entorno Servidor 2026/27
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" title="Escriba el término de búsqueda aquí" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegación">
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://joaquinalbares.github.io/">HOME</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Inicio</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Antes de empezar</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/buenas-practicas/">Buenas prácticas en desarrollo web</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/configuracion-vscode/">Configuración de VS Code para PHP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT1 · ARQUITECTURA Y DESARROLLO WEB</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut01-arquitectura-web/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut01-arquitectura-web/practicas/p01-postman-http/">P01 · Postman y peticiones HTTP (GET/POST)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT2 · SINTAXIS BÁSICA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT3 · SINTAXIS AVANZADA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/guia-resolucion/">Guía de Resolución de ejercicios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/P03-resuelta/">Práctica 03 resuelta</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Ejercicios de Clase</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c01-tabla/">Tabla E-P-S</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/ejemplos-formularios/">Ejemplos de uso de formularios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c03-subida-ficheros/">Subida de Ficheros</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT4 · UT4 · COOKIES, SESIONES Y SEGURIDAD</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Teoría</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../">Presentación</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menú de navegación en móvil">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Desarrollo Web en Entorno Servidor 2026/27</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
+      <li class="breadcrumb-item active">UT5 · PÁGINAS DINÁMICAS</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="ut5-paginas-dinamicas">UT5 · PÁGINAS DINÁMICAS</h1>
+<p><em>RA8 – CE a), b), f)</em></p>
+<hr />
+<h2 id="19-codigo-en-el-servidor-y-codigo-en-el-cliente">19. CÓDIGO EN EL SERVIDOR Y CÓDIGO EN EL CLIENTE</h2>
+<p>Hasta ahora, cada vez que el usuario hace algo (buscar, guardar, borrar), el navegador pide una página <strong>nueva y completa</strong> al servidor. Es lo más sencillo y lo más robusto, pero la página «parpadea» y se recarga entera aunque solo cambie una línea.</p>
+<p>Las aplicaciones actuales <strong>combinan</strong> código que se ejecuta en el servidor (PHP) con código que se ejecuta en el navegador (JavaScript).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Servidor (PHP, CodeIgniter)</th>
+<th>Cliente (JavaScript, Alpine.js, Axios)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dónde se ejecuta</strong></td>
+<td>En el servidor, antes de enviar la respuesta</td>
+<td>En el navegador del usuario, después de recibirla</td>
+</tr>
+<tr>
+<td><strong>Qué ve el usuario del código</strong></td>
+<td>Nada: solo recibe el resultado (HTML o JSON)</td>
+<td>Todo: puede leerlo y modificarlo</td>
+</tr>
+<tr>
+<td><strong>Acceso a datos</strong></td>
+<td>Base de datos, ficheros, sesión</td>
+<td>Solo lo que el servidor le envía</td>
+</tr>
+<tr>
+<td><strong>Seguridad</strong></td>
+<td>Es donde se valida y se autoriza de verdad</td>
+<td>Nunca es de fiar: se puede saltar</td>
+</tr>
+<tr>
+<td><strong>Velocidad de respuesta</strong></td>
+<td>Cada acción supone una petición HTTP</td>
+<td>Inmediata: no necesita red para cambiar la página</td>
+</tr>
+<tr>
+<td><strong>Buen uso</strong></td>
+<td>Reglas de negocio, validación, permisos, persistencia</td>
+<td>Interactividad: mostrar/ocultar, filtrar, validar al escribir, actualizar una parte</td>
+</tr>
+</tbody>
+</table>
+<h3 id="191-ventajas-de-unir-ambas-tecnologias">19.1. Ventajas de unir ambas tecnologías</h3>
+<ul>
+<li><strong>Mejor experiencia:</strong> solo se actualiza la parte de la página que cambia, sin recargar.</li>
+<li><strong>Menos tráfico:</strong> el servidor envía unos pocos datos en <strong>JSON</strong> en lugar de toda la página.</li>
+<li><strong>Cada capa hace lo suyo:</strong> el servidor sigue siendo el que decide (valida, autoriza, guarda); el cliente solo presenta.</li>
+<li><strong>Reutilización:</strong> el mismo método del controlador que devuelve JSON servirá más adelante para una aplicación móvil o para otra web (UT7).</li>
+</ul>
+<h3 id="192-tres-formas-de-construir-la-pagina">19.2. Tres formas de construir la página</h3>
+<table>
+<thead>
+<tr>
+<th>Estrategia</th>
+<th>Cómo funciona</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Renderizado en el servidor</strong></td>
+<td>El servidor genera todo el HTML en cada petición.</td>
+<td>Lo que has hecho hasta el apartado 18.</td>
+</tr>
+<tr>
+<td><strong>Servidor + mejoras en el cliente</strong></td>
+<td>El servidor genera la página; JavaScript actualiza partes concretas pidiendo JSON.</td>
+<td>La búsqueda en vivo y el botón de préstamo de este apartado.</td>
+</tr>
+<tr>
+<td><strong>Aplicación de una sola página (SPA)</strong></td>
+<td>El servidor solo da datos (una API); el cliente genera toda la interfaz.</td>
+<td>Vue, React o Angular contra una API REST (UT7).</td>
+</tr>
+</tbody>
+</table>
+<p>En esta unidad trabajamos la segunda: es la más habitual en aplicaciones con CodeIgniter y conserva todo lo que ya sabes hacer.</p>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<p>Dibuja dos diagramas de secuencia (navegador ↔ servidor) para buscar «luces» en el catálogo: uno con el formulario normal del apartado 13.3 y otro con la búsqueda en vivo del apartado 20.3. Indica en cada flecha si viaja HTML o JSON y aproximadamente cuántos datos.</p>
+</div>
+<hr />
+<h2 id="20-respuestas-json-axios-y-alpinejs">20. RESPUESTAS JSON, AXIOS Y ALPINE.JS</h2>
+<h3 id="201-el-controlador-devuelve-json">20.1. El controlador devuelve JSON</h3>
+<p>Un método de controlador puede devolver datos en lugar de una vista:</p>
+<div class="highlight"><pre><span></span><code><span class="x">// Routes.php</span>
+<span class="x">$routes-&gt;get('api/libros', 'Libros::buscarJson', ['as' =&gt; 'api.libros']);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="x">// En el controlador Libros</span>
+<span class="x">public function buscarJson(): ResponseInterface</span>
+<span class="x">{</span>
+<span class="x">    $buscar = trim((string) $this-&gt;request-&gt;getGet('buscar'));</span>
+
+<span class="x">    $libros = array_map(</span>
+<span class="x">        fn(array $l) =&gt; [</span>
+<span class="x">            'id'         =&gt; $l['id'],</span>
+<span class="x">            'titulo'     =&gt; $l['titulo'],</span>
+<span class="x">            'autor'      =&gt; $l['autor'],</span>
+<span class="x">            'disponible' =&gt; $l['disponible'],</span>
+<span class="x">            'url'        =&gt; url_to('libros.ver', $l['id']),</span>
+<span class="x">        ],</span>
+<span class="x">        $this-&gt;libros-&gt;buscar($buscar)</span>
+<span class="x">    );</span>
+
+<span class="x">    return $this-&gt;response-&gt;setJSON([</span>
+<span class="x">        'total'  =&gt; count($libros),</span>
+<span class="x">        'libros' =&gt; $libros,</span>
+<span class="x">    ]);</span>
+<span class="x">}</span>
+</code></pre></div>
+<p>Abre <code>http://ut05-biblioteca.test/api/libros?buscar=luces</code> en el navegador:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"libros"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"titulo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Luces de bohemia"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"autor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ramón del Valle-Inclán"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"disponible"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://ut05-biblioteca.test/libros/3"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>setJSON()</code> convierte el array con <code>json_encode()</code> y añade la cabecera <code>Content-Type: application/json</code>. Fíjate en que <strong>no hay que escapar</strong> nada aquí: el escapado se hará en el cliente al pintar los datos.</p>
+<p>Para indicar un error, cambia el código de estado:</p>
+<div class="highlight"><pre><span></span><code><span class="x">return $this-&gt;response-&gt;setStatusCode(404)-&gt;setJSON(['error' =&gt; 'Libro no encontrado']);</span>
+</code></pre></div>
+<h3 id="202-alpinejs-en-cinco-minutos">20.2. Alpine.js en cinco minutos</h3>
+<p><strong>Alpine.js</strong> es una librería muy ligera que añade comportamiento a tu HTML mediante <strong>atributos</strong>, sin escribir apenas JavaScript. Ya la cargas en el <em>layout</em> (apartado 13.4).</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Para qué sirve</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x-data</code></td>
+<td>Crea un componente con sus datos</td>
+<td><code>&lt;div x-data="{ abierto: false }"&gt;</code></td>
+</tr>
+<tr>
+<td><code>x-text</code></td>
+<td>Escribe un dato como <strong>texto</strong> (escapado)</td>
+<td><code>&lt;span x-text="libro.titulo"&gt;&lt;/span&gt;</code></td>
+</tr>
+<tr>
+<td><code>x-show</code></td>
+<td>Muestra u oculta el elemento</td>
+<td><code>&lt;p x-show="cargando"&gt;Cargando…&lt;/p&gt;</code></td>
+</tr>
+<tr>
+<td><code>x-if</code></td>
+<td>Crea o elimina el elemento (en un <code>&lt;template&gt;</code>)</td>
+<td><code>&lt;template x-if="total === 0"&gt;…&lt;/template&gt;</code></td>
+</tr>
+<tr>
+<td><code>x-for</code></td>
+<td>Repite un elemento por cada dato (en un <code>&lt;template&gt;</code>)</td>
+<td><code>&lt;template x-for="l in libros" :key="l.id"&gt;</code></td>
+</tr>
+<tr>
+<td><code>x-model</code></td>
+<td>Enlaza un campo de formulario con un dato</td>
+<td><code>&lt;input x-model="buscar"&gt;</code></td>
+</tr>
+<tr>
+<td><code>:atributo</code></td>
+<td>Calcula un atributo HTML</td>
+<td><code>:href="libro.url"</code>, <code>:class="{ 'is-active': abierto }"</code></td>
+</tr>
+<tr>
+<td><code>@evento</code></td>
+<td>Ejecuta código ante un evento</td>
+<td><code>@click="abierto = !abierto"</code></td>
+</tr>
+<tr>
+<td><code>x-init</code></td>
+<td>Código al arrancar el componente</td>
+<td><code>x-init="cargar()"</code></td>
+</tr>
+</tbody>
+</table>
+<p>Los datos de <code>x-data</code> son <strong>reactivos</strong>: cuando cambian, todo lo que depende de ellos se actualiza solo.</p>
+<div class="admonition warning">
+<p class="admonition-title"><code>x-text</code> y no <code>x-html</code></p>
+<p><code>x-text</code> inserta el dato como texto, igual que <code>esc()</code> en PHP. <code>x-html</code> lo inserta como HTML y, con datos del usuario, abre la puerta al XSS. Usa siempre <code>x-text</code> salvo que el HTML lo hayas generado tú.</p>
+</div>
+<h3 id="203-ejemplo-1-busqueda-en-vivo">20.3. Ejemplo 1: búsqueda en vivo</h3>
+<p>Mientras el usuario escribe, la tabla se actualiza sin recargar la página.</p>
+<div class="highlight"><pre><span></span><code><span class="x">&lt;!-- app/Views/libros/buscador.php --&gt;</span>
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">extend</span><span class="p">(</span><span class="s1">'layouts/principal'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">section</span><span class="p">(</span><span class="s1">'contenido'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+<span class="x">&lt;div x-data="buscador('</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">url_to</span><span class="p">(</span><span class="s1">'api.libros'</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">')" x-init="cargar()"&gt;</span>
+
+<span class="x">    &lt;div class="field"&gt;</span>
+<span class="x">        &lt;div class="control has-icons-left" :class="{ 'is-loading': cargando }"&gt;</span>
+<span class="x">            &lt;input class="input" type="search" placeholder="Escribe un título o un autor…"</span>
+<span class="x">                   x-model="buscar" @input.debounce.400ms="cargar()"&gt;</span>
+<span class="x">            &lt;span class="icon is-left"&gt;&lt;i class="fa-solid fa-magnifying-glass"&gt;&lt;/i&gt;&lt;/span&gt;</span>
+<span class="x">        &lt;/div&gt;</span>
+<span class="x">        &lt;p class="help"&gt;&lt;span x-text="total"&gt;&lt;/span&gt; libro(s) encontrados&lt;/p&gt;</span>
+<span class="x">    &lt;/div&gt;</span>
+
+<span class="x">    &lt;table class="table is-fullwidth is-striped"&gt;</span>
+<span class="x">        &lt;tbody&gt;</span>
+<span class="x">            &lt;template x-for="libro in libros" :key="libro.id"&gt;</span>
+<span class="x">                &lt;tr&gt;</span>
+<span class="x">                    &lt;td&gt;&lt;a :href="libro.url" x-text="libro.titulo"&gt;&lt;/a&gt;&lt;/td&gt;</span>
+<span class="x">                    &lt;td x-text="libro.autor"&gt;&lt;/td&gt;</span>
+<span class="x">                    &lt;td&gt;</span>
+<span class="x">                        &lt;span class="tag" :class="libro.disponible ? 'is-success' : 'is-danger'"</span>
+<span class="x">                              x-text="libro.disponible ? 'Disponible' : 'Prestado'"&gt;&lt;/span&gt;</span>
+<span class="x">                    &lt;/td&gt;</span>
+<span class="x">                &lt;/tr&gt;</span>
+<span class="x">            &lt;/template&gt;</span>
+<span class="x">        &lt;/tbody&gt;</span>
+<span class="x">    &lt;/table&gt;</span>
+
+<span class="x">    &lt;p class="notification is-light" x-show="!cargando &amp;&amp; total === 0"&gt;No hay resultados.&lt;/p&gt;</span>
+<span class="x">    &lt;p class="notification is-danger" x-show="error" x-text="error"&gt;&lt;/p&gt;</span>
+<span class="x">&lt;/div&gt;</span>
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">endSection</span><span class="p">()</span> <span class="cp">?&gt;</span>
+
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">section</span><span class="p">(</span><span class="s1">'scripts'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+<span class="x">&lt;script&gt;</span>
+<span class="x">    // Axios no la envía por defecto; así $this-&gt;request-&gt;isAJAX() funciona en el servidor</span>
+<span class="x">    axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';</span>
+
+<span class="x">    function buscador(url) {</span>
+<span class="x">        return {</span>
+<span class="x">            buscar: '',</span>
+<span class="x">            libros: [],</span>
+<span class="x">            total: 0,</span>
+<span class="x">            cargando: false,</span>
+<span class="x">            error: '',</span>
+
+<span class="x">            async cargar() {</span>
+<span class="x">                this.cargando = true;</span>
+<span class="x">                this.error = '';</span>
+<span class="x">                try {</span>
+<span class="x">                    const respuesta = await axios.get(url, { params: { buscar: this.buscar } });</span>
+<span class="x">                    this.libros = respuesta.data.libros;</span>
+<span class="x">                    this.total  = respuesta.data.total;</span>
+<span class="x">                } catch (e) {</span>
+<span class="x">                    this.error = 'No se pudo cargar el catálogo. Inténtalo de nuevo.';</span>
+<span class="x">                } finally {</span>
+<span class="x">                    this.cargando = false;</span>
+<span class="x">                }</span>
+<span class="x">            },</span>
+<span class="x">        };</span>
+<span class="x">    }</span>
+<span class="x">&lt;/script&gt;</span>
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">endSection</span><span class="p">()</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<p>Observa cómo se reparte el trabajo:</p>
+<ul>
+<li><strong>PHP</strong> genera la estructura de la página y la URL del servicio (<code>url_to('api.libros')</code>), y en cada búsqueda decide qué libros coinciden (<code>LibroModel::buscar()</code>).</li>
+<li><strong>Axios</strong> hace la petición <code>GET /api/libros?buscar=…</code> en segundo plano y recibe JSON.</li>
+<li><strong>Alpine</strong> guarda el resultado en <code>libros</code> y vuelve a pintar la tabla.</li>
+<li>El modificador <code>.debounce.400ms</code> espera a que el usuario deje de escribir 400 ms antes de buscar, para no lanzar una petición por cada tecla.</li>
+</ul>
+<p>Añade la ruta de la vista (<code>$routes-&gt;get('buscador', 'Libros::buscador')</code>) y un método <code>buscador()</code> que simplemente devuelva <code>view('libros/buscador', ['titulo' =&gt; 'Buscador'])</code>.</p>
+<h3 id="204-ejemplo-2-prestamo-y-devolucion-sin-recargar">20.4. Ejemplo 2: préstamo y devolución sin recargar</h3>
+<p>Ahora una acción que <strong>modifica</strong> datos: un botón que presta o devuelve un libro. Al cambiar datos debe ir por <strong>POST</strong> y llevar el <em>token</em> CSRF.</p>
+<p><strong>El modelo</strong> (añade a <code>LibroModel</code>, junto a <code>prestar()</code> del apartado 14.6):</p>
+<div class="highlight"><pre><span></span><code><span class="x">    public function devolver(int $id): bool</span>
+<span class="x">    {</span>
+<span class="x">        return $this-&gt;update($id, ['disponible' =&gt; 1]);</span>
+<span class="x">    }</span>
+</code></pre></div>
+<p><strong>La ruta</strong>, protegida por el filtro del apartado 18:</p>
+<div class="highlight"><pre><span></span><code><span class="x">$routes-&gt;post('libros/(:num)/prestamo', 'Libros::prestamo/$1',</span>
+<span class="x">    ['as' =&gt; 'libros.prestamo', 'filter' =&gt; 'auth:bibliotecario,admin']);</span>
+</code></pre></div>
+<p><strong>El controlador:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="x">public function prestamo(string $id): ResponseInterface</span>
+<span class="x">{</span>
+<span class="x">    $libro = $this-&gt;libros-&gt;find((int) $id);</span>
+
+<span class="x">    if ($libro === null) {</span>
+<span class="x">        return $this-&gt;response-&gt;setStatusCode(404)-&gt;setJSON(['error' =&gt; 'Libro no encontrado']);</span>
+<span class="x">    }</span>
+
+<span class="x">    $ok = $libro['disponible']</span>
+<span class="x">        ? $this-&gt;libros-&gt;prestar($libro['id'])</span>
+<span class="x">        : $this-&gt;libros-&gt;devolver($libro['id']);</span>
+
+<span class="x">    return $this-&gt;response-&gt;setJSON([</span>
+<span class="x">        'ok'         =&gt; $ok,</span>
+<span class="x">        'disponible' =&gt; ! $libro['disponible'],</span>
+<span class="x">        'csrf'       =&gt; csrf_hash(),        // token nuevo para la siguiente petición</span>
+<span class="x">    ]);</span>
+<span class="x">}</span>
+</code></pre></div>
+<p><strong>El <em>token</em> CSRF en la página.</strong> Añade en el <code>&lt;head&gt;</code> del <em>layout</em>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">csrf_meta</span><span class="p">()</span> <span class="cp">?&gt;</span>
+<span class="x">&lt;!-- genera: &lt;meta name="X-CSRF-TOKEN" content="5f2c…"&gt; --&gt;</span>
+</code></pre></div>
+<p><strong>El botón</strong>, en la vista de detalle (apartado 13.8), sustituyendo a la <em>view cell</em> del estado:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span> <span class="k">if</span> <span class="p">(</span><span class="nx">tiene_rol</span><span class="p">(</span><span class="s1">'bibliotecario'</span><span class="p">,</span> <span class="s1">'admin'</span><span class="p">))</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">&lt;div x-data="prestamo(</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$libro</span><span class="p">[</span><span class="s1">'disponible'</span><span class="p">]</span> <span class="o">?</span> <span class="s1">'true'</span> <span class="o">:</span> <span class="s1">'false'</span> <span class="cp">?&gt;</span><span class="x">, '</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">url_to</span><span class="p">(</span><span class="s1">'libros.prestamo'</span><span class="p">,</span> <span class="nv">$libro</span><span class="p">[</span><span class="s1">'id'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">')"&gt;</span>
+<span class="x">    &lt;span class="tag is-medium" :class="disponible ? 'is-success' : 'is-danger'"</span>
+<span class="x">          x-text="disponible ? 'Disponible' : 'Prestado'"&gt;&lt;/span&gt;</span>
+
+<span class="x">    &lt;button class="button is-small" :class="{ 'is-loading': enviando }" @click="alternar()"&gt;</span>
+<span class="x">        &lt;span x-text="disponible ? 'Registrar préstamo' : 'Registrar devolución'"&gt;&lt;/span&gt;</span>
+<span class="x">    &lt;/button&gt;</span>
+<span class="x">&lt;/div&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">else</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">view_cell</span><span class="p">(</span><span class="s1">'App\Libraries\Componentes::estado'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="nv">$libro</span><span class="p">[</span><span class="s1">'disponible'</span><span class="p">]])</span> <span class="cp">?&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">endif</span><span class="p">;</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="kd">function</span><span class="w"> </span><span class="nx">prestamo</span><span class="p">(</span><span class="nx">disponibleInicial</span><span class="p">,</span><span class="w"> </span><span class="nx">url</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">meta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'meta[name="&lt;?= csrf_header() ?&gt;"]'</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nx">disponible</span><span class="o">:</span><span class="w"> </span><span class="nx">disponibleInicial</span><span class="p">,</span>
+<span class="w">            </span><span class="nx">enviando</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+
+<span class="w">            </span><span class="k">async</span><span class="w"> </span><span class="nx">alternar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">this</span><span class="p">.</span><span class="nx">enviando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">                </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="kd">const</span><span class="w"> </span><span class="nx">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">axios</span><span class="p">.</span><span class="nx">post</span><span class="p">(</span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s1">'&lt;?= csrf_header() ?&gt;'</span><span class="o">:</span><span class="w"> </span><span class="nx">meta</span><span class="p">.</span><span class="nx">content</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="p">});</span>
+<span class="w">                    </span><span class="k">this</span><span class="p">.</span><span class="nx">disponible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">respuesta</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">disponible</span><span class="p">;</span>
+<span class="w">                    </span><span class="nx">meta</span><span class="p">.</span><span class="nx">content</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">respuesta</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">csrf</span><span class="p">;</span><span class="w">    </span><span class="c1">// CodeIgniter cambia el token tras cada POST</span>
+<span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="nx">alert</span><span class="p">(</span><span class="s1">'No se pudo registrar la operación.'</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">this</span><span class="p">.</span><span class="nx">enviando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>(Ponlo dentro de <code>&lt;?= $this-&gt;section('scripts') ?&gt;</code> … <code>&lt;?= $this-&gt;endSection() ?&gt;</code>.)</p>
+<div class="admonition note">
+<p class="admonition-title">Por qué el <em>token</em> cambia</p>
+<p>Por defecto, CodeIgniter <strong>regenera</strong> el <em>token</em> CSRF después de cada envío (<code>$regenerate = true</code> en <code>app/Config/Security.php</code>). Si no actualizas la etiqueta <code>&lt;meta&gt;</code> con el nuevo valor, la segunda pulsación del botón fallará con un error de CSRF. Por eso el controlador devuelve <code>csrf_hash()</code> en el JSON.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">El servidor sigue mandando</p>
+<p>El botón solo se pinta para bibliotecarios, pero quien protege la acción es el <strong>filtro</strong> de la ruta. Si un socio envía el POST con la consola del navegador o con <code>curl</code>, recibirá un 403 o la redirección al inicio de sesión.</p>
+</div>
+<h3 id="205-validacion-en-el-cliente-y-en-el-servidor">20.5. Validación en el cliente y en el servidor</h3>
+<p>Con Alpine puedes avisar <strong>mientras el usuario escribe</strong>, antes de enviar:</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"field"</span> <span class="na">x-data</span><span class="o">=</span><span class="s">"{ isbn: '' }"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">label</span> <span class="na">class</span><span class="o">=</span><span class="s">"label"</span> <span class="na">for</span><span class="o">=</span><span class="s">"isbn"</span><span class="p">&gt;</span>ISBN<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">input</span> <span class="na">class</span><span class="o">=</span><span class="s">"input"</span> <span class="na">id</span><span class="o">=</span><span class="s">"isbn"</span> <span class="na">name</span><span class="o">=</span><span class="s">"isbn"</span> <span class="na">x-model</span><span class="o">=</span><span class="s">"isbn"</span>
+           <span class="na">:class</span><span class="o">=</span><span class="s">"{ 'is-danger': isbn !== '' &amp;&amp; isbn.replace(/[-\s]/g, '').length !== 13 }"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"help is-danger"</span> <span class="na">x-show</span><span class="o">=</span><span class="s">"isbn !== '' &amp;&amp; isbn.replace(/[-\s]/g, '').length !== 13"</span><span class="p">&gt;</span>
+        El ISBN debe tener 13 dígitos.
+    <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Pero la validación del servidor (apartado 16) <strong>no se quita nunca</strong>: la del cliente es una comodidad para el usuario; la del servidor es la garantía.</p>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<ol>
+<li>Escribe, para el ejemplo 2, la petición HTTP completa que envía Axios (método, URL, cabeceras importantes) y la respuesta que devuelve el servidor (código de estado, <code>Content-Type</code> y cuerpo JSON).</li>
+<li>Explica qué pasaría si el controlador no devolviera <code>csrf_hash()</code> y el usuario pulsara el botón dos veces seguidas.</li>
+</ol>
+</div>
+<hr />
+<p><a href="../08-estado-filtros/">← Anterior: Estado y filtros</a> · <a href="../10-pruebas-documentacion/">Siguiente: Pruebas y documentación →</a></p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Construído con <a href="https://properdocs.org/">ProperDocs</a> usando un <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> provisto por <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versiones">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+      <script src="../../../js/copy-button.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

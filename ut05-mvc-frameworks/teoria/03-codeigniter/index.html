@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut05-mvc-frameworks/teoria/03-codeigniter/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>UT5 · INSTALACIÓN Y CONFIGURACIÓN DE CODEIGNITER 4 - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../css/estilo.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var properdocs_page_name = "UT5 \u00b7 INSTALACI\u00d3N Y CONFIGURACI\u00d3N DE CODEIGNITER 4";
+        var properdocs_page_input_path = "ut05-mvc-frameworks/teoria/03-codeigniter.md";
+        var properdocs_page_url = "/DWES/ut05-mvc-frameworks/teoria/03-codeigniter/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Desarrollo Web en Entorno Servidor 2026/27
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" title="Escriba el término de búsqueda aquí" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegación">
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://joaquinalbares.github.io/">HOME</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Inicio</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Antes de empezar</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/buenas-practicas/">Buenas prácticas en desarrollo web</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/configuracion-vscode/">Configuración de VS Code para PHP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT1 · ARQUITECTURA Y DESARROLLO WEB</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut01-arquitectura-web/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut01-arquitectura-web/practicas/p01-postman-http/">P01 · Postman y peticiones HTTP (GET/POST)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT2 · SINTAXIS BÁSICA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT3 · SINTAXIS AVANZADA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/guia-resolucion/">Guía de Resolución de ejercicios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/P03-resuelta/">Práctica 03 resuelta</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Ejercicios de Clase</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c01-tabla/">Tabla E-P-S</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/ejemplos-formularios/">Ejemplos de uso de formularios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c03-subida-ficheros/">Subida de Ficheros</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT4 · UT4 · COOKIES, SESIONES Y SEGURIDAD</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Teoría</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../">Presentación</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menú de navegación en móvil">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Desarrollo Web en Entorno Servidor 2026/27</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
+      <li class="breadcrumb-item active">UT5 · INSTALACIÓN Y CONFIGURACIÓN DE CODEIGNITER 4</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="ut5-instalacion-y-configuracion-de-codeigniter-4">UT5 · INSTALACIÓN Y CONFIGURACIÓN DE CODEIGNITER 4</h1>
+<p><em>RA5 – CE b), e) · RA8 – CE c), g)</em></p>
+<hr />
+<h2 id="6-frameworks-del-servidor">6. FRAMEWORKS DEL SERVIDOR</h2>
+<p>Un <strong>framework</strong> es un conjunto de clases, herramientas y convenciones que te da resuelta la parte común de cualquier aplicación web (enrutado, seguridad, acceso a datos, plantillas, validación…), para que tú te centres en lo que es propio de la tuya.</p>
+<p>Diferencia con una <strong>librería</strong>: tú llamas a una librería cuando la necesitas; un framework, en cambio, <strong>te llama a ti</strong>. Tú escribes un controlador y es el framework quien decide cuándo ejecutarlo. A esto se le llama <strong>inversión de control</strong>.</p>
+<h3 id="61-ventajas-e-inconvenientes">6.1. Ventajas e inconvenientes</h3>
+<table>
+<thead>
+<tr>
+<th>Ventajas</th>
+<th>Inconvenientes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estructura común: cualquiera que conozca el framework entiende tu proyecto.</td>
+<td>Hay que aprenderlo: tiene su propia forma de hacer las cosas.</td>
+</tr>
+<tr>
+<td>Seguridad incorporada: CSRF, escapado, validación, contraseñas.</td>
+<td>Añade código y algo de sobrecarga que una página sencilla no necesita.</td>
+</tr>
+<tr>
+<td>Productividad: menos código repetido, generadores de ficheros.</td>
+<td>Dependes de sus actualizaciones y de sus cambios de versión.</td>
+</tr>
+<tr>
+<td>Comunidad, documentación y paquetes ya hechos.</td>
+<td>Si lo usas sin entender PHP, no sabrás qué falla cuando falle.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-frameworks-y-tecnologias-del-servidor">6.2. Frameworks y tecnologías del servidor</h3>
+<table>
+<thead>
+<tr>
+<th>Lenguaje</th>
+<th>Frameworks</th>
+<th>Sistema de plantillas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PHP</strong></td>
+<td><strong>Laravel</strong>, <strong>Symfony</strong>, <strong>CodeIgniter</strong>, Laminas, CakePHP, Yii, Slim (micro)</td>
+<td>Blade (Laravel), Twig (Symfony), PHP nativo (CodeIgniter)</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>Django, Flask, FastAPI</td>
+<td>Jinja2, plantillas de Django</td>
+</tr>
+<tr>
+<td>JavaScript / TypeScript</td>
+<td>Express, NestJS, Next.js</td>
+<td>EJS, Pug, JSX</td>
+</tr>
+<tr>
+<td>Java</td>
+<td>Spring Boot, Jakarta EE</td>
+<td>Thymeleaf, JSP</td>
+</tr>
+<tr>
+<td>C#</td>
+<td>ASP.NET Core</td>
+<td>Razor</td>
+</tr>
+<tr>
+<td>Ruby</td>
+<td>Ruby on Rails</td>
+<td>ERB</td>
+</tr>
+</tbody>
+</table>
+<p>Todos siguen, con variaciones, el patrón <strong>MVC</strong> y el <strong>controlador frontal</strong> del apartado 2.</p>
+<h3 id="63-por-que-codeigniter-4">6.3. ¿Por qué CodeIgniter 4?</h3>
+<ul>
+<li>Es <strong>ligero</strong> y rápido, con muy poca configuración inicial.</li>
+<li>Sus vistas son <strong>PHP normal</strong>: aprovechas todo lo que sabes de la UT2 y la UT3.</li>
+<li>Tiene una estructura muy clara, ideal para <strong>ver</strong> el patrón MVC sin capas de «magia».</li>
+<li>Incluye todo lo necesario: enrutador, validación, sesiones, base de datos, migraciones, pruebas y una consola de comandos (<strong>Spark</strong>).</li>
+<li>Lo que aprendas se traslada casi directamente a Laravel o Symfony.</li>
+</ul>
+<p>En el momento de escribir estos apuntes la versión estable es la <strong>4.7</strong>, que necesita <strong>PHP 8.2 o superior</strong>. Nosotros usamos PHP 8.4.</p>
+<hr />
+<h2 id="7-instalacion-de-codeigniter-4">7. INSTALACIÓN DE CODEIGNITER 4</h2>
+<h3 id="71-requisitos">7.1. Requisitos</h3>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Cómo comprobarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PHP 8.2 o superior (usamos 8.4)</td>
+<td><code>php -v</code></td>
+</tr>
+<tr>
+<td>Extensiones obligatorias: <code>intl</code> y <code>mbstring</code></td>
+<td><code>php -m</code></td>
+</tr>
+<tr>
+<td>Extensión <code>mysqlnd</code> para MySQL</td>
+<td><code>php -m</code></td>
+</tr>
+<tr>
+<td>Extensiones <code>dom</code> y <code>libxml</code> para las pruebas con PHPUnit</td>
+<td><code>php -m</code></td>
+</tr>
+<tr>
+<td>Composer 2</td>
+<td><code>composer --version</code></td>
+</tr>
+</tbody>
+</table>
+<p>Herd y Lerd traen todas estas extensiones activadas. Si en <code>php -m</code> falta <code>intl</code>, actívala en la configuración de PHP de tu entorno.</p>
+<h3 id="72-crear-el-proyecto-con-composer">7.2. Crear el proyecto con Composer</h3>
+<p>Abre la terminal <strong>en la carpeta de sitios</strong> de tu servidor local:</p>
+<table>
+<thead>
+<tr>
+<th>Entorno</th>
+<th>Carpeta de sitios habitual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Herd en Windows</td>
+<td><code>C:\Users\tu_usuario\Herd</code></td>
+</tr>
+<tr>
+<td>Herd en macOS</td>
+<td><code>~/Herd</code></td>
+</tr>
+<tr>
+<td>Lerd en Xubuntu</td>
+<td>La carpeta donde tengas tus proyectos (por ejemplo, <code>~/Lerd</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>y ejecuta:</p>
+<div class="highlight"><pre><span></span><code>composer<span class="w"> </span>create-project<span class="w"> </span>codeigniter4/appstarter<span class="w"> </span>ut05-biblioteca
+</code></pre></div>
+<p>Composer descarga la plantilla oficial (<strong>App Starter</strong>) y el framework, que queda dentro de <code>vendor/codeigniter4/framework</code>. Tarda un minuto la primera vez.</p>
+<h3 id="73-servir-el-proyecto">7.3. Servir el proyecto</h3>
+<p>La <strong>raíz web</strong> del proyecto es la carpeta <strong><code>public/</code></strong>, no la raíz del proyecto. Así, el navegador solo puede pedir lo que hay en <code>public/</code> (el controlador frontal, CSS, JS e imágenes) y nunca tu código ni tu <code>.env</code>.</p>
+<p><strong>Con Herd (Windows y macOS).</strong> Si el proyecto está dentro de la carpeta de sitios, ya está disponible en <code>http://ut05-biblioteca.test</code>. Herd detecta la carpeta <code>public/</code> y la usa como raíz.</p>
+<p><strong>Con Lerd (Xubuntu).</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>ut05-biblioteca
+lerd<span class="w"> </span>link
+</code></pre></div>
+<p>El sitio queda disponible en <code>http://ut05-biblioteca.test</code>.</p>
+<p><strong>Con el servidor de desarrollo de CodeIgniter</strong> (sirve en cualquier sistema, sin Herd ni Lerd):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>ut05-biblioteca
+php<span class="w"> </span>spark<span class="w"> </span>serve
+</code></pre></div>
+<p>y abre <code>http://localhost:8080</code>. Para pararlo, <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span>.</p>
+<p>Si todo ha ido bien verás la página de bienvenida de CodeIgniter.</p>
+<div class="admonition warning">
+<p class="admonition-title">Si ves el listado de carpetas o un error 404</p>
+<p>Significa que el servidor está usando como raíz la carpeta del proyecto en lugar de <code>public/</code>. Comprueba en el panel de Herd o de Lerd la ruta del sitio, o usa <code>php spark serve</code> mientras lo resuelves. <strong>Nunca</strong> muevas <code>index.php</code> fuera de <code>public/</code> para «arreglarlo»: dejarías tu código y tu <code>.env</code> accesibles desde el navegador.</p>
+</div>
+<hr />
+<h2 id="8-estructura-de-un-proyecto-codeigniter-4">8. ESTRUCTURA DE UN PROYECTO CODEIGNITER 4</h2>
+<div class="highlight"><pre><span></span><code>ut05-biblioteca/
+├── app/                  ← TU CÓDIGO
+│   ├── Config/           configuración (App.php, Routes.php, Database.php, Filters.php…)
+│   ├── Controllers/      controladores (BaseController.php, Home.php)
+│   ├── Database/
+│   │   ├── Migrations/   creación y cambios de tablas
+│   │   └── Seeds/        datos iniciales
+│   ├── Filters/          filtros: control de acceso, etc.
+│   ├── Helpers/          tus funciones auxiliares
+│   ├── Language/         textos traducidos
+│   ├── Libraries/        tus clases de utilidad
+│   ├── Models/           modelos
+│   ├── Views/            vistas (welcome_message.php, errors/…)
+│   └── Common.php        funciones globales propias
+├── public/               ← RAÍZ WEB: lo único accesible desde el navegador
+│   ├── index.php         controlador frontal
+│   ├── .htaccess         reglas para Apache
+│   ├── favicon.ico
+│   └── robots.txt
+├── tests/                pruebas automáticas
+├── vendor/               dependencias instaladas por Composer (no se toca, no se sube)
+├── writable/             ficheros que escribe la aplicación
+│   ├── cache/
+│   ├── logs/             registro de errores
+│   ├── session/          ficheros de sesión
+│   ├── uploads/          ficheros subidos
+│   └── debugbar/         datos de la barra de depuración
+├── env                   plantilla del fichero de entorno
+├── spark                 consola de comandos
+├── composer.json
+├── composer.lock
+├── phpunit.xml.dist      configuración de las pruebas
+└── .gitignore
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Carpeta</th>
+<th>¿La editas?</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app/</code></td>
+<td>✅ Siempre</td>
+<td>Aquí va todo tu trabajo.</td>
+</tr>
+<tr>
+<td><code>public/</code></td>
+<td>✅ Solo recursos estáticos</td>
+<td>CSS, JS, imágenes. No toques <code>index.php</code>.</td>
+</tr>
+<tr>
+<td><code>writable/</code></td>
+<td>❌ La usa la aplicación</td>
+<td>Debe tener <strong>permiso de escritura</strong>.</td>
+</tr>
+<tr>
+<td><code>vendor/</code></td>
+<td>❌ Nunca</td>
+<td>Se regenera con Composer; tus cambios se perderían.</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>✅</td>
+<td>Tus pruebas (apartado 21).</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Si aparece <em>Cache unable to write to …/writable/cache</em></p>
+<p>La aplicación no puede escribir en <code>writable/</code>. En Linux y macOS, desde la raíz del proyecto: <code>chmod -R 775 writable</code>.</p>
+</div>
+<hr />
+<h2 id="9-configuracion-de-la-aplicacion">9. CONFIGURACIÓN DE LA APLICACIÓN</h2>
+<p>CodeIgniter se configura de dos formas complementarias:</p>
+<ul>
+<li><strong>Clases de configuración</strong> en <code>app/Config/</code>: valores por defecto de la aplicación, que <strong>sí</strong> se suben a Git.</li>
+<li><strong>Fichero <code>.env</code></strong> en la raíz: valores propios de <strong>cada máquina</strong> (tu URL, tu contraseña de MySQL…), que <strong>no</strong> se suben a Git. Lo que pongas en <code>.env</code> <strong>sustituye</strong> al valor de la clase.</li>
+</ul>
+<h3 id="91-el-fichero-env">9.1. El fichero <code>.env</code></h3>
+<p>El proyecto trae una plantilla llamada <code>env</code> (sin punto). <strong>Cópiala</strong> con el nombre <code>.env</code>:</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>env<span class="w"> </span>.env<span class="w">        </span><span class="c1"># Windows (PowerShell): Copy-Item env .env</span>
+</code></pre></div>
+<p>Abre <code>.env</code>, quita el <code>#</code> de las líneas que necesites y ajústalas:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">#--------------------------------------------------------------------</span>
+<span class="c1"># ENTORNO</span>
+<span class="c1">#--------------------------------------------------------------------</span>
+<span class="na">CI_ENVIRONMENT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">development</span>
+
+<span class="c1">#--------------------------------------------------------------------</span>
+<span class="c1"># APLICACIÓN</span>
+<span class="c1">#--------------------------------------------------------------------</span>
+<span class="na">app.baseURL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'http://ut05-biblioteca.test/'</span>
+<span class="c1"># Quita index.php de las URL generadas</span>
+<span class="na">app.indexPage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">''</span>
+<span class="na">app.appTimezone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'Europe/Madrid'</span>
+
+<span class="c1">#--------------------------------------------------------------------</span>
+<span class="c1"># BASE DE DATOS</span>
+<span class="c1">#--------------------------------------------------------------------</span>
+<span class="na">database.default.hostname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">127.0.0.1</span>
+<span class="na">database.default.database</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">ut05_biblioteca</span>
+<span class="na">database.default.username</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">root</span>
+<span class="na">database.default.password</span><span class="w"> </span><span class="o">=</span>
+<span class="na">database.default.DBDriver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">MySQLi</span>
+<span class="na">database.default.port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">3306</span>
+</code></pre></div>
+<ul>
+<li><code>app.baseURL</code> debe terminar en <code>/</code> y coincidir con la dirección por la que entras. Con <code>php spark serve</code> sería <code>'http://localhost:8080/'</code>.</li>
+<li>Usa el usuario y la contraseña de <strong>tu</strong> MySQL (los que configuraste en Herd o en Lerd).</li>
+<li>La base de datos la crearemos en el apartado 14.</li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">El <code>.env</code> nunca se sube a Git</p>
+<p>Contiene contraseñas y datos de tu máquina. El <code>.gitignore</code> del App Starter ya lo excluye; compruébalo antes del primer <em>commit</em> con <code>git status</code>: <strong>no</strong> debe aparecer <code>.env</code>. En su lugar, el repositorio conserva la plantilla <code>env</code> para que cualquiera pueda crear el suyo.</p>
+</div>
+<h3 id="92-entornos">9.2. Entornos</h3>
+<p>La variable <code>CI_ENVIRONMENT</code> indica en qué <strong>entorno</strong> se ejecuta la aplicación:</p>
+<table>
+<thead>
+<tr>
+<th>Entorno</th>
+<th>Errores</th>
+<th>Barra de depuración</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>development</code></td>
+<td>Se muestran con todo detalle</td>
+<td>Visible</td>
+<td>Tu ordenador, mientras programas.</td>
+</tr>
+<tr>
+<td><code>testing</code></td>
+<td>Se muestran</td>
+<td>No</td>
+<td>Pruebas automáticas (PHPUnit).</td>
+</tr>
+<tr>
+<td><code>production</code></td>
+<td>Se ocultan: página de error genérica y registro en <code>writable/logs</code></td>
+<td>No</td>
+<td>El servidor real. <strong>Valor por defecto.</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Si ves «Whoops! We seem to have hit a snag»</p>
+<p>Estás en <code>production</code> (porque no has creado el <code>.env</code> o no has descomentado <code>CI_ENVIRONMENT</code>) y se ha producido un error. Pon <code>CI_ENVIRONMENT = development</code> para ver el mensaje real.</p>
+</div>
+<p>En el código puedes consultar el entorno con la constante <code>ENVIRONMENT</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span> <span class="k">if</span> <span class="p">(</span><span class="nx">ENVIRONMENT</span> <span class="o">===</span> <span class="s1">'development'</span><span class="p">)</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;p class="notification is-warning"&gt;Estás en modo desarrollo&lt;/p&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">endif</span><span class="p">;</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<h3 id="93-las-clases-de-appconfig">9.3. Las clases de <code>app/Config/</code></h3>
+<p>Cada fichero de <code>app/Config/</code> es una clase con propiedades públicas. Las más importantes:</p>
+<table>
+<thead>
+<tr>
+<th>Fichero</th>
+<th>Qué configura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>App.php</code></td>
+<td>URL base, <code>indexPage</code>, idioma, zona horaria, juego de caracteres.</td>
+</tr>
+<tr>
+<td><code>Routes.php</code></td>
+<td>Las rutas de la aplicación (apartado 11).</td>
+</tr>
+<tr>
+<td><code>Database.php</code></td>
+<td>Conexiones a bases de datos.</td>
+</tr>
+<tr>
+<td><code>Filters.php</code></td>
+<td>Filtros y en qué rutas se aplican (apartado 18).</td>
+</tr>
+<tr>
+<td><code>Session.php</code></td>
+<td>Cómo y dónde se guardan las sesiones.</td>
+</tr>
+<tr>
+<td><code>Security.php</code></td>
+<td>Protección CSRF.</td>
+</tr>
+<tr>
+<td><code>Validation.php</code></td>
+<td>Reglas de validación y plantillas de errores.</td>
+</tr>
+<tr>
+<td><code>Autoload.php</code></td>
+<td><em>Helpers</em> que se cargan siempre y espacios de nombres adicionales.</td>
+</tr>
+</tbody>
+</table>
+<p>Fragmento de <code>app/Config/App.php</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">namespace</span> <span class="nx">Config</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Config\BaseConfig</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">App</span> <span class="k">extends</span> <span class="nx">BaseConfig</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="nx">string</span> <span class="nv">$baseURL</span> <span class="o">=</span> <span class="s1">'http://localhost:8080/'</span><span class="p">;</span>
+    <span class="k">public</span> <span class="nx">string</span> <span class="nv">$indexPage</span> <span class="o">=</span> <span class="s1">'index.php'</span><span class="p">;</span>
+    <span class="k">public</span> <span class="nx">string</span> <span class="nv">$defaultLocale</span> <span class="o">=</span> <span class="s1">'en'</span><span class="p">;</span>
+    <span class="k">public</span> <span class="k">array</span> <span class="nv">$supportedLocales</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'en'</span><span class="p">];</span>
+    <span class="k">public</span> <span class="nx">string</span> <span class="nv">$appTimezone</span> <span class="o">=</span> <span class="s1">'UTC'</span><span class="p">;</span>
+    <span class="c1">// ...</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Para leer la configuración desde tu código:</p>
+<div class="highlight"><pre><span></span><code><span class="x">$zona = config('App')-&gt;appTimezone;      // 'Europe/Madrid' si lo pusiste en .env</span>
+<span class="x">$entorno = env('CI_ENVIRONMENT', 'production');</span>
+</code></pre></div>
+<p><strong>Regla de los nombres en <code>.env</code>:</strong> <code>nombre_de_la_clase_en_minúsculas.propiedad</code>. Por eso <code>app.baseURL</code> sustituye a <code>Config\App::$baseURL</code>.</p>
+<h3 id="94-una-configuracion-propia">9.4. Una configuración propia</h3>
+<p>Las constantes de <strong>tu</strong> aplicación (días de préstamo, libros por página, correo de la biblioteca…) no deben estar repartidas por los controladores. Crea tu propia clase de configuración:</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>spark<span class="w"> </span>make:config<span class="w"> </span>Biblioteca
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="c1">// app/Config/Biblioteca.php</span>
+<span class="k">namespace</span> <span class="nx">Config</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Config\BaseConfig</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Biblioteca</span> <span class="k">extends</span> <span class="nx">BaseConfig</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="nx">int</span> <span class="nv">$diasPrestamo</span> <span class="o">=</span> <span class="mi">15</span><span class="p">;</span>
+    <span class="k">public</span> <span class="nx">int</span> <span class="nv">$librosPorPagina</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+    <span class="k">public</span> <span class="nx">string</span> <span class="nv">$correoBiblioteca</span> <span class="o">=</span> <span class="s1">'biblioteca@ieslosalbares.es'</span><span class="p">;</span>
+
+    <span class="sd">/** Géneros del catálogo: clave que se guarda =&gt; texto que se muestra */</span>
+    <span class="k">public</span> <span class="k">array</span> <span class="nv">$generos</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s1">'novela'</span>  <span class="o">=&gt;</span> <span class="s1">'Novela'</span><span class="p">,</span>
+        <span class="s1">'poesia'</span>  <span class="o">=&gt;</span> <span class="s1">'Poesía'</span><span class="p">,</span>
+        <span class="s1">'teatro'</span>  <span class="o">=&gt;</span> <span class="s1">'Teatro'</span><span class="p">,</span>
+        <span class="s1">'ensayo'</span>  <span class="o">=&gt;</span> <span class="s1">'Ensayo'</span><span class="p">,</span>
+        <span class="s1">'tecnico'</span> <span class="o">=&gt;</span> <span class="s1">'Técnico'</span><span class="p">,</span>
+    <span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="x">$dias = config('Biblioteca')-&gt;diasPrestamo;   // 15, o lo que diga biblioteca.diasPrestamo en .env</span>
+</code></pre></div>
+<h3 id="95-idioma-espanol">9.5. Idioma español</h3>
+<p>Los mensajes del framework (por ejemplo, los errores de validación) vienen en inglés. Para tenerlos en castellano:</p>
+<div class="highlight"><pre><span></span><code>composer<span class="w"> </span>require<span class="w"> </span>codeigniter4/translations
+</code></pre></div>
+<p>y en <code>.env</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="na">app.defaultLocale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'es'</span>
+</code></pre></div>
+<p>Añade también <code>'es'</code> a <code>$supportedLocales</code> en <code>app/Config/App.php</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">public array $supportedLocales = ['es', 'en'];</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<p>Haz una tabla con dos columnas, <strong>Va a Git</strong> y <strong>No va a Git</strong>, y clasifica: <code>app/</code>, <code>public/</code>, <code>vendor/</code>, <code>writable/logs/log-2026-12-01.log</code>, <code>.env</code>, <code>env</code>, <code>composer.json</code>, <code>composer.lock</code>, <code>spark</code>. Justifica tres de ellos.</p>
+</div>
+<hr />
+<h2 id="10-spark-git-y-herramientas-de-depuracion">10. SPARK, GIT Y HERRAMIENTAS DE DEPURACIÓN</h2>
+<h3 id="101-la-consola-spark">10.1. La consola Spark</h3>
+<p><code>spark</code> es la herramienta de línea de comandos de CodeIgniter. Se ejecuta desde la <strong>raíz del proyecto</strong>:</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>spark<span class="w"> </span>list<span class="w">         </span><span class="c1"># todos los comandos disponibles</span>
+php<span class="w"> </span>spark<span class="w"> </span><span class="nb">help</span><span class="w"> </span>make:controller
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>php spark serve</code></td>
+<td>Servidor de desarrollo en <code>http://localhost:8080</code>.</td>
+</tr>
+<tr>
+<td><code>php spark routes</code></td>
+<td>Lista todas las rutas definidas. <strong>Úsalo mucho.</strong></td>
+</tr>
+<tr>
+<td><code>php spark make:controller Libros</code></td>
+<td>Crea <code>app/Controllers/Libros.php</code>.</td>
+</tr>
+<tr>
+<td><code>php spark make:model LibroModel</code></td>
+<td>Crea <code>app/Models/LibroModel.php</code>.</td>
+</tr>
+<tr>
+<td><code>php spark make:migration CrearLibros</code></td>
+<td>Crea una migración (apartado 14).</td>
+</tr>
+<tr>
+<td><code>php spark make:seeder LibroSeeder</code></td>
+<td>Crea un <em>seeder</em>.</td>
+</tr>
+<tr>
+<td><code>php spark make:filter Autenticado</code></td>
+<td>Crea un filtro (apartado 18).</td>
+</tr>
+<tr>
+<td><code>php spark make:config Biblioteca</code></td>
+<td>Crea una clase de configuración.</td>
+</tr>
+<tr>
+<td><code>php spark db:create ut05_biblioteca</code></td>
+<td>Crea la base de datos.</td>
+</tr>
+<tr>
+<td><code>php spark migrate</code></td>
+<td>Ejecuta las migraciones pendientes.</td>
+</tr>
+<tr>
+<td><code>php spark db:seed LibroSeeder</code></td>
+<td>Ejecuta un <em>seeder</em>.</td>
+</tr>
+<tr>
+<td><code>php spark cache:clear</code></td>
+<td>Vacía la caché.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Con Lerd</p>
+<p>Si en tu Xubuntu <code>php</code> no se encuentra fuera del contenedor, ejecuta los comandos como <code>lerd php spark routes</code>.</p>
+</div>
+<h3 id="102-el-proyecto-en-git-y-github">10.2. El proyecto en Git y GitHub</h3>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>ut05-biblioteca
+git<span class="w"> </span>init
+git<span class="w"> </span>status<span class="w">          </span><span class="c1"># comprueba que NO aparecen .env ni vendor/</span>
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Proyecto CodeIgniter 4 recién instalado"</span>
+git<span class="w"> </span>branch<span class="w"> </span>-M<span class="w"> </span>main
+git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>https://github.com/tu_usuario/ut05-biblioteca.git
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre></div>
+<p>Quien clone tu repositorio tendrá que hacer:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/tu_usuario/ut05-biblioteca.git
+<span class="nb">cd</span><span class="w"> </span>ut05-biblioteca
+composer<span class="w"> </span>install<span class="w">           </span><span class="c1"># recrea vendor/</span>
+cp<span class="w"> </span>env<span class="w"> </span>.env<span class="w">                </span><span class="c1"># y ajustar .env</span>
+php<span class="w"> </span>spark<span class="w"> </span>migrate<span class="w">          </span><span class="c1"># crea las tablas (apartado 14)</span>
+php<span class="w"> </span>spark<span class="w"> </span>db:seed<span class="w"> </span>LibroSeeder
+</code></pre></div>
+<p>Escribe esos pasos en el <code>README.md</code> del proyecto: es parte de la documentación (apartado 22).</p>
+<p>Haz <em>commits</em> pequeños y con mensajes claros cada vez que termines algo que funcione: «Ruta y controlador del listado de libros», «Validación del formulario de alta»…</p>
+<h3 id="103-el-editor">10.3. El editor</h3>
+<ul>
+<li><strong>VS Code:</strong> abre la <strong>carpeta del proyecto</strong> (no <code>app/</code> ni <code>public/</code>). Con <em>PHP Intelephense</em> tendrás autocompletado de las clases de CodeIgniter, porque las lee de <code>vendor/</code>.</li>
+<li><strong>PhpStorm:</strong> <em>Open</em> → carpeta del proyecto. Comprueba en <em>Settings → PHP</em> que el intérprete es el PHP 8.4 de Herd o Lerd. PhpStorm detecta <code>composer.json</code> y entiende el <em>autoload</em>.</li>
+</ul>
+<h3 id="104-la-barra-de-depuracion">10.4. La barra de depuración</h3>
+<p>En el entorno <code>development</code>, en la esquina inferior derecha de cada página aparece el icono de CodeIgniter. Al pulsarlo se abre la <strong>barra de depuración</strong> (<em>Debug Toolbar</em>), que muestra:</p>
+<table>
+<thead>
+<tr>
+<th>Pestaña</th>
+<th>Información</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Timeline</em></td>
+<td>Cuánto tarda cada parte de la petición.</td>
+</tr>
+<tr>
+<td><em>Database</em></td>
+<td>Las consultas SQL ejecutadas y su duración.</td>
+</tr>
+<tr>
+<td><em>Views</em></td>
+<td>Las vistas que se han cargado.</td>
+</tr>
+<tr>
+<td><em>Files</em></td>
+<td>Los ficheros PHP incluidos.</td>
+</tr>
+<tr>
+<td><em>Routes</em></td>
+<td>La ruta que ha atendido la petición y el controlador usado.</td>
+</tr>
+<tr>
+<td><em>Vars</em></td>
+<td>Variables de la vista, de <code>$_GET</code>, <code>$_POST</code>, sesión, cookies y cabeceras.</td>
+</tr>
+</tbody>
+</table>
+<p>Es la evolución de lo que hacías en la UT4 con <code>var_dump($_SESSION)</code>.</p>
+<h3 id="105-otras-herramientas">10.5. Otras herramientas</h3>
+<div class="highlight"><pre><span></span><code><span class="x">d($libro);          // muestra la variable con formato (Kint) y sigue</span>
+<span class="x">dd($libros);        // muestra la variable y DETIENE la ejecución ("dump and die")</span>
+
+<span class="x">log_message('error', 'No se encontró el libro {id}', ['id' =&gt; $id]);</span>
+<span class="x">log_message('info', 'Préstamo registrado');</span>
+</code></pre></div>
+<ul>
+<li>Los mensajes de <code>log_message()</code> y los errores se guardan en <code>writable/logs/log-AAAA-MM-DD.log</code>.</li>
+<li><strong>Xdebug</strong> funciona igual que en la UT4. Pon el punto de ruptura en el método del controlador.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<p>Escribe la secuencia completa de comandos, en orden, para: crear un proyecto CodeIgniter llamado <code>ut05-prueba</code>, preparar su <code>.env</code> en modo desarrollo, comprobar sus rutas y subirlo a un repositorio nuevo de GitHub.</p>
+</div>
+<hr />
+<p><a href="../02-composer/">← Anterior: Composer</a> · <a href="../04-rutas-controladores/">Siguiente: Rutas y controladores →</a></p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Construído con <a href="https://properdocs.org/">ProperDocs</a> usando un <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> provisto por <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versiones">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+      <script src="../../../js/copy-button.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

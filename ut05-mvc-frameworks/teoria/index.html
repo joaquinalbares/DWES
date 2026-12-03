@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut05-mvc-frameworks/teoria/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Presentación - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/estilo.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var properdocs_page_name = "Presentaci\u00f3n";
+        var properdocs_page_input_path = "ut05-mvc-frameworks/teoria/index.md";
+        var properdocs_page_url = "/DWES/ut05-mvc-frameworks/teoria/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Desarrollo Web en Entorno Servidor 2026/27
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" title="Escriba el término de búsqueda aquí" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegación">
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://joaquinalbares.github.io/">HOME</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Inicio</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Antes de empezar</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../previo/buenas-practicas/">Buenas prácticas en desarrollo web</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../previo/configuracion-vscode/">Configuración de VS Code para PHP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT1 · ARQUITECTURA Y DESARROLLO WEB</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ut01-arquitectura-web/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../ut01-arquitectura-web/practicas/p01-postman-http/">P01 · Postman y peticiones HTTP (GET/POST)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT2 · SINTAXIS BÁSICA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ut02-sintaxis-basica-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ut02-sintaxis-basica-php/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT3 · SINTAXIS AVANZADA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ut03-sintaxis-avanzada-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../ut03-sintaxis-avanzada-php/practicas/guia-resolucion/">Guía de Resolución de ejercicios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../ut03-sintaxis-avanzada-php/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../ut03-sintaxis-avanzada-php/practicas/P03-resuelta/">Práctica 03 resuelta</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Ejercicios de Clase</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../ut03-sintaxis-avanzada-php/practicas/c01-tabla/">Tabla E-P-S</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../ut03-sintaxis-avanzada-php/practicas/ejemplos-formularios/">Ejemplos de uso de formularios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../ut03-sintaxis-avanzada-php/practicas/c03-subida-ficheros/">Subida de Ficheros</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT4 · UT4 · COOKIES, SESIONES Y SEGURIDAD</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ut04-cookies-sesiones-seguridad/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" >Teoría</a>
+    <ul class="current">
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">Presentación</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#ra-y-contenidos">RA Y CONTENIDOS</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#resultados-de-aprendizaje">RESULTADOS DE APRENDIZAJE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#contenidos">CONTENIDOS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#organizacion-de-los-apuntes">ORGANIZACIÓN DE LOS APUNTES</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#calificacion">CALIFICACIÓN</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#material-que-necesitas">MATERIAL QUE NECESITAS</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menú de navegación en móvil">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Desarrollo Web en Entorno Servidor 2026/27</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Documentos"></a></li>
+          <li class="breadcrumb-item">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</li>
+          <li class="breadcrumb-item">Teoría</li>
+      <li class="breadcrumb-item active">Presentación</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="ut5-patron-mvc-y-frameworks-servidor">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</h1>
+<h2 id="ra-y-contenidos">RA Y CONTENIDOS</h2>
+<h3 id="resultados-de-aprendizaje">RESULTADOS DE APRENDIZAJE</h3>
+<p>En esta unidad se trabajan por completo el <strong>RA5</strong> y el <strong>RA8</strong>. Es la unidad más larga del módulo (72 h): al terminarla sabrás construir una aplicación web completa con <strong>CodeIgniter 4</strong>, que seguiremos usando en la UT6 (acceso a datos) y en la UT7 (servicios web).</p>
+<p><strong>RA5.</strong> Desarrolla aplicaciones web identificando y aplicando mecanismos para separar el código de presentación de la lógica de negocio.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">CE</th>
+<th>Criterio de evaluación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">a)</td>
+<td>Se han identificado las ventajas de separar la lógica de negocio de los aspectos de presentación de la aplicación.</td>
+</tr>
+<tr>
+<td style="text-align: center;">b)</td>
+<td>Se han analizado y utilizado mecanismos y frameworks que permiten realizar esta separación y sus características principales.</td>
+</tr>
+<tr>
+<td style="text-align: center;">c)</td>
+<td>Se han utilizado objetos y controles en el servidor para generar el aspecto visual de la aplicación web en el cliente.</td>
+</tr>
+<tr>
+<td style="text-align: center;">d)</td>
+<td>Se han utilizado formularios generados de forma dinámica para responder a los eventos de la aplicación web.</td>
+</tr>
+<tr>
+<td style="text-align: center;">e)</td>
+<td>Se han identificado y aplicado los parámetros relativos a la configuración de la aplicación web.</td>
+</tr>
+<tr>
+<td style="text-align: center;">f)</td>
+<td>Se han escrito aplicaciones web con mantenimiento de estado y separación de la lógica de negocio.</td>
+</tr>
+<tr>
+<td style="text-align: center;">g)</td>
+<td>Se han aplicado los principios y patrones de diseño de la programación orientada a objetos.</td>
+</tr>
+<tr>
+<td style="text-align: center;">h)</td>
+<td>Se ha probado y documentado el código.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>RA8.</strong> Genera páginas web dinámicas analizando y utilizando tecnologías y frameworks del servidor web que añadan código al lenguaje de marcas.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">CE</th>
+<th>Criterio de evaluación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">a)</td>
+<td>Se han identificado las diferencias entre la ejecución de código en el servidor y en el cliente web.</td>
+</tr>
+<tr>
+<td style="text-align: center;">b)</td>
+<td>Se han reconocido las ventajas de unir ambas tecnologías en el proceso de desarrollo de programas.</td>
+</tr>
+<tr>
+<td style="text-align: center;">c)</td>
+<td>Se han identificado las tecnologías y frameworks relacionados con la generación por parte del servidor de páginas web con guiones embebidos.</td>
+</tr>
+<tr>
+<td style="text-align: center;">d)</td>
+<td>Se han utilizado estas tecnologías y frameworks para generar páginas web que incluyan interacción con el usuario.</td>
+</tr>
+<tr>
+<td style="text-align: center;">e)</td>
+<td>Se han utilizado estas tecnologías y frameworks para generar páginas web que incluyan verificación de formularios.</td>
+</tr>
+<tr>
+<td style="text-align: center;">f)</td>
+<td>Se han utilizado estas tecnologías y frameworks para generar páginas web que incluyan modificación dinámica de su contenido y su estructura.</td>
+</tr>
+<tr>
+<td style="text-align: center;">g)</td>
+<td>Se han aplicado estas tecnologías y frameworks en la programación de aplicaciones web.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contenidos">CONTENIDOS</h3>
+<ul>
+<li>Patrones de diseño: separación de capas, patrón MVC y controlador frontal.</li>
+<li>Programación orientada a objetos en PHP: clases, herencia, interfaces, <em>traits</em>, espacios de nombres y carga automática.</li>
+<li>Gestor de dependencias <strong>Composer</strong>.</li>
+<li>Frameworks del servidor. <strong>CodeIgniter 4</strong>: instalación, estructura y configuración.</li>
+<li>Rutas.</li>
+<li>Controladores.</li>
+<li>Vistas: plantillas, <em>layouts</em> y <em>helpers</em>.</li>
+<li>Modelo: configuración de la base de datos, modelos, migraciones y <em>seeders</em> (se amplía en la UT6).</li>
+<li>Formularios dinámicos y validación avanzada.</li>
+<li>Mantenimiento del estado en el framework: sesiones, mensajes <em>flash</em> y filtros de acceso.</li>
+<li>Páginas dinámicas: ejecución en servidor y en cliente, respuestas JSON, Axios y Alpine.js.</li>
+<li>Pruebas automáticas con PHPUnit y documentación del código.</li>
+</ul>
+<h3 id="organizacion-de-los-apuntes">ORGANIZACIÓN DE LOS APUNTES</h3>
+<p>La teoría de esta unidad está dividida en varias páginas. Síguelas en orden: cada una se apoya en la anterior y todas construyen la <strong>misma aplicación de ejemplo</strong>, una pequeña <em>Biblioteca</em> del instituto.</p>
+<table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Apartados</th>
+<th>CE principales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01-mvc-poo/">MVC y programación orientada a objetos</a></td>
+<td>1. Separar presentación y lógica · 2. El patrón MVC · 3. POO en PHP · 4. Principios y patrones</td>
+<td>RA5 – CE a), b), g)</td>
+</tr>
+<tr>
+<td><a href="02-composer/">Composer</a></td>
+<td>5. Gestión de dependencias con Composer</td>
+<td>RA5 – CE b), g) · RA8 – CE c)</td>
+</tr>
+<tr>
+<td><a href="03-codeigniter/">Instalación y configuración de CodeIgniter 4</a></td>
+<td>6. Frameworks del servidor · 7. Instalación · 8. Estructura · 9. Configuración · 10. Spark, Git y depuración</td>
+<td>RA5 – CE b), e) · RA8 – CE c), g)</td>
+</tr>
+<tr>
+<td><a href="04-rutas-controladores/">Rutas y controladores</a></td>
+<td>11. Rutas · 12. Controladores</td>
+<td>RA5 – CE b) · RA8 – CE d), g)</td>
+</tr>
+<tr>
+<td><a href="05-vistas/">Vistas</a></td>
+<td>13. Vistas, <em>layouts</em> y <em>helpers</em></td>
+<td>RA5 – CE a), c) · RA8 – CE c), d)</td>
+</tr>
+<tr>
+<td><a href="06-modelo/">El modelo</a></td>
+<td>14. Base de datos, modelos, migraciones y <em>seeders</em></td>
+<td>RA5 – CE b), f) · RA8 – CE g)</td>
+</tr>
+<tr>
+<td><a href="07-formularios-validacion/">Formularios y validación</a></td>
+<td>15. Formularios dinámicos · 16. Validación</td>
+<td>RA5 – CE c), d) · RA8 – CE d), e)</td>
+</tr>
+<tr>
+<td><a href="08-estado-filtros/">Estado y filtros</a></td>
+<td>17. Sesiones y mensajes <em>flash</em> · 18. Filtros y control de acceso</td>
+<td>RA5 – CE f)</td>
+</tr>
+<tr>
+<td><a href="09-paginas-dinamicas/">Páginas dinámicas</a></td>
+<td>19. Servidor y cliente · 20. JSON, Axios y Alpine.js</td>
+<td>RA8 – CE a), b), f)</td>
+</tr>
+<tr>
+<td><a href="10-pruebas-documentacion/">Pruebas y documentación</a></td>
+<td>21. Pruebas con PHPUnit · 22. Documentación · 23. Autoevaluación</td>
+<td>RA5 – CE h)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Qué necesitas tener claro de unidades anteriores</p>
+<ul>
+<li><strong>UT1:</strong> peticiones y respuestas HTTP, métodos GET y POST, códigos de estado.</li>
+<li><strong>UT3:</strong> arrays, funciones, formularios, <code>htmlspecialchars()</code> y validación con <code>filter_var()</code>.</li>
+<li><strong>UT4:</strong> sesiones, mensajes <em>flash</em>, contraseñas con <code>password_hash()</code>, CSRF y control de acceso por roles.</li>
+</ul>
+<p>En esta unidad no aprenderás cosas «nuevas» que sustituyan a esas: aprenderás a <strong>organizarlas</strong>. Verás que el framework hace lo mismo que tú hacías a mano, pero de una forma ordenada y reutilizable.</p>
+</div>
+<h3 id="calificacion">CALIFICACIÓN</h3>
+<p>El RA5 y el RA8 se califican <strong>por separado</strong> y cada uno se aprueba con una nota igual o superior a 5. Según la programación docente, la nota se calcula así:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">RA</th>
+<th style="text-align: center;">Examen teórico-práctico</th>
+<th style="text-align: center;">Prácticas del Aula Virtual</th>
+<th style="text-align: center;">Ejercicios de clase</th>
+<th style="text-align: center;">Revisión de la libreta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">RA5</td>
+<td style="text-align: center;">45 %</td>
+<td style="text-align: center;">25 %</td>
+<td style="text-align: center;">15 %</td>
+<td style="text-align: center;">15 %</td>
+</tr>
+<tr>
+<td style="text-align: center;">RA8</td>
+<td style="text-align: center;">45 %</td>
+<td style="text-align: center;">25 %</td>
+<td style="text-align: center;">20 %</td>
+<td style="text-align: center;">10 %</td>
+</tr>
+</tbody>
+</table>
+<p>Además, necesitas al menos un 4 en el examen y un 5 en la media ponderada de los otros tres instrumentos (ver los <a href="../../#34-requisitos-minimos-para-superar-un-ra">criterios de calificación</a>).</p>
+<div class="admonition note">
+<p class="admonition-title">El RA5 y la empresa</p>
+<p>El RA5 se comparte con la formación en empresa. El informe de tu tutor o tutora de empresa forma parte de la nota de <strong>ejercicios de clase</strong> del RA5.</p>
+</div>
+<h3 id="material-que-necesitas">MATERIAL QUE NECESITAS</h3>
+<ul>
+<li>Herd (Windows 11 y macOS) o Lerd (Xubuntu 24.04) con <strong>PHP 8.4</strong> y <strong>MySQL</strong>.</li>
+<li><strong>Composer 2</strong> (en el apartado 5 verás cómo comprobarlo o instalarlo).</li>
+<li>VS Code o PhpStorm.</li>
+<li>Git y tu cuenta de GitHub.</li>
+<li>La libreta de clase: en cada página encontrarás recuadros <strong>📓 En tu libreta</strong> con trazas, diagramas y esquemas que se revisan en clase.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navegación de pie de página">
+        <a href="../../ut04-cookies-sesiones-seguridad/practicas/boletin/" class="btn btn-neutral float-left" title="Prácticas"><span class="icon icon-circle-arrow-left"></span> Anterior</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Construído con <a href="https://properdocs.org/">ProperDocs</a> usando un <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> provisto por <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versiones">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../../ut04-cookies-sesiones-seguridad/practicas/boletin/" style="color: #fcfcfc">&laquo; Anterior</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+      <script src="../../js/copy-button.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

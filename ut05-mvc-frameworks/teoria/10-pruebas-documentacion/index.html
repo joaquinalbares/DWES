@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut05-mvc-frameworks/teoria/10-pruebas-documentacion/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>UT5 · PRUEBAS Y DOCUMENTACIÓN - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../css/estilo.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var properdocs_page_name = "UT5 \u00b7 PRUEBAS Y DOCUMENTACI\u00d3N";
+        var properdocs_page_input_path = "ut05-mvc-frameworks/teoria/10-pruebas-documentacion.md";
+        var properdocs_page_url = "/DWES/ut05-mvc-frameworks/teoria/10-pruebas-documentacion/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Desarrollo Web en Entorno Servidor 2026/27
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" title="Escriba el término de búsqueda aquí" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegación">
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://joaquinalbares.github.io/">HOME</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Inicio</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Antes de empezar</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/buenas-practicas/">Buenas prácticas en desarrollo web</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/configuracion-vscode/">Configuración de VS Code para PHP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT1 · ARQUITECTURA Y DESARROLLO WEB</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut01-arquitectura-web/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut01-arquitectura-web/practicas/p01-postman-http/">P01 · Postman y peticiones HTTP (GET/POST)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT2 · SINTAXIS BÁSICA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT3 · SINTAXIS AVANZADA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/guia-resolucion/">Guía de Resolución de ejercicios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/P03-resuelta/">Práctica 03 resuelta</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Ejercicios de Clase</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c01-tabla/">Tabla E-P-S</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/ejemplos-formularios/">Ejemplos de uso de formularios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c03-subida-ficheros/">Subida de Ficheros</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT4 · UT4 · COOKIES, SESIONES Y SEGURIDAD</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Teoría</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../">Presentación</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menú de navegación en móvil">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Desarrollo Web en Entorno Servidor 2026/27</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
+      <li class="breadcrumb-item active">UT5 · PRUEBAS Y DOCUMENTACIÓN</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="ut5-pruebas-y-documentacion">UT5 · PRUEBAS Y DOCUMENTACIÓN</h1>
+<p><em>RA5 – CE h)</em></p>
+<hr />
+<h2 id="21-pruebas-automaticas-con-phpunit">21. PRUEBAS AUTOMÁTICAS CON PHPUNIT</h2>
+<p>Hasta ahora has probado tus aplicaciones <strong>a mano</strong>: abrir el navegador, rellenar el formulario, mirar el resultado. Funciona, pero cada vez que cambias algo tendrías que repetir <strong>todas</strong> las pruebas para asegurarte de que no has roto nada.</p>
+<p>Una <strong>prueba automática</strong> es un programa que comprueba que otro programa hace lo que debe. Se escribe una vez y se ejecuta con un comando todas las veces que quieras, en segundos.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de prueba</th>
+<th>Qué comprueba</th>
+<th>Ejemplo en la biblioteca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unitaria</strong></td>
+<td>Una clase o un método aislado, sin base de datos ni navegador.</td>
+<td>La regla <code>isbn</code> acepta y rechaza los valores correctos.</td>
+</tr>
+<tr>
+<td><strong>De integración</strong></td>
+<td>Varias piezas juntas, por ejemplo el modelo con una base de datos de pruebas.</td>
+<td><code>prestar()</code> no presta un libro ya prestado (UT6).</td>
+</tr>
+<tr>
+<td><strong>Funcional (<em>feature</em>)</strong></td>
+<td>Una petición HTTP completa: ruta, filtros, controlador y vista.</td>
+<td>Sin sesión, <code>GET /libros/nuevo</code> redirige al inicio de sesión.</td>
+</tr>
+</tbody>
+</table>
+<p>CodeIgniter trae <strong>PHPUnit</strong>, la herramienta estándar de pruebas en PHP, ya instalada (en <code>require-dev</code>) y configurada (<code>phpunit.xml.dist</code>).</p>
+<h3 id="211-estructura-y-ejecucion">21.1. Estructura y ejecución</h3>
+<div class="highlight"><pre><span></span><code>tests/
+├── _support/        clases de ayuda para las pruebas
+├── database/        ejemplos de pruebas con base de datos
+├── session/         ejemplos de pruebas con sesión
+└── unit/            pruebas unitarias
+</code></pre></div>
+<p>Ejecuta todas las pruebas desde la raíz del proyecto:</p>
+<div class="highlight"><pre><span></span><code>composer<span class="w"> </span><span class="nb">test</span><span class="w">                    </span><span class="c1"># atajo definido en composer.json</span>
+vendor/bin/phpunit<span class="w">               </span><span class="c1"># lo mismo (en Windows: vendor\bin\phpunit)</span>
+vendor/bin/phpunit<span class="w"> </span>tests/unit/ReglasBibliotecaTest.php<span class="w">     </span><span class="c1"># solo un fichero</span>
+vendor/bin/phpunit<span class="w"> </span>--filter<span class="w"> </span>testIsbnValido<span class="w">                  </span><span class="c1"># solo una prueba</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>PHPUnit 10.5 by Sebastian Bergmann and contributors.
+
+.....                                                               5 / 5 (100%)
+
+OK (5 tests, 9 assertions)
+</code></pre></div>
+<p>Cada punto es una prueba superada. Una <code>F</code> es un fallo (la comprobación no se cumple) y una <code>E</code>, un error (excepción inesperada).</p>
+<div class="admonition note">
+<p class="admonition-title">Las pruebas se ejecutan en el entorno <code>testing</code></p>
+<p><code>phpunit.xml.dist</code> fija <code>CI_ENVIRONMENT = testing</code>. En ese entorno CodeIgniter usa el grupo de base de datos <code>tests</code> de <code>app/Config/Database.php</code>, para que las pruebas <strong>nunca</strong> toquen tus datos reales. Las pruebas con base de datos las verás en la UT6.</p>
+</div>
+<h3 id="212-anatomia-de-una-prueba">21.2. Anatomía de una prueba</h3>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="c1">// tests/unit/ReglasBibliotecaTest.php</span>
+
+<span class="k">use</span> <span class="nx">App\Validation\ReglasBiblioteca</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Test\CIUnitTestCase</span><span class="p">;</span>
+
+<span class="sd">/**</span>
+<span class="sd"> * @internal</span>
+<span class="sd"> */</span>
+<span class="k">final</span> <span class="k">class</span> <span class="nc">ReglasBibliotecaTest</span> <span class="k">extends</span> <span class="nx">CIUnitTestCase</span>
+<span class="p">{</span>
+    <span class="k">private</span> <span class="nx">ReglasBiblioteca</span> <span class="nv">$reglas</span><span class="p">;</span>
+
+    <span class="k">protected</span> <span class="k">function</span> <span class="nf">setUp</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="k">parent</span><span class="o">::</span><span class="na">setUp</span><span class="p">();</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">reglas</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">ReglasBiblioteca</span><span class="p">();</span>   <span class="c1">// se ejecuta antes de CADA prueba</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">testIsbnValido</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">assertTrue</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">reglas</span><span class="o">-&gt;</span><span class="na">isbn</span><span class="p">(</span><span class="s1">'978-84-376-0494-7'</span><span class="p">));</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">testIsbnSinGuionesTambienEsValido</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">assertTrue</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">reglas</span><span class="o">-&gt;</span><span class="na">isbn</span><span class="p">(</span><span class="s1">'9788437604947'</span><span class="p">));</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">testIsbnConDigitoDeControlErroneo</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="nv">$error</span> <span class="o">=</span> <span class="k">null</span><span class="p">;</span>
+
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">assertFalse</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">reglas</span><span class="o">-&gt;</span><span class="na">isbn</span><span class="p">(</span><span class="s1">'978-84-376-0494-8'</span><span class="p">,</span> <span class="nv">$error</span><span class="p">));</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">assertSame</span><span class="p">(</span><span class="s1">'El dígito de control del ISBN no es correcto.'</span><span class="p">,</span> <span class="nv">$error</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">testIsbnConLongitudIncorrecta</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">assertFalse</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">reglas</span><span class="o">-&gt;</span><span class="na">isbn</span><span class="p">(</span><span class="s1">'12345'</span><span class="p">));</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>La clase hereda de <code>CIUnitTestCase</code> (que a su vez hereda del <code>TestCase</code> de PHPUnit) y su nombre termina en <code>Test</code>.</li>
+<li>Cada método público que empieza por <code>test</code> es una prueba. Su nombre explica <strong>qué</strong> comprueba.</li>
+<li>Cada prueba sigue el esquema <strong>preparar → actuar → comprobar</strong> (<em>Arrange, Act, Assert</em>).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Aserción</th>
+<th>Comprueba que…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assertTrue($x)</code> / <code>assertFalse($x)</code></td>
+<td><code>$x</code> es <code>true</code> / <code>false</code>.</td>
+</tr>
+<tr>
+<td><code>assertSame($esperado, $real)</code></td>
+<td>Son iguales y del mismo tipo (<code>===</code>).</td>
+</tr>
+<tr>
+<td><code>assertEquals($esperado, $real)</code></td>
+<td>Son iguales (<code>==</code>).</td>
+</tr>
+<tr>
+<td><code>assertCount(3, $array)</code></td>
+<td>El array tiene 3 elementos.</td>
+</tr>
+<tr>
+<td><code>assertNull($x)</code> / <code>assertNotNull($x)</code></td>
+<td><code>$x</code> es / no es <code>null</code>.</td>
+</tr>
+<tr>
+<td><code>assertStringContainsString('a', $texto)</code></td>
+<td>El texto contiene la subcadena.</td>
+</tr>
+<tr>
+<td><code>assertArrayHasKey('id', $array)</code></td>
+<td>El array tiene esa clave.</td>
+</tr>
+<tr>
+<td><code>expectException(Excepcion::class)</code></td>
+<td>Lo que viene después lanza esa excepción.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="213-pruebas-funcionales-peticiones-completas">21.3. Pruebas funcionales: peticiones completas</h3>
+<p>Con el <em>trait</em> <code>FeatureTestTrait</code> (apartado 3.7) puedes simular una petición y comprobar la respuesta <strong>sin abrir el navegador</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="c1">// tests/feature/AccesoTest.php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Test\CIUnitTestCase</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Test\FeatureTestTrait</span><span class="p">;</span>
+
+<span class="sd">/**</span>
+<span class="sd"> * @internal</span>
+<span class="sd"> */</span>
+<span class="k">final</span> <span class="k">class</span> <span class="nc">AccesoTest</span> <span class="k">extends</span> <span class="nx">CIUnitTestCase</span>
+<span class="p">{</span>
+    <span class="k">use</span> <span class="nx">FeatureTestTrait</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">testElFormularioDeLoginSeMuestra</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="nv">$resultado</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'login'</span><span class="p">);</span>
+
+        <span class="nv">$resultado</span><span class="o">-&gt;</span><span class="na">assertOK</span><span class="p">();</span>                        <span class="c1">// código 200</span>
+        <span class="nv">$resultado</span><span class="o">-&gt;</span><span class="na">assertSee</span><span class="p">(</span><span class="s1">'Iniciar sesión'</span><span class="p">);</span>       <span class="c1">// el texto aparece en el HTML</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">testSinSesionNoSePuedeDarDeAltaUnLibro</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="nv">$resultado</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'libros/nuevo'</span><span class="p">);</span>
+
+        <span class="nv">$resultado</span><span class="o">-&gt;</span><span class="na">assertRedirect</span><span class="p">();</span>                  <span class="c1">// el filtro ha redirigido</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">assertStringContainsString</span><span class="p">(</span><span class="s1">'login'</span><span class="p">,</span> <span class="nv">$resultado</span><span class="o">-&gt;</span><span class="na">getRedirectUrl</span><span class="p">());</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">testUnSocioNoPuedeDarDeAltaUnLibro</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="nv">$resultado</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">withSession</span><span class="p">([</span>
+            <span class="s1">'usuario'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'id'</span> <span class="o">=&gt;</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">'nombre'</span> <span class="o">=&gt;</span> <span class="s1">'Marcos'</span><span class="p">,</span> <span class="s1">'rol'</span> <span class="o">=&gt;</span> <span class="s1">'socio'</span><span class="p">],</span>
+        <span class="p">])</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'libros/nuevo'</span><span class="p">);</span>
+
+        <span class="nv">$resultado</span><span class="o">-&gt;</span><span class="na">assertStatus</span><span class="p">(</span><span class="mi">403</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">testUnaBibliotecariaVeElFormularioDeAlta</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="nv">$resultado</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">withSession</span><span class="p">([</span>
+            <span class="s1">'usuario'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'id'</span> <span class="o">=&gt;</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'nombre'</span> <span class="o">=&gt;</span> <span class="s1">'Lucía'</span><span class="p">,</span> <span class="s1">'rol'</span> <span class="o">=&gt;</span> <span class="s1">'bibliotecario'</span><span class="p">],</span>
+        <span class="p">])</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'libros/nuevo'</span><span class="p">);</span>
+
+        <span class="nv">$resultado</span><span class="o">-&gt;</span><span class="na">assertOK</span><span class="p">();</span>
+        <span class="nv">$resultado</span><span class="o">-&gt;</span><span class="na">assertSee</span><span class="p">(</span><span class="s1">'Nuevo libro'</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Estas cuatro pruebas comprueban en un segundo lo mismo que harías a mano iniciando sesión con tres usuarios distintos. Y si un día alguien quita por error el filtro de la ruta, <strong>la prueba fallará</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Método de <code>FeatureTestTrait</code></th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get($ruta)</code>, <code>post($ruta, $datos)</code></td>
+<td>Simula la petición.</td>
+</tr>
+<tr>
+<td><code>withSession($datos)</code></td>
+<td>Prepara la sesión antes de la petición.</td>
+</tr>
+<tr>
+<td><code>withHeaders($cabeceras)</code></td>
+<td>Añade cabeceras (por ejemplo, <code>X-Requested-With</code>).</td>
+</tr>
+<tr>
+<td><code>assertOK()</code>, <code>assertStatus(403)</code></td>
+<td>Código de estado.</td>
+</tr>
+<tr>
+<td><code>assertSee('texto')</code>, <code>assertDontSee('texto')</code></td>
+<td>Contenido del HTML.</td>
+</tr>
+<tr>
+<td><code>assertRedirect()</code>, <code>getRedirectUrl()</code></td>
+<td>Redirecciones.</td>
+</tr>
+<tr>
+<td><code>assertJSONFragment(['total' =&gt; 1])</code></td>
+<td>Contenido de una respuesta JSON.</td>
+</tr>
+<tr>
+<td><code>assertSessionHas('clave')</code></td>
+<td>Contenido de la sesión tras la petición.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<p>Antes de programar, escribe la <strong>lista de casos de prueba</strong> para el método <code>prestar()</code> del modelo: para cada caso, los datos de partida, la llamada y el resultado esperado. Incluye al menos un libro disponible, uno prestado y un identificador que no existe.</p>
+</div>
+<hr />
+<h2 id="22-documentacion-del-codigo">22. DOCUMENTACIÓN DEL CÓDIGO</h2>
+<p>El código se escribe una vez y se lee muchas: lo leerás tú dentro de tres meses, tu compañero de proyecto o quien lo mantenga en la empresa. Documentar es parte del trabajo, no un añadido.</p>
+<h3 id="221-comentarios-phpdoc">22.1. Comentarios PHPDoc</h3>
+<p><strong>PHPDoc</strong> es el formato estándar de comentarios de documentación en PHP. Va justo <strong>antes</strong> de una clase, propiedad o método, entre <code>/**</code> y <code>*/</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="x">/**</span>
+<span class="x"> * Modelo de la tabla `libros` del catálogo de la biblioteca.</span>
+<span class="x"> */</span>
+<span class="x">class LibroModel extends Model</span>
+<span class="x">{</span>
+<span class="x">    /**</span>
+<span class="x">     * Marca un libro como prestado.</span>
+<span class="x">     *</span>
+<span class="x">     * @param int $id Identificador del libro.</span>
+<span class="x">     *</span>
+<span class="x">     * @return bool `true` si se ha prestado; `false` si no existe o ya estaba prestado.</span>
+<span class="x">     */</span>
+<span class="x">    public function prestar(int $id): bool</span>
+<span class="x">    {</span>
+<span class="x">        // …</span>
+<span class="x">    }</span>
+<span class="x">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Etiqueta</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@param tipo $nombre descripción</code></td>
+<td>Cada parámetro.</td>
+</tr>
+<tr>
+<td><code>@return tipo descripción</code></td>
+<td>Lo que devuelve.</td>
+</tr>
+<tr>
+<td><code>@throws Clase descripción</code></td>
+<td>Las excepciones que puede lanzar.</td>
+</tr>
+<tr>
+<td><code>@var tipo</code></td>
+<td>El tipo de una propiedad o variable.</td>
+</tr>
+<tr>
+<td><code>@see</code>, <code>@link</code></td>
+<td>Referencias a otro código o a una URL.</td>
+</tr>
+<tr>
+<td><code>@deprecated</code></td>
+<td>Indica que no debe usarse más.</td>
+</tr>
+</tbody>
+</table>
+<p>Los tipos de PHPDoc pueden ser más precisos que los de PHP: <code>list&lt;int&gt;</code>, <code>array&lt;string, mixed&gt;</code>, <code>array{id: int, titulo: string}</code>. VS Code (Intelephense) y PhpStorm los usan para el autocompletado y para avisarte de errores. Herramientas como <strong>phpDocumentor</strong> generan con ellos una web de documentación.</p>
+<div class="admonition note">
+<p class="admonition-title">Qué comentar y qué no</p>
+<ul>
+<li><strong>Sí:</strong> el <em>porqué</em> de una decisión, una regla de negocio, un algoritmo poco evidente (como el dígito de control del ISBN), lo que devuelve un método en cada caso.</li>
+<li><strong>No:</strong> lo que el código ya dice por sí solo. <code>$total = 0; // pone el total a cero</code> no aporta nada. Un buen nombre de variable o de método ahorra muchos comentarios.</li>
+</ul>
+</div>
+<h3 id="222-el-readmemd-del-proyecto">22.2. El <code>README.md</code> del proyecto</h3>
+<p>Es lo primero que se ve en GitHub. Como mínimo debe contener:</p>
+<div class="highlight"><pre><span></span><code><span class="gh"># Biblioteca IES Los Albares</span>
+
+Aplicación web para gestionar el catálogo y los préstamos de la biblioteca.
+Proyecto de la UT5 de DWES (2.º DAW). Autor: Nombre Apellidos.
+
+<span class="gu">## Requisitos</span>
+<span class="k">-</span><span class="w"> </span>PHP 8.4 con las extensiones intl, mbstring y mysqlnd
+<span class="k">-</span><span class="w"> </span>Composer 2
+<span class="k">-</span><span class="w"> </span>MySQL 8
+
+<span class="gu">## Instalación</span>
+<span class="sb">```bash</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/usuario/ut05-biblioteca.git
+<span class="nb">cd</span><span class="w"> </span>ut05-biblioteca
+composer<span class="w"> </span>install
+cp<span class="w"> </span>env<span class="w"> </span>.env<span class="w">          </span><span class="c1"># y edita baseURL y los datos de la base de datos</span>
+php<span class="w"> </span>spark<span class="w"> </span>db:create<span class="w"> </span>ut05_biblioteca
+php<span class="w"> </span>spark<span class="w"> </span>migrate
+php<span class="w"> </span>spark<span class="w"> </span>db:seed<span class="w"> </span>LibroSeeder
+php<span class="w"> </span>spark<span class="w"> </span>db:seed<span class="w"> </span>UsuarioSeeder
+<span class="sb">```</span>
+
+<span class="gu">## Usuarios de prueba</span>
+| Correo | Contraseña | Rol |
+|---|---|---|
+| admin@biblioteca.test | Admin2026! | admin |
+| lucia@biblioteca.test | Lucia2026! | bibliotecario |
+| marcos@biblioteca.test | Marcos2026! | socio |
+
+<span class="gu">## Pruebas</span>
+<span class="sb">```bash</span>
+composer<span class="w"> </span><span class="nb">test</span>
+<span class="sb">```</span>
+
+<span class="gu">## Rutas principales</span>
+| Método | URL | Acceso |
+|---|---|---|
+| GET | /libros | Público |
+| GET | /libros/nuevo | Bibliotecario, admin |
+| …   | …   | … |
+</code></pre></div>
+<h3 id="223-otras-formas-de-documentar">22.3. Otras formas de documentar</h3>
+<ul>
+<li><strong>Mensajes de <em>commit</em></strong> claros: el historial de Git es la documentación de <strong>cómo</strong> ha evolucionado el proyecto.</li>
+<li><strong><code>php spark routes</code></strong>: la mejor documentación de qué URL tiene la aplicación y quién la atiende.</li>
+<li><strong>Las pruebas</strong>: una prueba con buen nombre (<code>testUnSocioNoPuedeDarDeAltaUnLibro</code>) documenta una regla del sistema y además comprueba que se cumple.</li>
+<li><strong>Estilo homogéneo</strong>: seguir el estándar <strong>PSR-12</strong> (sangría de 4 espacios, llaves de clases y métodos en línea nueva…) hace el código más fácil de leer para cualquier programador de PHP.</li>
+</ul>
+<hr />
+<h2 id="23-autoevaluacion">23. AUTOEVALUACIÓN</h2>
+<div class="admonition question">
+<p class="admonition-title">1. En el patrón MVC, ¿qué componente decide qué vista se muestra?</p>
+<ul>
+<li>A) El modelo.</li>
+<li>B) La vista.</li>
+<li>C) El controlador.</li>
+<li>D) El fichero <code>.env</code>.</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">2. ¿Por qué la raíz web de un proyecto CodeIgniter es la carpeta <code>public/</code>?</p>
+<ul>
+<li>A) Porque así lo exige Composer.</li>
+<li>B) Para que desde el navegador solo se pueda acceder al controlador frontal y a los recursos estáticos, y no al código ni al <code>.env</code>.</li>
+<li>C) Para que las vistas carguen más rápido.</li>
+<li>D) Porque <code>app/</code> solo funciona en Linux.</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">3. Clonas el repositorio de un compañero y la aplicación da un error porque falta <code>vendor/autoload.php</code>. ¿Qué haces?</p>
+<ul>
+<li>A) <code>composer update</code></li>
+<li>B) <code>composer install</code></li>
+<li>C) <code>php spark migrate</code></li>
+<li>D) Copiar la carpeta <code>vendor/</code> de otro proyecto.</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">4. ¿Qué versiones acepta la restricción <code>"^4.7"</code> en <code>composer.json</code>?</p>
+<ul>
+<li>A) Solo la 4.7.0.</li>
+<li>B) Cualquier versión 4.7.x, pero no la 4.8.</li>
+<li>C) Desde la 4.7.0 hasta antes de la 5.0.0.</li>
+<li>D) Cualquier versión igual o superior a la 4.7, incluida la 5.</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">5. La clase <code>App\Controllers\Admin\Panel</code> debe estar en el fichero…</p>
+<ul>
+<li>A) <code>app/Controllers/Admin/Panel.php</code></li>
+<li>B) <code>app/controllers/admin/panel.php</code></li>
+<li>C) <code>app/Controllers/Panel.php</code></li>
+<li>D) <code>public/Admin/Panel.php</code></li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">6. Una página muestra «Whoops! We seem to have hit a snag». ¿Cuál es la causa más probable?</p>
+<ul>
+<li>A) La ruta no existe.</li>
+<li>B) Se ha producido un error y la aplicación está en el entorno <code>production</code>, que oculta los detalles.</li>
+<li>C) Falta el <em>token</em> CSRF.</li>
+<li>D) La sesión ha caducado.</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">7. Con la ruta <code>$routes-&gt;get('libros/(:num)', 'Libros::ver/$1');</code>, ¿qué ocurre con <code>GET /libros/nuevo</code>?</p>
+<ul>
+<li>A) Se ejecuta <code>Libros::ver('nuevo')</code>.</li>
+<li>B) Esta ruta no coincide, porque <code>(:num)</code> solo admite dígitos.</li>
+<li>C) Se ejecuta <code>Libros::nuevo()</code> automáticamente.</li>
+<li>D) Da un error de CSRF.</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">8. En una vista, ¿cuál es la forma correcta de escribir el título de un libro que viene de la base de datos?</p>
+<ul>
+<li>A) <code>&lt;?= $libro['titulo'] ?&gt;</code></li>
+<li>B) <code>&lt;?= esc($libro['titulo']) ?&gt;</code></li>
+<li>C) <code>&lt;?php echo strip_tags($libro['titulo']); ?&gt;</code></li>
+<li>D) <code>&lt;?= json_encode($libro['titulo']) ?&gt;</code></li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">9. ¿Para qué sirve <code>$allowedFields</code> en un modelo?</p>
+<ul>
+<li>A) Para indicar qué columnas se muestran en las vistas.</li>
+<li>B) Para definir las reglas de validación.</li>
+<li>C) Para limitar qué columnas se pueden insertar o modificar, evitando la asignación masiva.</li>
+<li>D) Para crear las columnas de la tabla.</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">10. Necesitas añadir la columna <code>editorial</code> a una tabla que ya existe en las bases de datos de todo el equipo. ¿Qué haces?</p>
+<ul>
+<li>A) Modificas la migración que creó la tabla.</li>
+<li>B) Creas una migración nueva que añade la columna.</li>
+<li>C) La añades a mano en phpMyAdmin y avisas al equipo.</li>
+<li>D) La añades a <code>$allowedFields</code> y se crea sola.</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">11. Tras validar un formulario con errores, ¿qué hace <code>redirect()-&gt;back()-&gt;withInput()</code>?</p>
+<ul>
+<li>A) Vuelve al formulario y deja disponibles, para la siguiente petición, los datos enviados y los errores.</li>
+<li>B) Guarda los datos en la base de datos aunque haya errores.</li>
+<li>C) Muestra los errores con <code>var_dump()</code>.</li>
+<li>D) Repite el envío del formulario.</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">12. ¿Por qué, después de procesar correctamente un POST, se redirige en lugar de mostrar directamente una vista?</p>
+<ul>
+<li>A) Porque CodeIgniter no permite devolver vistas en un POST.</li>
+<li>B) Para que, si el usuario recarga la página, no se vuelva a enviar el formulario (patrón PRG).</li>
+<li>C) Para que el <em>token</em> CSRF no cambie.</li>
+<li>D) Para que la sesión no caduque.</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">13. Un filtro <code>before</code> devuelve una redirección. ¿Qué pasa con el controlador?</p>
+<ul>
+<li>A) Se ejecuta igualmente y después se redirige.</li>
+<li>B) No se ejecuta: la respuesta del filtro se envía directamente.</li>
+<li>C) Se ejecuta solo si el usuario es administrador.</li>
+<li>D) Se ejecuta el filtro <code>after</code> en su lugar.</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">14. Al pulsar por segunda vez un botón que hace un POST con Axios, el servidor responde con un error de CSRF. ¿Por qué?</p>
+<ul>
+<li>A) Axios no puede enviar peticiones POST.</li>
+<li>B) El <em>token</em> CSRF se regenera tras cada envío y la página sigue usando el antiguo.</li>
+<li>C) La ruta no tiene nombre.</li>
+<li>D) Falta <code>x-data</code> en el botón.</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">15. ¿Qué tipo de prueba es la que simula <code>GET /libros/nuevo</code> sin sesión y comprueba que redirige al inicio de sesión?</p>
+<ul>
+<li>A) Unitaria.</li>
+<li>B) Funcional (<em>feature</em>).</li>
+<li>C) Manual.</li>
+<li>D) De rendimiento.</li>
+</ul>
+</div>
+<details>
+<summary>Soluciones</summary>
+<p>1. C) · 2. B) · 3. B) · 4. C) · 5. A) · 6. B) · 7. B) · 8. B) · 9. C) · 10. B) · 11. A) · 12. B) · 13. B) · 14. B) · 15. B)</p>
+</details>
+<hr />
+<p><a href="../09-paginas-dinamicas/">← Anterior: Páginas dinámicas</a> · <a href="../">Inicio de la UT5</a></p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Construído con <a href="https://properdocs.org/">ProperDocs</a> usando un <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> provisto por <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versiones">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+      <script src="../../../js/copy-button.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

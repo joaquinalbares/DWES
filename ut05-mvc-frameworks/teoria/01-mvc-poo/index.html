@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut05-mvc-frameworks/teoria/01-mvc-poo/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>UT5 · MVC Y PROGRAMACIÓN ORIENTADA A OBJETOS - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../css/estilo.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var properdocs_page_name = "UT5 \u00b7 MVC Y PROGRAMACI\u00d3N ORIENTADA A OBJETOS";
+        var properdocs_page_input_path = "ut05-mvc-frameworks/teoria/01-mvc-poo.md";
+        var properdocs_page_url = "/DWES/ut05-mvc-frameworks/teoria/01-mvc-poo/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Desarrollo Web en Entorno Servidor 2026/27
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" title="Escriba el término de búsqueda aquí" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegación">
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://joaquinalbares.github.io/">HOME</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Inicio</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Antes de empezar</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/buenas-practicas/">Buenas prácticas en desarrollo web</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/configuracion-vscode/">Configuración de VS Code para PHP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT1 · ARQUITECTURA Y DESARROLLO WEB</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut01-arquitectura-web/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut01-arquitectura-web/practicas/p01-postman-http/">P01 · Postman y peticiones HTTP (GET/POST)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT2 · SINTAXIS BÁSICA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT3 · SINTAXIS AVANZADA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/guia-resolucion/">Guía de Resolución de ejercicios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/P03-resuelta/">Práctica 03 resuelta</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Ejercicios de Clase</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c01-tabla/">Tabla E-P-S</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/ejemplos-formularios/">Ejemplos de uso de formularios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c03-subida-ficheros/">Subida de Ficheros</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT4 · UT4 · COOKIES, SESIONES Y SEGURIDAD</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Teoría</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../">Presentación</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menú de navegación en móvil">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Desarrollo Web en Entorno Servidor 2026/27</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
+      <li class="breadcrumb-item active">UT5 · MVC Y PROGRAMACIÓN ORIENTADA A OBJETOS</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="ut5-mvc-y-programacion-orientada-a-objetos">UT5 · MVC Y PROGRAMACIÓN ORIENTADA A OBJETOS</h1>
+<p><em>RA5 – CE a), b), g)</em></p>
+<hr />
+<h2 id="1-separar-la-presentacion-de-la-logica-de-negocio">1. SEPARAR LA PRESENTACIÓN DE LA LÓGICA DE NEGOCIO</h2>
+<p>Hasta ahora has escrito páginas en las que, en un mismo fichero, se mezclan tres cosas distintas:</p>
+<ol>
+<li><strong>Recoger la petición</strong>: leer <code>$_GET</code>, <code>$_POST</code> o <code>$_SESSION</code>.</li>
+<li><strong>Lógica de negocio</strong>: las reglas propias de la aplicación (calcular un precio, decidir si un libro se puede prestar, comprobar una contraseña) y el acceso a los datos.</li>
+<li><strong>Presentación</strong>: el HTML que ve el usuario.</li>
+</ol>
+<p>Fíjate en este listado de libros escrito «a la antigua»:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="c1">// libros.php: TODO en un mismo fichero</span>
+<span class="nb">session_start</span><span class="p">();</span>
+
+<span class="nv">$libros</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s1">'id'</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'El Quijote'</span><span class="p">,</span>       <span class="s1">'autor'</span> <span class="o">=&gt;</span> <span class="s1">'Cervantes'</span><span class="p">,</span> <span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">],</span>
+    <span class="p">[</span><span class="s1">'id'</span> <span class="o">=&gt;</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'La Regenta'</span><span class="p">,</span>       <span class="s1">'autor'</span> <span class="o">=&gt;</span> <span class="s1">'Clarín'</span><span class="p">,</span>    <span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="k">false</span><span class="p">],</span>
+    <span class="p">[</span><span class="s1">'id'</span> <span class="o">=&gt;</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'Luces de bohemia'</span><span class="p">,</span> <span class="s1">'autor'</span> <span class="o">=&gt;</span> <span class="s1">'Valle-Inclán'</span><span class="p">,</span> <span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">],</span>
+<span class="p">];</span>
+
+<span class="c1">// Filtro por texto (lógica de negocio mezclada con la petición)</span>
+<span class="nv">$buscar</span> <span class="o">=</span> <span class="nb">trim</span><span class="p">(</span><span class="nv">$_GET</span><span class="p">[</span><span class="s1">'buscar'</span><span class="p">]</span> <span class="o">??</span> <span class="s1">''</span><span class="p">);</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$buscar</span> <span class="o">!==</span> <span class="s1">''</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$libros</span> <span class="o">=</span> <span class="nb">array_filter</span><span class="p">(</span><span class="nv">$libros</span><span class="p">,</span> <span class="nx">fn</span><span class="p">(</span><span class="nv">$l</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nb">stripos</span><span class="p">(</span><span class="nv">$l</span><span class="p">[</span><span class="s1">'titulo'</span><span class="p">],</span> <span class="nv">$buscar</span><span class="p">)</span> <span class="o">!==</span> <span class="k">false</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="cp">?&gt;</span>
+<span class="x">&lt;!DOCTYPE html&gt;</span>
+<span class="x">&lt;html lang="es"&gt;</span>
+<span class="x">&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;Libros&lt;/title&gt;&lt;/head&gt;</span>
+<span class="x">&lt;body&gt;</span>
+<span class="x">    &lt;h1&gt;Libros (</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$libros</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">)&lt;/h1&gt;</span>
+<span class="x">    </span><span class="cp">&lt;?php</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$libros</span> <span class="k">as</span> <span class="nv">$l</span><span class="p">)</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">        &lt;p&gt;</span>
+<span class="x">            </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nb">htmlspecialchars</span><span class="p">(</span><span class="nv">$l</span><span class="p">[</span><span class="s1">'titulo'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x"> — </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nb">htmlspecialchars</span><span class="p">(</span><span class="nv">$l</span><span class="p">[</span><span class="s1">'autor'</span><span class="p">])</span> <span class="cp">?&gt;</span>
+<span class="x">            </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$l</span><span class="p">[</span><span class="s1">'disponible'</span><span class="p">]</span> <span class="o">?</span> <span class="s1">'✅'</span> <span class="o">:</span> <span class="s1">'❌ prestado'</span> <span class="cp">?&gt;</span>
+<span class="x">        &lt;/p&gt;</span>
+<span class="x">    </span><span class="cp">&lt;?php</span> <span class="k">endforeach</span><span class="p">;</span> <span class="cp">?&gt;</span>
+<span class="x">&lt;/body&gt;</span>
+<span class="x">&lt;/html&gt;</span>
+</code></pre></div>
+<p>Funciona, pero en cuanto la aplicación crece aparecen los problemas:</p>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Código repetido</strong></td>
+<td>La cabecera, el menú y la conexión a la base de datos se copian en cada página.</td>
+</tr>
+<tr>
+<td><strong>Cambios costosos</strong></td>
+<td>Si los libros pasan de un array a MySQL, hay que tocar <strong>todas</strong> las páginas que los usan.</td>
+</tr>
+<tr>
+<td><strong>Difícil de probar</strong></td>
+<td>No puedes comprobar la regla «un libro prestado no se puede volver a prestar» sin generar HTML.</td>
+</tr>
+<tr>
+<td><strong>Difícil de repartir</strong></td>
+<td>La diseñadora que cambia el HTML puede romper el PHP, y al revés.</td>
+</tr>
+<tr>
+<td><strong>Seguridad dispersa</strong></td>
+<td>Cada página debe acordarse de escapar la salida, validar la entrada y comprobar la sesión.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-ventajas-de-separar-en-capas">1.1. Ventajas de separar en capas</h3>
+<p>Separar el código en <strong>capas</strong>, cada una con una sola responsabilidad, resuelve esos problemas:</p>
+<ul>
+<li><strong>Mantenimiento:</strong> cada cambio se hace en un único sitio. Cambiar el diseño no toca la lógica; cambiar la base de datos no toca el diseño.</li>
+<li><strong>Reutilización:</strong> la misma lógica sirve para una página HTML, para una API que devuelve JSON (UT7) o para una aplicación móvil.</li>
+<li><strong>Trabajo en equipo:</strong> quien maqueta trabaja en las vistas; quien programa, en controladores y modelos.</li>
+<li><strong>Pruebas:</strong> la lógica se puede probar de forma automática, sin navegador (apartado 21).</li>
+<li><strong>Seguridad:</strong> el escapado, la validación o el control de acceso se centralizan.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<p>Copia el fichero <code>libros.php</code> de arriba y <strong>subraya con tres colores</strong> distintos: lo que recoge la petición, la lógica de negocio y la presentación. Escribe debajo qué líneas tendrías que cambiar si los libros pasaran a estar en una base de datos.</p>
+</div>
+<hr />
+<h2 id="2-el-patron-modelo-vista-controlador-mvc">2. EL PATRÓN MODELO-VISTA-CONTROLADOR (MVC)</h2>
+<p>Un <strong>patrón de diseño</strong> es una solución probada a un problema que aparece una y otra vez al programar. No es código concreto, sino una forma de organizarlo.</p>
+<p>El patrón <strong>MVC</strong> (<em>Model-View-Controller</em>) divide la aplicación en tres componentes:</p>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Responsabilidad</th>
+<th>Qué <strong>no</strong> hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Modelo</strong></td>
+<td>Representa los datos y las reglas de negocio. Lee y guarda en la base de datos.</td>
+<td>No sabe nada de HTML ni de <code>$_GET</code>.</td>
+</tr>
+<tr>
+<td><strong>Vista</strong></td>
+<td>Genera lo que ve el usuario (HTML, JSON…) a partir de los datos que recibe.</td>
+<td>No consulta la base de datos ni toma decisiones de negocio.</td>
+</tr>
+<tr>
+<td><strong>Controlador</strong></td>
+<td>Recibe la petición, pide al modelo lo necesario y elige la vista.</td>
+<td>No contiene HTML ni SQL.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-el-recorrido-de-una-peticion">2.1. El recorrido de una petición</h3>
+<div class="highlight"><pre><span></span><code>  Navegador
+     │ 1. GET /libros?buscar=quijote
+     ▼
+┌─────────────────────┐
+│ Controlador frontal │  public/index.php: TODAS las peticiones entran por aquí
+└─────────┬───────────┘
+          │ 2. El enrutador decide qué controlador atiende la URL
+          ▼
+┌─────────────────────┐  3. Pide los datos   ┌──────────┐
+│    Controlador      │ ───────────────────► │  Modelo  │ ◄──► Base de datos
+│  Libros::index()    │ ◄─────────────────── │          │
+└─────────┬───────────┘  4. Devuelve datos   └──────────┘
+          │ 5. Pasa los datos a la vista
+          ▼
+┌─────────────────────┐
+│       Vista         │  libros/index.php: solo HTML y echo
+└─────────┬───────────┘
+          │ 6. HTML generado
+          ▼
+       Navegador
+</code></pre></div>
+<h3 id="22-el-controlador-frontal-front-controller">2.2. El controlador frontal (<em>Front Controller</em>)</h3>
+<p>En MVC, el navegador <strong>no</strong> pide directamente cada fichero PHP (<code>libros.php</code>, <code>alta.php</code>…). Todas las peticiones llegan a un único punto de entrada, el <strong>controlador frontal</strong>, que:</p>
+<ul>
+<li>Carga la configuración y prepara el entorno una sola vez.</li>
+<li>Aplica lo que es común a todas las páginas (sesión, seguridad, gestión de errores).</li>
+<li>Pasa la petición al <strong>enrutador</strong>, que decide qué controlador y qué método la atienden.</li>
+</ul>
+<p>Ventaja añadida: el resto del código queda <strong>fuera de la carpeta pública</strong>, así que nadie puede pedir directamente un fichero interno desde el navegador.</p>
+<h3 id="23-mvc-sin-framework">2.3. MVC sin framework</h3>
+<p>Antes de usar CodeIgniter conviene ver que MVC no es magia. Este es el ejemplo anterior separado a mano en tres ficheros:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="c1">// modelo/LibroModelo.php — los datos y las reglas</span>
+<span class="k">function</span> <span class="nf">obtenerLibros</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$buscar</span> <span class="o">=</span> <span class="s1">''</span><span class="p">)</span><span class="o">:</span> <span class="k">array</span>
+<span class="p">{</span>
+    <span class="nv">$libros</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">[</span><span class="s1">'id'</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'El Quijote'</span><span class="p">,</span>       <span class="s1">'autor'</span> <span class="o">=&gt;</span> <span class="s1">'Cervantes'</span><span class="p">,</span>    <span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">],</span>
+        <span class="p">[</span><span class="s1">'id'</span> <span class="o">=&gt;</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'La Regenta'</span><span class="p">,</span>       <span class="s1">'autor'</span> <span class="o">=&gt;</span> <span class="s1">'Clarín'</span><span class="p">,</span>       <span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="k">false</span><span class="p">],</span>
+        <span class="p">[</span><span class="s1">'id'</span> <span class="o">=&gt;</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'Luces de bohemia'</span><span class="p">,</span> <span class="s1">'autor'</span> <span class="o">=&gt;</span> <span class="s1">'Valle-Inclán'</span><span class="p">,</span> <span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">],</span>
+    <span class="p">];</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$buscar</span> <span class="o">===</span> <span class="s1">''</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="nv">$libros</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nb">array_filter</span><span class="p">(</span><span class="nv">$libros</span><span class="p">,</span> <span class="nx">fn</span><span class="p">(</span><span class="nv">$l</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nb">stripos</span><span class="p">(</span><span class="nv">$l</span><span class="p">[</span><span class="s1">'titulo'</span><span class="p">],</span> <span class="nv">$buscar</span><span class="p">)</span> <span class="o">!==</span> <span class="k">false</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="x">&lt;!-- vista/libros.php — solo presentación --&gt;</span>
+<span class="x">&lt;h1&gt;Libros (</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$libros</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">)&lt;/h1&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$libros</span> <span class="k">as</span> <span class="nv">$l</span><span class="p">)</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;p&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nb">htmlspecialchars</span><span class="p">(</span><span class="nv">$l</span><span class="p">[</span><span class="s1">'titulo'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x"> — </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$l</span><span class="p">[</span><span class="s1">'disponible'</span><span class="p">]</span> <span class="o">?</span> <span class="s1">'✅'</span> <span class="o">:</span> <span class="s1">'❌ prestado'</span> <span class="cp">?&gt;</span><span class="x">&lt;/p&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">endforeach</span><span class="p">;</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="c1">// index.php — controlador frontal y controlador</span>
+<span class="k">require</span> <span class="s1">'modelo/LibroModelo.php'</span><span class="p">;</span>
+
+<span class="nv">$accion</span> <span class="o">=</span> <span class="nv">$_GET</span><span class="p">[</span><span class="s1">'accion'</span><span class="p">]</span> <span class="o">??</span> <span class="s1">'listar'</span><span class="p">;</span>
+
+<span class="k">switch</span> <span class="p">(</span><span class="nv">$accion</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">case</span> <span class="s1">'listar'</span><span class="o">:</span>
+        <span class="nv">$libros</span> <span class="o">=</span> <span class="nx">obtenerLibros</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="nv">$_GET</span><span class="p">[</span><span class="s1">'buscar'</span><span class="p">]</span> <span class="o">??</span> <span class="s1">''</span><span class="p">));</span>  <span class="c1">// 1. pide datos al modelo</span>
+        <span class="k">require</span> <span class="s1">'vista/libros.php'</span><span class="p">;</span>                              <span class="c1">// 2. elige la vista</span>
+        <span class="k">break</span><span class="p">;</span>
+    <span class="k">default</span><span class="o">:</span>
+        <span class="nb">http_response_code</span><span class="p">(</span><span class="mi">404</span><span class="p">);</span>
+        <span class="k">echo</span> <span class="s1">'Página no encontrada'</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Ahora, si los libros pasan a MySQL, solo cambia <code>LibroModelo.php</code>. Si cambia el diseño, solo cambia <code>vista/libros.php</code>.</p>
+<p>Un <strong>framework</strong> como CodeIgniter te da todo esto ya hecho (y mucho más): el controlador frontal, el enrutador, la carga de vistas, el acceso a datos, la validación, la seguridad… Tú solo escribes las piezas propias de tu aplicación.</p>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<p>Dibuja el diagrama del apartado 2.1 para la petición <code>GET index.php?accion=listar&amp;buscar=luces</code> del ejemplo sin framework. Indica en cada flecha qué dato viaja (por ejemplo: <code>'luces'</code>, el array con un libro, el HTML).</p>
+</div>
+<hr />
+<h2 id="3-programacion-orientada-a-objetos-en-php">3. PROGRAMACIÓN ORIENTADA A OBJETOS EN PHP</h2>
+<p>CodeIgniter, como todos los frameworks modernos, está escrito con <strong>programación orientada a objetos</strong> (POO). Cada controlador, modelo o filtro que escribas será una <strong>clase</strong> que hereda de otra clase del framework. Este apartado reúne lo imprescindible.</p>
+<h3 id="31-clases-objetos-propiedades-y-metodos">3.1. Clases, objetos, propiedades y métodos</h3>
+<p>Una <strong>clase</strong> es un molde; un <strong>objeto</strong> es un ejemplar concreto creado con <code>new</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="k">class</span> <span class="nc">Libro</span>
+<span class="p">{</span>
+    <span class="c1">// Propiedades (atributos) con tipo</span>
+    <span class="k">private</span> <span class="nx">string</span> <span class="nv">$titulo</span><span class="p">;</span>
+    <span class="k">private</span> <span class="nx">string</span> <span class="nv">$autor</span><span class="p">;</span>
+    <span class="k">private</span> <span class="nx">bool</span> <span class="nv">$disponible</span> <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+
+    <span class="c1">// Constructor: se ejecuta al hacer new</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$titulo</span><span class="p">,</span> <span class="nx">string</span> <span class="nv">$autor</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">titulo</span> <span class="o">=</span> <span class="nv">$titulo</span><span class="p">;</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">autor</span>  <span class="o">=</span> <span class="nv">$autor</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// Métodos</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">getTitulo</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">titulo</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">estaDisponible</span><span class="p">()</span><span class="o">:</span> <span class="nx">bool</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">disponible</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">prestar</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">disponible</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">throw</span> <span class="k">new</span> <span class="nx">RuntimeException</span><span class="p">(</span><span class="s2">"«</span><span class="si">{</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">titulo</span><span class="si">}</span><span class="s2">» ya está prestado."</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">disponible</span> <span class="o">=</span> <span class="k">false</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">devolver</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">disponible</span> <span class="o">=</span> <span class="k">true</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$libro</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Libro</span><span class="p">(</span><span class="s1">'El Quijote'</span><span class="p">,</span> <span class="s1">'Cervantes'</span><span class="p">);</span>   <span class="c1">// objeto</span>
+<span class="nv">$libro</span><span class="o">-&gt;</span><span class="na">prestar</span><span class="p">();</span>                                <span class="c1">// llamada a un método</span>
+<span class="k">echo</span> <span class="nv">$libro</span><span class="o">-&gt;</span><span class="na">estaDisponible</span><span class="p">()</span> <span class="o">?</span> <span class="s1">'Sí'</span> <span class="o">:</span> <span class="s1">'No'</span><span class="p">;</span>      <span class="c1">// No</span>
+</code></pre></div>
+<ul>
+<li><code>$this</code> es el objeto actual: dentro de la clase, <code>$this-&gt;titulo</code> es «mi título».</li>
+<li><code>-&gt;</code> accede a propiedades y métodos de un objeto.</li>
+<li><code>declare(strict_types=1);</code> obliga a respetar los tipos declarados. Úsalo siempre.</li>
+</ul>
+<h3 id="32-visibilidad-y-encapsulacion">3.2. Visibilidad y encapsulación</h3>
+<table>
+<thead>
+<tr>
+<th>Modificador</th>
+<th>Accesible desde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public</code></td>
+<td>Cualquier sitio.</td>
+</tr>
+<tr>
+<td><code>protected</code></td>
+<td>La propia clase y sus clases hijas.</td>
+</tr>
+<tr>
+<td><code>private</code></td>
+<td>Solo la propia clase.</td>
+</tr>
+</tbody>
+</table>
+<p>La <strong>encapsulación</strong> consiste en ocultar el estado interno (<code>private</code>) y permitir cambiarlo solo a través de métodos que <strong>respetan las reglas</strong>. En el ejemplo, nadie puede poner <code>$disponible = false</code> a un libro ya prestado: tiene que llamar a <code>prestar()</code>, que lo comprueba.</p>
+<h3 id="33-promocion-de-propiedades-en-el-constructor-y-readonly">3.3. Promoción de propiedades en el constructor y <code>readonly</code></h3>
+<p>Desde PHP 8 puedes declarar las propiedades directamente en el constructor. Con <code>readonly</code> (PHP 8.1) la propiedad solo se puede asignar una vez:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">class</span> <span class="nc">Autor</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span>
+        <span class="k">public</span> <span class="k">readonly</span> <span class="nx">string</span> <span class="nv">$nombre</span><span class="p">,</span>
+        <span class="k">public</span> <span class="k">readonly</span> <span class="nx">int</span> <span class="nv">$nacimiento</span><span class="p">,</span>
+    <span class="p">)</span> <span class="p">{}</span>
+<span class="p">}</span>
+
+<span class="nv">$a</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Autor</span><span class="p">(</span><span class="s1">'Emilia Pardo Bazán'</span><span class="p">,</span> <span class="mi">1851</span><span class="p">);</span>
+<span class="k">echo</span> <span class="nv">$a</span><span class="o">-&gt;</span><span class="na">nombre</span><span class="p">;</span>        <span class="c1">// se puede leer</span>
+<span class="c1">// $a-&gt;nombre = 'Otra'; // Error: propiedad de solo lectura</span>
+</code></pre></div>
+<h3 id="34-miembros-estaticos-y-constantes-de-clase">3.4. Miembros estáticos y constantes de clase</h3>
+<p>Lo <strong>estático</strong> pertenece a la clase, no a cada objeto. Se usa con <code>::</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">class</span> <span class="nc">Prestamo</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">const</span> <span class="no">DIAS_MAXIMOS</span> <span class="o">=</span> <span class="mi">15</span><span class="p">;</span>     <span class="c1">// constante de clase</span>
+    <span class="k">private</span> <span class="k">static</span> <span class="nx">int</span> <span class="nv">$total</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>      <span class="c1">// compartida por todos los objetos</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="nx">self</span><span class="o">::</span><span class="nv">$total</span><span class="o">++</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">function</span> <span class="nf">total</span><span class="p">()</span><span class="o">:</span> <span class="nx">int</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="nx">self</span><span class="o">::</span><span class="nv">$total</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">new</span> <span class="nx">Prestamo</span><span class="p">();</span>
+<span class="k">new</span> <span class="nx">Prestamo</span><span class="p">();</span>
+<span class="k">echo</span> <span class="nx">Prestamo</span><span class="o">::</span><span class="na">total</span><span class="p">();</span>          <span class="c1">// 2</span>
+<span class="k">echo</span> <span class="nx">Prestamo</span><span class="o">::</span><span class="na">DIAS_MAXIMOS</span><span class="p">;</span>     <span class="c1">// 15</span>
+</code></pre></div>
+<h3 id="35-herencia-y-clases-abstractas">3.5. Herencia y clases abstractas</h3>
+<p>Una clase puede <strong>heredar</strong> (<code>extends</code>) de otra: recibe sus propiedades y métodos públicos y protegidos, y puede <strong>sobrescribirlos</strong>. Con <code>parent::</code> se llama a la versión del padre.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">abstract</span> <span class="k">class</span> <span class="nc">Ejemplar</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span><span class="k">protected</span> <span class="nx">string</span> <span class="nv">$titulo</span><span class="p">)</span> <span class="p">{}</span>
+
+    <span class="c1">// Método abstracto: cada hija DEBE implementarlo</span>
+    <span class="k">abstract</span> <span class="k">public</span> <span class="k">function</span> <span class="nf">diasPrestamo</span><span class="p">()</span><span class="o">:</span> <span class="nx">int</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">descripcion</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="s2">"</span><span class="si">{</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">titulo</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">diasPrestamo</span><span class="p">()</span><span class="si">}</span><span class="s2"> días)"</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">class</span> <span class="nc">LibroPapel</span> <span class="k">extends</span> <span class="nx">Ejemplar</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">diasPrestamo</span><span class="p">()</span><span class="o">:</span> <span class="nx">int</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="mi">15</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">class</span> <span class="nc">Revista</span> <span class="k">extends</span> <span class="nx">Ejemplar</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">diasPrestamo</span><span class="p">()</span><span class="o">:</span> <span class="nx">int</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="mi">7</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">descripcion</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="s1">'Revista: '</span> <span class="o">.</span> <span class="k">parent</span><span class="o">::</span><span class="na">descripcion</span><span class="p">();</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$fondos</span> <span class="o">=</span> <span class="p">[</span><span class="k">new</span> <span class="nx">LibroPapel</span><span class="p">(</span><span class="s1">'Niebla'</span><span class="p">),</span> <span class="k">new</span> <span class="nx">Revista</span><span class="p">(</span><span class="s1">'Muy Interesante'</span><span class="p">)];</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$fondos</span> <span class="k">as</span> <span class="nv">$f</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">echo</span> <span class="nv">$f</span><span class="o">-&gt;</span><span class="na">descripcion</span><span class="p">(),</span> <span class="nx">PHP_EOL</span><span class="p">;</span>  <span class="c1">// cada objeto responde a su manera (polimorfismo)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Una clase <strong>abstracta</strong> no se puede instanciar (<code>new Ejemplar()</code> da error): solo sirve de base. Esto es exactamente lo que hace CodeIgniter: tus controladores heredan de <code>BaseController</code> y tus modelos de <code>Model</code>.</p>
+<h3 id="36-interfaces">3.6. Interfaces</h3>
+<p>Una <strong>interfaz</strong> es un contrato: lista los métodos que una clase <strong>se compromete</strong> a tener, sin decir cómo.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">interface</span> <span class="nx">Notificador</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">enviar</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$destino</span><span class="p">,</span> <span class="nx">string</span> <span class="nv">$mensaje</span><span class="p">)</span><span class="o">:</span> <span class="nx">bool</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">class</span> <span class="nc">NotificadorCorreo</span> <span class="k">implements</span> <span class="nx">Notificador</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">enviar</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$destino</span><span class="p">,</span> <span class="nx">string</span> <span class="nv">$mensaje</span><span class="p">)</span><span class="o">:</span> <span class="nx">bool</span>
+    <span class="p">{</span>
+        <span class="c1">// Aquí se enviaría un correo</span>
+        <span class="k">return</span> <span class="k">true</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Quien use un <code>Notificador</code> no necesita saber si es por correo, por SMS o falso (para pruebas). En CodeIgniter, por ejemplo, todos los filtros implementan la interfaz <code>FilterInterface</code> (apartado 18).</p>
+<h3 id="37-traits">3.7. <em>Traits</em></h3>
+<p>Un <strong>trait</strong> es un bloque de métodos que se «copia» dentro de varias clases que no tienen por qué ser parientes. Se incluye con <code>use</code> <strong>dentro</strong> de la clase:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">trait</span> <span class="nx">ConFechaAlta</span>
+<span class="p">{</span>
+    <span class="k">private</span> <span class="o">?</span><span class="nx">DateTimeImmutable</span> <span class="nv">$fechaAlta</span> <span class="o">=</span> <span class="k">null</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">marcarAlta</span><span class="p">()</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">fechaAlta</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">DateTimeImmutable</span><span class="p">();</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">class</span> <span class="nc">Socio</span>
+<span class="p">{</span>
+    <span class="k">use</span> <span class="nx">ConFechaAlta</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>CodeIgniter usa <em>traits</em> sobre todo en las pruebas: <code>FeatureTestTrait</code>, <code>DatabaseTestTrait</code>…</p>
+<h3 id="38-espacios-de-nombres-namespaces">3.8. Espacios de nombres (<em>namespaces</em>)</h3>
+<p>Cuando una aplicación usa miles de clases, propias y de terceros, es fácil que dos se llamen igual (<code>Libro</code>, <code>Request</code>, <code>Model</code>…). Los <strong>espacios de nombres</strong> funcionan como carpetas para los nombres de las clases:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="c1">// app/Models/LibroModel.php</span>
+<span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>              <span class="c1">// el nombre completo será App\Models\LibroModel</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Model</span><span class="p">;</span>             <span class="c1">// importo la clase Model del framework</span>
+
+<span class="k">class</span> <span class="nc">LibroModel</span> <span class="k">extends</span> <span class="nx">Model</span>
+<span class="p">{</span>
+    <span class="c1">// ...</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="c1">// app/Controllers/Libros.php</span>
+<span class="k">namespace</span> <span class="nx">App\Controllers</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">App\Models\LibroModel</span><span class="p">;</span>         <span class="c1">// la importo para escribir solo LibroModel</span>
+
+<span class="k">class</span> <span class="nc">Libros</span> <span class="k">extends</span> <span class="nx">BaseController</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="nv">$modelo</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">LibroModel</span><span class="p">();</span>  <span class="c1">// equivale a new \App\Models\LibroModel()</span>
+        <span class="c1">// ...</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>namespace</code> va en la <strong>primera</strong> línea de código del fichero.</li>
+<li><code>use</code> importa una clase de otro espacio para usarla con su nombre corto.</li>
+<li>La barra inicial <code>\</code> indica el espacio global: <code>new \DateTime()</code>.</li>
+<li><code>LibroModel::class</code> devuelve el nombre completo de la clase como cadena: <code>'App\Models\LibroModel'</code>.</li>
+</ul>
+<h3 id="39-carga-automatica-autoload-y-psr-4">3.9. Carga automática (<em>autoload</em>) y PSR-4</h3>
+<p>Sin ayuda, antes de usar una clase tendrías que hacer <code>require</code> de su fichero. La <strong>carga automática</strong> hace ese <code>require</code> por ti la primera vez que se usa la clase.</p>
+<p>El estándar <strong>PSR-4</strong> relaciona espacios de nombres con carpetas:</p>
+<table>
+<thead>
+<tr>
+<th>Prefijo del espacio de nombres</th>
+<th>Carpeta base</th>
+<th>Clase</th>
+<th>Fichero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>App\</code></td>
+<td><code>app/</code></td>
+<td><code>App\Models\LibroModel</code></td>
+<td><code>app/Models/LibroModel.php</code></td>
+</tr>
+<tr>
+<td><code>App\</code></td>
+<td><code>app/</code></td>
+<td><code>App\Controllers\Admin\Panel</code></td>
+<td><code>app/Controllers/Admin/Panel.php</code></td>
+</tr>
+</tbody>
+</table>
+<p>Reglas que <strong>debes</strong> cumplir (si no, verás el error <em>Class not found</em>):</p>
+<ul>
+<li>Una clase por fichero.</li>
+<li>El fichero se llama <strong>exactamente</strong> como la clase, con las mismas mayúsculas: <code>LibroModel.php</code>.</li>
+<li>La ruta de carpetas coincide con el espacio de nombres.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Mayúsculas y minúsculas</p>
+<p>Windows y macOS no distinguen <code>librosmodel.php</code> de <code>LibroModel.php</code>, pero Linux <strong>sí</strong>. Un proyecto que funciona en tu portátil puede fallar en Xubuntu o en el servidor de producción. Respeta siempre las mayúsculas.</p>
+</div>
+<p>En el apartado 5 verás que es <strong>Composer</strong> quien genera el cargador automático.</p>
+<h3 id="310-excepciones">3.10. Excepciones</h3>
+<p>Las excepciones permiten avisar de un error y tratarlo en otro sitio:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">try</span> <span class="p">{</span>
+    <span class="nv">$libro</span><span class="o">-&gt;</span><span class="na">prestar</span><span class="p">();</span>
+    <span class="k">echo</span> <span class="s1">'Préstamo registrado'</span><span class="p">;</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">RuntimeException</span> <span class="nv">$e</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">echo</span> <span class="s1">'No se pudo prestar: '</span> <span class="o">.</span> <span class="nv">$e</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">();</span>
+<span class="p">}</span> <span class="k">finally</span> <span class="p">{</span>
+    <span class="c1">// se ejecuta siempre, haya error o no</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>CodeIgniter lanza sus propias excepciones; por ejemplo, <code>PageNotFoundException</code> muestra la página 404.</p>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<p>Diseña en UML (diagrama de clases) la jerarquía <code>Ejemplar</code> → <code>LibroPapel</code> y <code>Revista</code>: nombre de la clase, propiedades con su visibilidad (<code>+</code>, <code>#</code>, <code>-</code>) y métodos. Marca en cursiva la clase y el método abstractos.</p>
+</div>
+<hr />
+<h2 id="4-principios-y-patrones-de-diseno">4. PRINCIPIOS Y PATRONES DE DISEÑO</h2>
+<h3 id="41-principios">4.1. Principios</h3>
+<table>
+<thead>
+<tr>
+<th>Principio</th>
+<th>Idea</th>
+<th>Cómo se ve en CodeIgniter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Responsabilidad única</strong> (la S de SOLID)</td>
+<td>Cada clase tiene un solo motivo para cambiar.</td>
+<td>El controlador coordina, el modelo accede a datos, la vista presenta.</td>
+</tr>
+<tr>
+<td><strong>Abierto/cerrado</strong></td>
+<td>Amplía el comportamiento sin modificar el código existente.</td>
+<td>Heredas de <code>BaseController</code> o de <code>Model</code> en lugar de tocar el framework.</td>
+</tr>
+<tr>
+<td><strong>Inversión de dependencias</strong></td>
+<td>Depende de contratos (interfaces), no de clases concretas.</td>
+<td>Los filtros implementan <code>FilterInterface</code>; los servicios se pueden sustituir.</td>
+</tr>
+<tr>
+<td><strong>DRY</strong> (<em>Don't Repeat Yourself</em>)</td>
+<td>No repitas código: sácalo a un único sitio.</td>
+<td><em>Layouts</em>, <em>helpers</em>, filtros, <code>BaseController</code>.</td>
+</tr>
+<tr>
+<td><strong>Convención sobre configuración</strong></td>
+<td>Si sigues las convenciones, no necesitas configurar.</td>
+<td><code>app/Models/LibroModel.php</code> se carga solo; <code>make:controller</code> crea el fichero donde toca.</td>
+</tr>
+<tr>
+<td><strong>KISS</strong> (<em>Keep It Simple</em>)</td>
+<td>La solución más sencilla que funcione.</td>
+<td>Prefiere los métodos del framework a reinventarlos.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-patrones-que-vas-a-encontrar">4.2. Patrones que vas a encontrar</h3>
+<table>
+<thead>
+<tr>
+<th>Patrón</th>
+<th>En qué consiste</th>
+<th>Ejemplo en CodeIgniter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MVC</strong></td>
+<td>Separar modelo, vista y controlador.</td>
+<td>Toda la aplicación.</td>
+</tr>
+<tr>
+<td><strong>Controlador frontal</strong></td>
+<td>Un único punto de entrada.</td>
+<td><code>public/index.php</code>.</td>
+</tr>
+<tr>
+<td><strong>Inyección de dependencias</strong></td>
+<td>Un objeto recibe desde fuera los objetos que necesita, en vez de crearlos él.</td>
+<td>El controlador recibe <code>$this-&gt;request</code> y <code>$this-&gt;response</code> ya creados.</td>
+</tr>
+<tr>
+<td><strong>Servicio compartido (Singleton)</strong></td>
+<td>Una única instancia de un objeto para toda la petición.</td>
+<td><code>service('session')</code> o <code>session()</code> devuelven siempre la misma sesión.</td>
+</tr>
+<tr>
+<td><strong>Factoría</strong></td>
+<td>Un método que crea objetos por ti.</td>
+<td><code>model(LibroModel::class)</code> crea el modelo o devuelve el ya creado.</td>
+</tr>
+<tr>
+<td><strong>Plantilla (<em>Template Method</em>)</strong></td>
+<td>La clase padre define el esquema y las hijas rellenan huecos.</td>
+<td><code>Model</code> hace la consulta; tú defines <code>$table</code> y <code>$allowedFields</code>.</td>
+</tr>
+<tr>
+<td><strong>Registro activo / Repositorio</strong></td>
+<td>Un objeto encapsula el acceso a una tabla.</td>
+<td>Los modelos (UT6).</td>
+</tr>
+<tr>
+<td><strong>Observador / eventos</strong></td>
+<td>Ejecutar código cuando ocurre algo.</td>
+<td>Los <em>callbacks</em> del modelo (<code>beforeInsert</code>) y los eventos del framework.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-inyeccion-de-dependencias-en-un-ejemplo">4.3. Inyección de dependencias en un ejemplo</h3>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="c1">// ❌ Acoplado: la clase crea su dependencia y no se puede cambiar</span>
+<span class="k">class</span> <span class="nc">AvisoPrestamo</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">avisar</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$email</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="nv">$notificador</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">NotificadorCorreo</span><span class="p">();</span>
+        <span class="nv">$notificador</span><span class="o">-&gt;</span><span class="na">enviar</span><span class="p">(</span><span class="nv">$email</span><span class="p">,</span> <span class="s1">'Tu préstamo vence mañana'</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// ✅ Desacoplado: recibe cualquier Notificador desde fuera</span>
+<span class="k">class</span> <span class="nc">AvisoPrestamo</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span><span class="k">private</span> <span class="nx">Notificador</span> <span class="nv">$notificador</span><span class="p">)</span> <span class="p">{}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">avisar</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$email</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">notificador</span><span class="o">-&gt;</span><span class="na">enviar</span><span class="p">(</span><span class="nv">$email</span><span class="p">,</span> <span class="s1">'Tu préstamo vence mañana'</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$aviso</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AvisoPrestamo</span><span class="p">(</span><span class="k">new</span> <span class="nx">NotificadorCorreo</span><span class="p">());</span>   <span class="c1">// en producción</span>
+<span class="c1">// $aviso = new AvisoPrestamo(new NotificadorFalso()); // en las pruebas</span>
+</code></pre></div>
+<hr />
+<p><a href="../">← Inicio de la UT5</a> · <a href="../02-composer/">Siguiente: Composer →</a></p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Construído con <a href="https://properdocs.org/">ProperDocs</a> usando un <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> provisto por <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versiones">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+      <script src="../../../js/copy-button.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

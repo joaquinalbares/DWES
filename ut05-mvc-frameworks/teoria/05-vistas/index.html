@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut05-mvc-frameworks/teoria/05-vistas/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>UT5 · VISTAS - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../css/estilo.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var properdocs_page_name = "UT5 \u00b7 VISTAS";
+        var properdocs_page_input_path = "ut05-mvc-frameworks/teoria/05-vistas.md";
+        var properdocs_page_url = "/DWES/ut05-mvc-frameworks/teoria/05-vistas/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Desarrollo Web en Entorno Servidor 2026/27
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" title="Escriba el término de búsqueda aquí" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegación">
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://joaquinalbares.github.io/">HOME</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Inicio</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Antes de empezar</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/buenas-practicas/">Buenas prácticas en desarrollo web</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/configuracion-vscode/">Configuración de VS Code para PHP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT1 · ARQUITECTURA Y DESARROLLO WEB</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut01-arquitectura-web/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut01-arquitectura-web/practicas/p01-postman-http/">P01 · Postman y peticiones HTTP (GET/POST)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT2 · SINTAXIS BÁSICA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT3 · SINTAXIS AVANZADA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/guia-resolucion/">Guía de Resolución de ejercicios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/P03-resuelta/">Práctica 03 resuelta</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Ejercicios de Clase</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c01-tabla/">Tabla E-P-S</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/ejemplos-formularios/">Ejemplos de uso de formularios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c03-subida-ficheros/">Subida de Ficheros</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT4 · UT4 · COOKIES, SESIONES Y SEGURIDAD</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Teoría</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../">Presentación</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menú de navegación en móvil">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Desarrollo Web en Entorno Servidor 2026/27</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
+      <li class="breadcrumb-item active">UT5 · VISTAS</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="ut5-vistas">UT5 · VISTAS</h1>
+<p><em>RA5 – CE a), c) · RA8 – CE c), d)</em></p>
+<hr />
+<h2 id="13-vistas-layouts-y-helpers">13. VISTAS, <em>LAYOUTS</em> Y <em>HELPERS</em></h2>
+<p>Una <strong>vista</strong> es un fichero de <code>app/Views/</code> que genera la salida (casi siempre HTML) a partir de los datos que le pasa el controlador. En CodeIgniter las vistas son <strong>PHP normal</strong>, con la sintaxis alternativa que ya usaste en la UT3.</p>
+<h3 id="131-cargar-una-vista-y-pasarle-datos">13.1. Cargar una vista y pasarle datos</h3>
+<div class="highlight"><pre><span></span><code><span class="x">// En el controlador</span>
+<span class="x">return view('libros/index', [</span>
+<span class="x">    'titulo' =&gt; 'Catálogo',</span>
+<span class="x">    'libros' =&gt; $libros,</span>
+<span class="x">]);</span>
+</code></pre></div>
+<ul>
+<li><code>'libros/index'</code> es el fichero <code>app/Views/libros/index.php</code> (sin la extensión).</li>
+<li>Cada <strong>clave</strong> del array se convierte en una <strong>variable</strong> dentro de la vista: <code>$titulo</code>, <code>$libros</code>.</li>
+<li>Organiza las vistas en carpetas con el nombre del controlador: <code>app/Views/libros/index.php</code>, <code>app/Views/libros/ver.php</code>…</li>
+</ul>
+<h3 id="132-escapar-siempre-la-salida-esc">13.2. Escapar siempre la salida: <code>esc()</code></h3>
+<p>Todo dato que venga del usuario o de la base de datos debe <strong>escaparse</strong> antes de escribirlo en el HTML, para evitar XSS (UT4). En CodeIgniter se usa <code>esc()</code>, que por defecto aplica <code>htmlspecialchars()</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">&lt;h1&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$titulo</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">&lt;/h1&gt;</span>
+</code></pre></div>
+<p><code>esc()</code> admite un segundo parámetro según <strong>dónde</strong> escribes el dato:</p>
+<table>
+<thead>
+<tr>
+<th>Contexto</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contenido HTML (por defecto)</td>
+<td><code>&lt;?= esc($texto) ?&gt;</code></td>
+</tr>
+<tr>
+<td>Valor de un atributo</td>
+<td><code>&lt;input value="&lt;?= esc($valor, 'attr') ?&gt;"&gt;</code></td>
+</tr>
+<tr>
+<td>Dentro de una URL</td>
+<td><code>&lt;a href="/buscar?q=&lt;?= esc($q, 'url') ?&gt;"&gt;</code></td>
+</tr>
+<tr>
+<td>Dentro de JavaScript</td>
+<td><code>&lt;script&gt;const t = '&lt;?= esc($t, 'js') ?&gt;';&lt;/script&gt;</code></td>
+</tr>
+<tr>
+<td>Dentro de CSS</td>
+<td><code>esc($color, 'css')</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Regla de oro</p>
+<p>Cada <code>&lt;?= $variable ?&gt;</code> sin <code>esc()</code> es un posible agujero de seguridad. La única excepción es el HTML que <strong>tú mismo</strong> has generado con funciones del framework (por ejemplo, <code>form_open()</code> o <code>view_cell()</code>).</p>
+</div>
+<h3 id="133-la-vista-del-listado">13.3. La vista del listado</h3>
+<div class="highlight"><pre><span></span><code><span class="x">&lt;!-- app/Views/libros/index.php --&gt;</span>
+<span class="x">&lt;h1 class="title"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$titulo</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">&lt;/h1&gt;</span>
+
+<span class="x">&lt;form method="get" action="</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">url_to</span><span class="p">(</span><span class="s1">'libros.index'</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">" class="field has-addons"&gt;</span>
+<span class="x">    &lt;div class="control is-expanded"&gt;</span>
+<span class="x">        &lt;input class="input" type="search" name="buscar" value="</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$buscar</span><span class="p">,</span> <span class="s1">'attr'</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">"</span>
+<span class="x">               placeholder="Buscar por título"&gt;</span>
+<span class="x">    &lt;/div&gt;</span>
+<span class="x">    &lt;div class="control"&gt;</span>
+<span class="x">        &lt;button class="button is-info"&gt;</span>
+<span class="x">            &lt;span class="icon"&gt;&lt;i class="fa-solid fa-magnifying-glass"&gt;&lt;/i&gt;&lt;/span&gt;</span>
+<span class="x">        &lt;/button&gt;</span>
+<span class="x">    &lt;/div&gt;</span>
+<span class="x">&lt;/form&gt;</span>
+
+<span class="cp">&lt;?php</span> <span class="k">if</span> <span class="p">(</span><span class="k">empty</span><span class="p">(</span><span class="nv">$libros</span><span class="p">))</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;p class="notification is-light"&gt;No hay libros que coincidan con «</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$buscar</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">».&lt;/p&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">else</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;table class="table is-fullwidth is-striped is-hoverable"&gt;</span>
+<span class="x">        &lt;thead&gt;</span>
+<span class="x">            &lt;tr&gt;&lt;th&gt;Título&lt;/th&gt;&lt;th&gt;Autor&lt;/th&gt;&lt;th&gt;Año&lt;/th&gt;&lt;th&gt;Estado&lt;/th&gt;&lt;/tr&gt;</span>
+<span class="x">        &lt;/thead&gt;</span>
+<span class="x">        &lt;tbody&gt;</span>
+<span class="x">        </span><span class="cp">&lt;?php</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$libros</span> <span class="k">as</span> <span class="nv">$libro</span><span class="p">)</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">            &lt;tr&gt;</span>
+<span class="x">                &lt;td&gt;&lt;a href="</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">url_to</span><span class="p">(</span><span class="s1">'libros.ver'</span><span class="p">,</span> <span class="nv">$libro</span><span class="p">[</span><span class="s1">'id'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$libro</span><span class="p">[</span><span class="s1">'titulo'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;/a&gt;&lt;/td&gt;</span>
+<span class="x">                &lt;td&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$libro</span><span class="p">[</span><span class="s1">'autor'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;/td&gt;</span>
+<span class="x">                &lt;td&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$libro</span><span class="p">[</span><span class="s1">'anio'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;/td&gt;</span>
+<span class="x">                &lt;td&gt;</span>
+<span class="x">                    </span><span class="cp">&lt;?php</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$libro</span><span class="p">[</span><span class="s1">'disponible'</span><span class="p">])</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">                        &lt;span class="tag is-success"&gt;Disponible&lt;/span&gt;</span>
+<span class="x">                    </span><span class="cp">&lt;?php</span> <span class="k">else</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">                        &lt;span class="tag is-danger"&gt;Prestado&lt;/span&gt;</span>
+<span class="x">                    </span><span class="cp">&lt;?php</span> <span class="k">endif</span><span class="p">;</span> <span class="cp">?&gt;</span>
+<span class="x">                &lt;/td&gt;</span>
+<span class="x">            &lt;/tr&gt;</span>
+<span class="x">        </span><span class="cp">&lt;?php</span> <span class="k">endforeach</span><span class="p">;</span> <span class="cp">?&gt;</span>
+<span class="x">        &lt;/tbody&gt;</span>
+<span class="x">    &lt;/table&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">endif</span><span class="p">;</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<p>Observa que la vista <strong>no decide nada de negocio</strong>: solo muestra lo que recibe y elige cómo pintarlo.</p>
+<h3 id="134-layouts-una-plantilla-comun">13.4. <em>Layouts</em>: una plantilla común</h3>
+<p>Todas las páginas comparten cabecera, menú y pie. En lugar de repetirlos, se crea un <em><strong>layout</strong></em> (plantilla maestra) con <strong>huecos</strong> que cada vista rellena.</p>
+<p><strong>El <em>layout</em></strong> (<code>app/Views/layouts/principal.php</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="x">&lt;!DOCTYPE html&gt;</span>
+<span class="x">&lt;html lang="es"&gt;</span>
+<span class="x">&lt;head&gt;</span>
+<span class="x">    &lt;meta charset="UTF-8"&gt;</span>
+<span class="x">    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</span>
+<span class="x">    &lt;title&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$titulo</span> <span class="o">??</span> <span class="s1">'Biblioteca'</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x"> · Biblioteca IES Los Albares&lt;/title&gt;</span>
+
+<span class="x">    &lt;!-- Bulma y Font Awesome --&gt;</span>
+<span class="x">    &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1/css/bulma.min.css"&gt;</span>
+<span class="x">    &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/css/all.min.css"&gt;</span>
+<span class="x">    &lt;!-- Estilos propios: public/css/estilo.css --&gt;</span>
+<span class="x">    &lt;link rel="stylesheet" href="</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">base_url</span><span class="p">(</span><span class="s1">'css/estilo.css'</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">"&gt;</span>
+
+<span class="x">    </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">renderSection</span><span class="p">(</span><span class="s1">'estilos'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+<span class="x">&lt;/head&gt;</span>
+<span class="x">&lt;body&gt;</span>
+<span class="x">    </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">include</span><span class="p">(</span><span class="s1">'parciales/menu'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+
+<span class="x">    &lt;main class="section"&gt;</span>
+<span class="x">        &lt;div class="container"&gt;</span>
+<span class="x">            </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">include</span><span class="p">(</span><span class="s1">'parciales/mensajes'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+<span class="x">            </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">renderSection</span><span class="p">(</span><span class="s1">'contenido'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+<span class="x">        &lt;/div&gt;</span>
+<span class="x">    &lt;/main&gt;</span>
+
+<span class="x">    &lt;footer class="footer has-text-centered"&gt;</span>
+<span class="x">        &lt;p&gt;Biblioteca IES Los Albares · </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nb">date</span><span class="p">(</span><span class="s1">'Y'</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">&lt;/p&gt;</span>
+<span class="x">    &lt;/footer&gt;</span>
+
+<span class="x">    &lt;!-- Axios y Alpine.js (apartado 20) --&gt;</span>
+<span class="x">    &lt;script src="https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js"&gt;&lt;/script&gt;</span>
+<span class="x">    &lt;script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"&gt;&lt;/script&gt;</span>
+<span class="x">    </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">renderSection</span><span class="p">(</span><span class="s1">'scripts'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+<span class="x">&lt;/body&gt;</span>
+<span class="x">&lt;/html&gt;</span>
+</code></pre></div>
+<p><strong>Una vista que usa el <em>layout</em></strong> (<code>app/Views/libros/index.php</code> completa):</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">extend</span><span class="p">(</span><span class="s1">'layouts/principal'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">section</span><span class="p">(</span><span class="s1">'contenido'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;h1 class="title"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$titulo</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">&lt;/h1&gt;</span>
+<span class="x">    &lt;!-- … el resto del listado del apartado 13.3 … --&gt;</span>
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">endSection</span><span class="p">()</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Instrucción</th>
+<th>Dónde</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$this-&gt;extend('layouts/principal')</code></td>
+<td>Vista hija, <strong>primera línea</strong></td>
+<td>Indica qué <em>layout</em> usa.</td>
+</tr>
+<tr>
+<td><code>$this-&gt;section('nombre')</code> … <code>$this-&gt;endSection()</code></td>
+<td>Vista hija</td>
+<td>Define el contenido de un hueco.</td>
+</tr>
+<tr>
+<td><code>$this-&gt;renderSection('nombre')</code></td>
+<td><em>Layout</em></td>
+<td>Marca dónde va el contenido de ese hueco.</td>
+</tr>
+<tr>
+<td><code>$this-&gt;include('parciales/menu')</code></td>
+<td>Cualquiera</td>
+<td>Inserta otra vista (un <strong>parcial</strong>).</td>
+</tr>
+</tbody>
+</table>
+<p>Las variables que pasas a la vista hija (<code>$titulo</code>) también están disponibles en el <em>layout</em> y en los parciales.</p>
+<div class="admonition note">
+<p class="admonition-title">Recursos propios en <code>public/</code></p>
+<p>El CSS, el JavaScript y las imágenes propias van en <code>public/</code> (por ejemplo, <code>public/css/estilo.css</code> o <code>public/img/logo.png</code>), y se enlazan con <code>base_url('css/estilo.css')</code>. Si prefieres no depender de la red en clase, descarga Bulma y Font Awesome en <code>public/</code> en lugar de usar el CDN.</p>
+</div>
+<h3 id="135-parciales">13.5. Parciales</h3>
+<p><strong>El menú</strong> (<code>app/Views/parciales/menu.php</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="x">&lt;nav class="navbar is-primary" role="navigation" x-data="{ abierto: false }"&gt;</span>
+<span class="x">    &lt;div class="navbar-brand"&gt;</span>
+<span class="x">        &lt;a class="navbar-item" href="</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">base_url</span><span class="p">()</span> <span class="cp">?&gt;</span><span class="x">"&gt;</span>
+<span class="x">            &lt;span class="icon"&gt;&lt;i class="fa-solid fa-book"&gt;&lt;/i&gt;&lt;/span&gt;</span>
+<span class="x">            &lt;strong&gt;Biblioteca&lt;/strong&gt;</span>
+<span class="x">        &lt;/a&gt;</span>
+<span class="x">        &lt;a class="navbar-burger" :class="{ 'is-active': abierto }" @click="abierto = !abierto"</span>
+<span class="x">           role="button" aria-label="menú"&gt;</span>
+<span class="x">            &lt;span aria-hidden="true"&gt;&lt;/span&gt;&lt;span aria-hidden="true"&gt;&lt;/span&gt;</span>
+<span class="x">            &lt;span aria-hidden="true"&gt;&lt;/span&gt;&lt;span aria-hidden="true"&gt;&lt;/span&gt;</span>
+<span class="x">        &lt;/a&gt;</span>
+<span class="x">    &lt;/div&gt;</span>
+<span class="x">    &lt;div class="navbar-menu" :class="{ 'is-active': abierto }"&gt;</span>
+<span class="x">        &lt;div class="navbar-start"&gt;</span>
+<span class="x">            &lt;a class="navbar-item </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">url_is</span><span class="p">(</span><span class="s1">'libros*'</span><span class="p">)</span> <span class="o">?</span> <span class="s1">'is-active'</span> <span class="o">:</span> <span class="s1">''</span> <span class="cp">?&gt;</span><span class="x">"</span>
+<span class="x">               href="</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">url_to</span><span class="p">(</span><span class="s1">'libros.index'</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">"&gt;Catálogo&lt;/a&gt;</span>
+<span class="x">        &lt;/div&gt;</span>
+<span class="x">    &lt;/div&gt;</span>
+<span class="x">&lt;/nav&gt;</span>
+</code></pre></div>
+<p>El menú hamburguesa de Bulma necesita JavaScript para abrirse en el móvil; aquí lo resuelve <strong>Alpine.js</strong> con tres atributos (<code>x-data</code>, <code>:class</code>, <code>@click</code>). Lo verás con detalle en el apartado 20.</p>
+<p><strong>Los mensajes</strong> (<code>app/Views/parciales/mensajes.php</code>) muestran los mensajes <em>flash</em> del apartado 17:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span> <span class="k">if</span> <span class="p">(</span><span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">getFlashdata</span><span class="p">(</span><span class="s1">'mensaje'</span><span class="p">))</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;div class="notification is-success"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">getFlashdata</span><span class="p">(</span><span class="s1">'mensaje'</span><span class="p">))</span> <span class="cp">?&gt;</span><span class="x">&lt;/div&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">endif</span><span class="p">;</span> <span class="cp">?&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">if</span> <span class="p">(</span><span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">getFlashdata</span><span class="p">(</span><span class="s1">'error'</span><span class="p">))</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;div class="notification is-danger"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">getFlashdata</span><span class="p">(</span><span class="s1">'error'</span><span class="p">))</span> <span class="cp">?&gt;</span><span class="x">&lt;/div&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">endif</span><span class="p">;</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<h3 id="136-helpers">13.6. <em>Helpers</em></h3>
+<p>Un <em><strong>helper</strong></em> es un fichero con funciones sencillas (no clases) para tareas habituales. Se cargan con <code>helper('nombre')</code> o, para tenerlos siempre, en <code>$helpers</code> de <code>BaseController</code> (apartado 12.2).</p>
+<p><strong><code>url</code></strong> (se carga siempre):</p>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base_url('css/estilo.css')</code></td>
+<td><code>http://ut05-biblioteca.test/css/estilo.css</code> (recursos de <code>public/</code>)</td>
+</tr>
+<tr>
+<td><code>site_url('libros/3')</code></td>
+<td><code>http://ut05-biblioteca.test/libros/3</code> (rutas de la aplicación)</td>
+</tr>
+<tr>
+<td><code>url_to('libros.ver', 3)</code></td>
+<td>URL de una ruta con nombre</td>
+</tr>
+<tr>
+<td><code>current_url()</code></td>
+<td>URL de la página actual</td>
+</tr>
+<tr>
+<td><code>previous_url()</code></td>
+<td>URL de la página anterior</td>
+</tr>
+<tr>
+<td><code>url_is('libros*')</code></td>
+<td><code>true</code> si la URL actual coincide con el patrón</td>
+</tr>
+<tr>
+<td><code>anchor('libros', 'Catálogo', ['class' =&gt; 'button'])</code></td>
+<td><code>&lt;a href="…/libros" class="button"&gt;Catálogo&lt;/a&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>form</code></strong>: genera formularios (apartado 15). <strong><code>text</code></strong>: <code>character_limiter()</code>, <code>word_limiter()</code>, <code>ellipsize()</code>… <strong><code>number</code></strong>: <code>number_to_currency()</code>, <code>number_to_size()</code>… <strong><code>date</code></strong>: <code>now()</code>, <code>timezone_select()</code>…</p>
+<p><strong>Tus propios <em>helpers</em>.</strong> Crea <code>app/Helpers/biblioteca_helper.php</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nb">function_exists</span><span class="p">(</span><span class="s1">'formato_fecha'</span><span class="p">))</span> <span class="p">{</span>
+    <span class="sd">/**</span>
+<span class="sd">     * Convierte una fecha 'AAAA-MM-DD' al formato español 'DD/MM/AAAA'.</span>
+<span class="sd">     */</span>
+    <span class="k">function</span> <span class="nf">formato_fecha</span><span class="p">(</span><span class="o">?</span><span class="nx">string</span> <span class="nv">$fecha</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="nv">$fecha</span> <span class="o">?</span> <span class="nb">date</span><span class="p">(</span><span class="s1">'d/m/Y'</span><span class="p">,</span> <span class="nb">strtotime</span><span class="p">(</span><span class="nv">$fecha</span><span class="p">))</span> <span class="o">:</span> <span class="s1">'—'</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>y cárgalo con <code>helper('biblioteca')</code> o añadiendo <code>'biblioteca'</code> a <code>$helpers</code>.</p>
+<h3 id="137-componentes-reutilizables-view-cells">13.7. Componentes reutilizables: <em>view cells</em></h3>
+<p>Una <em><strong>view cell</strong></em> es un trozo de interfaz generado por una <strong>clase en el servidor</strong>, que puedes insertar en cualquier vista. Es útil para componentes que necesitan su propia lógica o sus propios datos (los últimos libros añadidos, el número de préstamos pendientes del usuario…) sin que cada controlador tenga que preparárselos.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="c1">// app/Libraries/Componentes.php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Libraries</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Componentes</span>
+<span class="p">{</span>
+    <span class="sd">/**</span>
+<span class="sd">     * Etiqueta de Bulma con el estado de un libro.</span>
+<span class="sd">     */</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">estado</span><span class="p">(</span><span class="nx">bool</span> <span class="nv">$disponible</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">'componentes/estado'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="nv">$disponible</span><span class="p">]);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="x">&lt;!-- app/Views/componentes/estado.php --&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$disponible</span><span class="p">)</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;span class="tag is-success"&gt;&lt;span class="icon"&gt;&lt;i class="fa-solid fa-check"&gt;&lt;/i&gt;&lt;/span&gt;Disponible&lt;/span&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">else</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;span class="tag is-danger"&gt;&lt;span class="icon"&gt;&lt;i class="fa-solid fa-clock"&gt;&lt;/i&gt;&lt;/span&gt;Prestado&lt;/span&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">endif</span><span class="p">;</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<p>En cualquier vista:</p>
+<div class="highlight"><pre><span></span><code><span class="x">&lt;td&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">view_cell</span><span class="p">(</span><span class="s1">'App\Libraries\Componentes::estado'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="nv">$libro</span><span class="p">[</span><span class="s1">'disponible'</span><span class="p">]])</span> <span class="cp">?&gt;</span><span class="x">&lt;/td&gt;</span>
+</code></pre></div>
+<p>Ahora el aspecto del estado se define <strong>una sola vez</strong>. Este es un ejemplo de lo que pide el <strong>RA5 – CE c)</strong>: objetos del servidor que generan el aspecto visual que verá el cliente.</p>
+<div class="admonition note">
+<p class="admonition-title"><em>Cells</em> controladas</p>
+<p>CodeIgniter también tiene <strong><em>cells</em> controladas</strong>: clases que heredan de <code>CodeIgniter\View\Cells\Cell</code> y se crean con <code>php spark make:cell</code>. Funcionan igual, pero agrupan la clase y su vista en <code>app/Cells/</code>. Para empezar, las <em>cells</em> simples como la de arriba son suficientes.</p>
+</div>
+<h3 id="138-vista-de-detalle">13.8. Vista de detalle</h3>
+<div class="highlight"><pre><span></span><code><span class="x">&lt;!-- app/Views/libros/ver.php --&gt;</span>
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">extend</span><span class="p">(</span><span class="s1">'layouts/principal'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">section</span><span class="p">(</span><span class="s1">'contenido'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;nav class="breadcrumb"&gt;</span>
+<span class="x">        &lt;ul&gt;</span>
+<span class="x">            &lt;li&gt;&lt;a href="</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">url_to</span><span class="p">(</span><span class="s1">'libros.index'</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">"&gt;Catálogo&lt;/a&gt;&lt;/li&gt;</span>
+<span class="x">            &lt;li class="is-active"&gt;&lt;a aria-current="page"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$libro</span><span class="p">[</span><span class="s1">'titulo'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;/a&gt;&lt;/li&gt;</span>
+<span class="x">        &lt;/ul&gt;</span>
+<span class="x">    &lt;/nav&gt;</span>
+
+<span class="x">    &lt;div class="box"&gt;</span>
+<span class="x">        &lt;h1 class="title"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$libro</span><span class="p">[</span><span class="s1">'titulo'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;/h1&gt;</span>
+<span class="x">        &lt;p class="subtitle"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$libro</span><span class="p">[</span><span class="s1">'autor'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x"> · </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$libro</span><span class="p">[</span><span class="s1">'anio'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;/p&gt;</span>
+<span class="x">        </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">view_cell</span><span class="p">(</span><span class="s1">'App\Libraries\Componentes::estado'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="nv">$libro</span><span class="p">[</span><span class="s1">'disponible'</span><span class="p">]])</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;/div&gt;</span>
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">endSection</span><span class="p">()</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<p>Dibuja el <strong>esquema de cajas</strong> de la página de detalle: qué parte sale del <em>layout</em>, cuál de cada parcial, cuál de la sección <code>contenido</code> y cuál de la <em>view cell</em>. Indica junto a cada caja el fichero de <code>app/Views/</code> o de <code>app/Libraries/</code> que la genera.</p>
+</div>
+<hr />
+<p><a href="../04-rutas-controladores/">← Anterior: Rutas y controladores</a> · <a href="../06-modelo/">Siguiente: El modelo →</a></p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Construído con <a href="https://properdocs.org/">ProperDocs</a> usando un <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> provisto por <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versiones">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+      <script src="../../../js/copy-button.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

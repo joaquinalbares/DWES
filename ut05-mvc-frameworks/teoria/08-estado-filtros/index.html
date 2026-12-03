@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut05-mvc-frameworks/teoria/08-estado-filtros/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>UT5 · ESTADO Y FILTROS - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../css/estilo.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var properdocs_page_name = "UT5 \u00b7 ESTADO Y FILTROS";
+        var properdocs_page_input_path = "ut05-mvc-frameworks/teoria/08-estado-filtros.md";
+        var properdocs_page_url = "/DWES/ut05-mvc-frameworks/teoria/08-estado-filtros/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Desarrollo Web en Entorno Servidor 2026/27
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" title="Escriba el término de búsqueda aquí" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegación">
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://joaquinalbares.github.io/">HOME</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Inicio</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Antes de empezar</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/buenas-practicas/">Buenas prácticas en desarrollo web</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/configuracion-vscode/">Configuración de VS Code para PHP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT1 · ARQUITECTURA Y DESARROLLO WEB</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut01-arquitectura-web/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut01-arquitectura-web/practicas/p01-postman-http/">P01 · Postman y peticiones HTTP (GET/POST)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT2 · SINTAXIS BÁSICA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT3 · SINTAXIS AVANZADA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/guia-resolucion/">Guía de Resolución de ejercicios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/P03-resuelta/">Práctica 03 resuelta</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Ejercicios de Clase</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c01-tabla/">Tabla E-P-S</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/ejemplos-formularios/">Ejemplos de uso de formularios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c03-subida-ficheros/">Subida de Ficheros</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT4 · UT4 · COOKIES, SESIONES Y SEGURIDAD</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Teoría</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../">Presentación</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menú de navegación en móvil">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Desarrollo Web en Entorno Servidor 2026/27</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
+      <li class="breadcrumb-item active">UT5 · ESTADO Y FILTROS</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="ut5-estado-y-filtros">UT5 · ESTADO Y FILTROS</h1>
+<p><em>RA5 – CE f)</em></p>
+<hr />
+<h2 id="17-sesiones-y-mensajes-flash-en-el-framework">17. SESIONES Y MENSAJES <em>FLASH</em> EN EL FRAMEWORK</h2>
+<p>Todo lo que aprendiste en la UT4 sigue siendo válido: HTTP no tiene estado, la sesión guarda los datos en el servidor y al navegador solo viaja un identificador en una cookie. Lo que cambia es que <strong>ya no llamas a <code>session_start()</code> ni usas <code>$_SESSION</code></strong>: lo hace la clase <code>Session</code> del framework, que además se ocupa de regenerar el identificador, de la caducidad y de los mensajes <em>flash</em>.</p>
+<h3 id="171-usar-la-sesion">17.1. Usar la sesión</h3>
+<div class="highlight"><pre><span></span><code><span class="x">$sesion = session();          // obtiene (e inicia, si hace falta) la sesión</span>
+
+<span class="x">// Guardar</span>
+<span class="x">$sesion-&gt;set('tema', 'oscuro');</span>
+<span class="x">$sesion-&gt;set([</span>
+<span class="x">    'usuario' =&gt; ['id' =&gt; 4, 'nombre' =&gt; 'Lucía', 'rol' =&gt; 'bibliotecario'],</span>
+<span class="x">]);</span>
+
+<span class="x">// Leer</span>
+<span class="x">$tema    = $sesion-&gt;get('tema');          // null si no existe</span>
+<span class="x">$usuario = session('usuario');            // forma abreviada</span>
+<span class="x">$existe  = $sesion-&gt;has('usuario');</span>
+
+<span class="x">// Borrar</span>
+<span class="x">$sesion-&gt;remove('tema');</span>
+
+<span class="x">// Cambiar el identificador (tras iniciar o cerrar sesión: evita la fijación de sesión)</span>
+<span class="x">$sesion-&gt;regenerate(true);</span>
+
+<span class="x">// Destruir la sesión completa</span>
+<span class="x">$sesion-&gt;destroy();</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>PHP «a mano» (UT4)</th>
+<th>CodeIgniter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>session_start()</code></td>
+<td>Automático al llamar a <code>session()</code></td>
+</tr>
+<tr>
+<td><code>$_SESSION['x'] = 1</code></td>
+<td><code>session()-&gt;set('x', 1)</code></td>
+</tr>
+<tr>
+<td><code>$_SESSION['x'] ?? null</code></td>
+<td><code>session('x')</code></td>
+</tr>
+<tr>
+<td><code>unset($_SESSION['x'])</code></td>
+<td><code>session()-&gt;remove('x')</code></td>
+</tr>
+<tr>
+<td><code>session_regenerate_id(true)</code></td>
+<td><code>session()-&gt;regenerate(true)</code></td>
+</tr>
+<tr>
+<td>Tu función de mensajes <em>flash</em></td>
+<td><code>setFlashdata()</code> / <code>getFlashdata()</code> o <code>redirect()-&gt;with()</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="172-configuracion-de-la-sesion">17.2. Configuración de la sesión</h3>
+<p>Se configura en <code>app/Config/Session.php</code>, y como siempre se puede cambiar desde <code>.env</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Por defecto</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>driver</code></td>
+<td><code>FileHandler</code></td>
+<td>Dónde se guardan: ficheros (también hay base de datos y Redis).</td>
+</tr>
+<tr>
+<td><code>cookieName</code></td>
+<td><code>ci_session</code></td>
+<td>Nombre de la cookie con el identificador.</td>
+</tr>
+<tr>
+<td><code>expiration</code></td>
+<td><code>7200</code></td>
+<td>Segundos de inactividad antes de caducar.</td>
+</tr>
+<tr>
+<td><code>savePath</code></td>
+<td><code>writable/session</code></td>
+<td>Carpeta de los ficheros de sesión.</td>
+</tr>
+<tr>
+<td><code>timeToUpdate</code></td>
+<td><code>300</code></td>
+<td>Cada cuántos segundos se regenera el identificador automáticamente.</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="c1"># .env: la sesión caduca tras 30 minutos de inactividad</span>
+<span class="na">session.expiration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1800</span>
+</code></pre></div>
+<p>Las opciones de la cookie (<code>HttpOnly</code>, <code>SameSite</code>, <code>Secure</code>) se configuran en <code>app/Config/Cookie.php</code>.</p>
+<h3 id="173-mensajes-flash-y-datos-temporales">17.3. Mensajes <em>flash</em> y datos temporales</h3>
+<p>Un <strong>mensaje <em>flash</em></strong> se guarda en la sesión y <strong>solo está disponible en la siguiente petición</strong>; después se borra solo. Es justo lo que necesitas tras una redirección.</p>
+<div class="highlight"><pre><span></span><code><span class="x">// En el controlador, antes de redirigir</span>
+<span class="x">return redirect()-&gt;route('libros.index')-&gt;with('mensaje', 'Libro añadido correctamente.');</span>
+
+<span class="x">// Equivale a</span>
+<span class="x">session()-&gt;setFlashdata('mensaje', 'Libro añadido correctamente.');</span>
+<span class="x">return redirect()-&gt;route('libros.index');</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="x">&lt;!-- En la vista (o en el parcial de mensajes del apartado 13.5) --&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$m</span> <span class="o">=</span> <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">getFlashdata</span><span class="p">(</span><span class="s1">'mensaje'</span><span class="p">))</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;div class="notification is-success"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$m</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">&lt;/div&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">endif</span><span class="p">;</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<p>Los <strong>datos temporales</strong> (<em>tempdata</em>) caducan a los segundos que indiques:</p>
+<div class="highlight"><pre><span></span><code><span class="x">session()-&gt;setTempdata('codigo', '482913', 300);   // disponible 5 minutos</span>
+</code></pre></div>
+<h3 id="174-ejemplo-la-lista-de-lectura">17.4. Ejemplo: la lista de lectura</h3>
+<p>Un caso típico de estado que <strong>no</strong> es el usuario: el socio va marcando libros que quiere leer, como si fuera un carrito. Rutas:</p>
+<div class="highlight"><pre><span></span><code><span class="x">$routes-&gt;get('lista', 'Lista::index', ['as' =&gt; 'lista.index']);</span>
+<span class="x">$routes-&gt;post('lista/(:num)', 'Lista::anadir/$1', ['as' =&gt; 'lista.anadir']);</span>
+<span class="x">$routes-&gt;post('lista/vaciar', 'Lista::vaciar', ['as' =&gt; 'lista.vaciar']);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Controllers</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">App\Models\LibroModel</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\HTTP\ResponseInterface</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Lista</span> <span class="k">extends</span> <span class="nx">BaseController</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="nv">$ids</span> <span class="o">=</span> <span class="nx">session</span><span class="p">(</span><span class="s1">'lista'</span><span class="p">)</span> <span class="o">??</span> <span class="p">[];</span>
+
+        <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">'lista/index'</span><span class="p">,</span> <span class="p">[</span>
+            <span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'Mi lista de lectura'</span><span class="p">,</span>
+            <span class="s1">'libros'</span> <span class="o">=&gt;</span> <span class="nv">$ids</span> <span class="o">===</span> <span class="p">[]</span> <span class="o">?</span> <span class="p">[]</span> <span class="o">:</span> <span class="nx">model</span><span class="p">(</span><span class="nx">LibroModel</span><span class="o">::</span><span class="na">class</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">find</span><span class="p">(</span><span class="nv">$ids</span><span class="p">),</span>
+        <span class="p">]);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">anadir</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$id</span><span class="p">)</span><span class="o">:</span> <span class="nx">ResponseInterface</span>
+    <span class="p">{</span>
+        <span class="nv">$lista</span> <span class="o">=</span> <span class="nx">session</span><span class="p">(</span><span class="s1">'lista'</span><span class="p">)</span> <span class="o">??</span> <span class="p">[];</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nb">in_array</span><span class="p">((</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$id</span><span class="p">,</span> <span class="nv">$lista</span><span class="p">,</span> <span class="k">true</span><span class="p">))</span> <span class="p">{</span>
+            <span class="nv">$lista</span><span class="p">[]</span> <span class="o">=</span> <span class="p">(</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$id</span><span class="p">;</span>
+            <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">set</span><span class="p">(</span><span class="s1">'lista'</span><span class="p">,</span> <span class="nv">$lista</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">back</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">'mensaje'</span><span class="p">,</span> <span class="s1">'Libro añadido a tu lista.'</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">vaciar</span><span class="p">()</span><span class="o">:</span> <span class="nx">ResponseInterface</span>
+    <span class="p">{</span>
+        <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">remove</span><span class="p">(</span><span class="s1">'lista'</span><span class="p">);</span>
+
+        <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">'lista.index'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">'mensaje'</span><span class="p">,</span> <span class="s1">'Lista vaciada.'</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>En la sesión solo se guardan los <strong>identificadores</strong>; los datos de cada libro se leen del modelo cuando se necesitan. Así, si cambia el título de un libro, la lista lo muestra actualizado.</p>
+<h3 id="175-cookies">17.5. Cookies</h3>
+<p>Para datos que no importa que el usuario vea o cambie (UT4, apartado 1.1), como el tema o el idioma:</p>
+<div class="highlight"><pre><span></span><code><span class="x">// Crear: se adjunta a la respuesta</span>
+<span class="x">return redirect()-&gt;back()-&gt;setCookie('tema', 'oscuro', 60 * 60 * 24 * 30);</span>
+
+<span class="x">// Leer</span>
+<span class="x">$tema = $this-&gt;request-&gt;getCookie('tema') ?? 'claro';</span>
+
+<span class="x">// Borrar</span>
+<span class="x">return redirect()-&gt;back()-&gt;deleteCookie('tema');</span>
+</code></pre></div>
+<hr />
+<h2 id="18-filtros-y-control-de-acceso">18. FILTROS Y CONTROL DE ACCESO</h2>
+<p>Un <strong>filtro</strong> es una clase que se ejecuta <strong>antes</strong> o <strong>después</strong> del controlador. Sirve para todo lo que se repite en muchas rutas: comprobar que hay sesión, comprobar el rol, añadir cabeceras de seguridad, registrar accesos…</p>
+<div class="highlight"><pre><span></span><code>Petición ──► filtros before ──► Controlador ──► filtros after ──► Respuesta
+                  │
+                  └─ si devuelve una respuesta (p. ej. una redirección),
+                     el controlador NO se ejecuta
+</code></pre></div>
+<p>En la UT4 tenías que poner al principio de <strong>cada</strong> página protegida un <code>require 'comun.php'; exigirRol('admin');</code>. Con un filtro, la comprobación se escribe una vez y se asigna a las rutas en <code>Routes.php</code>.</p>
+<h3 id="181-la-tabla-de-usuarios">18.1. La tabla de usuarios</h3>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>spark<span class="w"> </span>make:migration<span class="w"> </span>CrearUsuarios
+php<span class="w"> </span>spark<span class="w"> </span>make:seeder<span class="w"> </span>UsuarioSeeder
+php<span class="w"> </span>spark<span class="w"> </span>make:model<span class="w"> </span>UsuarioModel
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="x">// Migración: método up()</span>
+<span class="x">$this-&gt;forge-&gt;addField([</span>
+<span class="x">    'id'         =&gt; ['type' =&gt; 'INT', 'unsigned' =&gt; true, 'auto_increment' =&gt; true],</span>
+<span class="x">    'nombre'     =&gt; ['type' =&gt; 'VARCHAR', 'constraint' =&gt; 80],</span>
+<span class="x">    'email'      =&gt; ['type' =&gt; 'VARCHAR', 'constraint' =&gt; 120],</span>
+<span class="x">    'clave'      =&gt; ['type' =&gt; 'VARCHAR', 'constraint' =&gt; 255],      // hash, no la contraseña</span>
+<span class="x">    'rol'        =&gt; ['type' =&gt; 'VARCHAR', 'constraint' =&gt; 20, 'default' =&gt; 'socio'],</span>
+<span class="x">    'created_at' =&gt; ['type' =&gt; 'DATETIME', 'null' =&gt; true],</span>
+<span class="x">    'updated_at' =&gt; ['type' =&gt; 'DATETIME', 'null' =&gt; true],</span>
+<span class="x">]);</span>
+<span class="x">$this-&gt;forge-&gt;addPrimaryKey('id');</span>
+<span class="x">$this-&gt;forge-&gt;addUniqueKey('email');</span>
+<span class="x">$this-&gt;forge-&gt;createTable('usuarios');</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="x">// Seeder: método run()</span>
+<span class="x">$this-&gt;db-&gt;table('usuarios')-&gt;insertBatch([</span>
+<span class="x">    ['nombre' =&gt; 'Admin',  'email' =&gt; 'admin@biblioteca.test', 'rol' =&gt; 'admin',</span>
+<span class="x">     'clave' =&gt; password_hash('Admin2026!', PASSWORD_DEFAULT)],</span>
+<span class="x">    ['nombre' =&gt; 'Lucía',  'email' =&gt; 'lucia@biblioteca.test', 'rol' =&gt; 'bibliotecario',</span>
+<span class="x">     'clave' =&gt; password_hash('Lucia2026!', PASSWORD_DEFAULT)],</span>
+<span class="x">    ['nombre' =&gt; 'Marcos', 'email' =&gt; 'marcos@biblioteca.test', 'rol' =&gt; 'socio',</span>
+<span class="x">     'clave' =&gt; password_hash('Marcos2026!', PASSWORD_DEFAULT)],</span>
+<span class="x">]);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="x">// app/Models/UsuarioModel.php</span>
+<span class="x">class UsuarioModel extends Model</span>
+<span class="x">{</span>
+<span class="x">    protected $table         = 'usuarios';</span>
+<span class="x">    protected $returnType    = 'array';</span>
+<span class="x">    protected $useTimestamps = true;</span>
+<span class="x">    protected $allowedFields = ['nombre', 'email', 'clave', 'rol'];</span>
+
+<span class="x">    /**</span>
+<span class="x">     * Devuelve el usuario si el correo y la contraseña son correctos; si no, null.</span>
+<span class="x">     */</span>
+<span class="x">    public function comprobarCredenciales(string $email, string $clave): ?array</span>
+<span class="x">    {</span>
+<span class="x">        $usuario = $this-&gt;where('email', $email)-&gt;first();</span>
+
+<span class="x">        if ($usuario === null || ! password_verify($clave, $usuario['clave'])) {</span>
+<span class="x">            return null;</span>
+<span class="x">        }</span>
+
+<span class="x">        return $usuario;</span>
+<span class="x">    }</span>
+<span class="x">}</span>
+</code></pre></div>
+<h3 id="182-iniciar-y-cerrar-sesion">18.2. Iniciar y cerrar sesión</h3>
+<div class="highlight"><pre><span></span><code><span class="x">// Routes.php</span>
+<span class="x">$routes-&gt;get('login', 'Auth::formulario', ['as' =&gt; 'login']);</span>
+<span class="x">$routes-&gt;post('login', 'Auth::entrar');</span>
+<span class="x">$routes-&gt;post('logout', 'Auth::salir', ['as' =&gt; 'logout']);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Controllers</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">App\Models\UsuarioModel</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\HTTP\ResponseInterface</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Auth</span> <span class="k">extends</span> <span class="nx">BaseController</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">formulario</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">'auth/login'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'Iniciar sesión'</span><span class="p">]);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">entrar</span><span class="p">()</span><span class="o">:</span> <span class="nx">ResponseInterface</span>
+    <span class="p">{</span>
+        <span class="nv">$datos</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getPost</span><span class="p">([</span><span class="s1">'email'</span><span class="p">,</span> <span class="s1">'clave'</span><span class="p">]);</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">validateData</span><span class="p">(</span><span class="nv">$datos</span><span class="p">,</span> <span class="p">[</span><span class="s1">'email'</span> <span class="o">=&gt;</span> <span class="s1">'required|valid_email'</span><span class="p">,</span> <span class="s1">'clave'</span> <span class="o">=&gt;</span> <span class="s1">'required'</span><span class="p">]))</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">back</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">'error'</span><span class="p">,</span> <span class="s1">'Escribe un correo válido y la contraseña.'</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="nv">$usuario</span> <span class="o">=</span> <span class="nx">model</span><span class="p">(</span><span class="nx">UsuarioModel</span><span class="o">::</span><span class="na">class</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">comprobarCredenciales</span><span class="p">(</span><span class="nv">$datos</span><span class="p">[</span><span class="s1">'email'</span><span class="p">],</span> <span class="nv">$datos</span><span class="p">[</span><span class="s1">'clave'</span><span class="p">]);</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$usuario</span> <span class="o">===</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="c1">// Mensaje genérico: no digas si lo que falla es el correo o la contraseña</span>
+            <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">back</span><span class="p">()</span>
+                <span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">'error'</span><span class="p">,</span> <span class="s1">'Correo o contraseña incorrectos.'</span><span class="p">)</span>
+                <span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">'email'</span><span class="p">,</span> <span class="nv">$datos</span><span class="p">[</span><span class="s1">'email'</span><span class="p">]);</span>
+        <span class="p">}</span>
+
+        <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">regenerate</span><span class="p">(</span><span class="k">true</span><span class="p">);</span>      <span class="c1">// evita la fijación de sesión (UT4)</span>
+        <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">set</span><span class="p">(</span><span class="s1">'usuario'</span><span class="p">,</span> <span class="p">[</span>
+            <span class="s1">'id'</span>     <span class="o">=&gt;</span> <span class="nv">$usuario</span><span class="p">[</span><span class="s1">'id'</span><span class="p">],</span>
+            <span class="s1">'nombre'</span> <span class="o">=&gt;</span> <span class="nv">$usuario</span><span class="p">[</span><span class="s1">'nombre'</span><span class="p">],</span>
+            <span class="s1">'rol'</span>    <span class="o">=&gt;</span> <span class="nv">$usuario</span><span class="p">[</span><span class="s1">'rol'</span><span class="p">],</span>
+        <span class="p">]);</span>
+
+        <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">'libros.index'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">'mensaje'</span><span class="p">,</span> <span class="s2">"Hola, </span><span class="si">{</span><span class="nv">$usuario</span><span class="p">[</span><span class="s1">'nombre'</span><span class="p">]</span><span class="si">}</span><span class="s2">."</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">salir</span><span class="p">()</span><span class="o">:</span> <span class="nx">ResponseInterface</span>
+    <span class="p">{</span>
+        <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">remove</span><span class="p">(</span><span class="s1">'usuario'</span><span class="p">);</span>
+        <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">regenerate</span><span class="p">(</span><span class="k">true</span><span class="p">);</span>
+
+        <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">'login'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">'mensaje'</span><span class="p">,</span> <span class="s1">'Has cerrado la sesión.'</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">La contraseña no vuelve al formulario</p>
+<p>En el inicio de sesión <strong>no</strong> usamos <code>withInput()</code>, porque guardaría en la sesión todo lo enviado, <strong>contraseña incluida</strong>. Solo devolvemos el correo, para que el usuario no tenga que escribirlo otra vez.</p>
+</div>
+<div class="highlight"><pre><span></span><code><span class="x">&lt;!-- app/Views/auth/login.php --&gt;</span>
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">extend</span><span class="p">(</span><span class="s1">'layouts/principal'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">section</span><span class="p">(</span><span class="s1">'contenido'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+<span class="x">&lt;div class="columns is-centered"&gt;</span>
+<span class="x">    &lt;div class="column is-4"&gt;</span>
+<span class="x">        &lt;h1 class="title"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$titulo</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">&lt;/h1&gt;</span>
+<span class="x">        </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">form_open</span><span class="p">(</span><span class="nx">url_to</span><span class="p">(</span><span class="s1">'login'</span><span class="p">),</span> <span class="p">[</span><span class="s1">'class'</span> <span class="o">=&gt;</span> <span class="s1">'box'</span><span class="p">])</span> <span class="cp">?&gt;</span>
+<span class="x">            &lt;div class="field"&gt;</span>
+<span class="x">                </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">form_label</span><span class="p">(</span><span class="s1">'Correo'</span><span class="p">,</span> <span class="s1">'email'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'class'</span> <span class="o">=&gt;</span> <span class="s1">'label'</span><span class="p">])</span> <span class="cp">?&gt;</span>
+<span class="x">                </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">form_input</span><span class="p">([</span><span class="s1">'name'</span> <span class="o">=&gt;</span> <span class="s1">'email'</span><span class="p">,</span> <span class="s1">'id'</span> <span class="o">=&gt;</span> <span class="s1">'email'</span><span class="p">,</span> <span class="s1">'type'</span> <span class="o">=&gt;</span> <span class="s1">'email'</span><span class="p">,</span> <span class="s1">'class'</span> <span class="o">=&gt;</span> <span class="s1">'input'</span><span class="p">,</span>
+                                <span class="s1">'value'</span> <span class="o">=&gt;</span> <span class="nx">session</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">getFlashdata</span><span class="p">(</span><span class="s1">'email'</span><span class="p">)</span> <span class="o">??</span> <span class="s1">''</span><span class="p">,</span> <span class="s1">'autocomplete'</span> <span class="o">=&gt;</span> <span class="s1">'username'</span><span class="p">])</span> <span class="cp">?&gt;</span>
+<span class="x">            &lt;/div&gt;</span>
+<span class="x">            &lt;div class="field"&gt;</span>
+<span class="x">                </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">form_label</span><span class="p">(</span><span class="s1">'Contraseña'</span><span class="p">,</span> <span class="s1">'clave'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'class'</span> <span class="o">=&gt;</span> <span class="s1">'label'</span><span class="p">])</span> <span class="cp">?&gt;</span>
+<span class="x">                </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">form_password</span><span class="p">([</span><span class="s1">'name'</span> <span class="o">=&gt;</span> <span class="s1">'clave'</span><span class="p">,</span> <span class="s1">'id'</span> <span class="o">=&gt;</span> <span class="s1">'clave'</span><span class="p">,</span> <span class="s1">'class'</span> <span class="o">=&gt;</span> <span class="s1">'input'</span><span class="p">,</span>
+                                   <span class="s1">'autocomplete'</span> <span class="o">=&gt;</span> <span class="s1">'current-password'</span><span class="p">])</span> <span class="cp">?&gt;</span>
+<span class="x">            &lt;/div&gt;</span>
+<span class="x">            &lt;button class="button is-primary is-fullwidth" type="submit"&gt;Entrar&lt;/button&gt;</span>
+<span class="x">        </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">form_close</span><span class="p">()</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;/div&gt;</span>
+<span class="x">&lt;/div&gt;</span>
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">endSection</span><span class="p">()</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<h3 id="183-el-filtro">18.3. El filtro</h3>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>spark<span class="w"> </span>make:filter<span class="w"> </span>Autenticado
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Filters</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Filters\FilterInterface</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\HTTP\RequestInterface</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\HTTP\ResponseInterface</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Autenticado</span> <span class="k">implements</span> <span class="nx">FilterInterface</span>
+<span class="p">{</span>
+    <span class="sd">/**</span>
+<span class="sd">     * Antes del controlador: exige sesión y, si se indican, uno de los roles.</span>
+<span class="sd">     *</span>
+<span class="sd">     * @param list&lt;string&gt;|null $arguments Roles permitidos (p. ej. ['admin', 'bibliotecario'])</span>
+<span class="sd">     */</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">before</span><span class="p">(</span><span class="nx">RequestInterface</span> <span class="nv">$request</span><span class="p">,</span> <span class="nv">$arguments</span> <span class="o">=</span> <span class="k">null</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="nv">$usuario</span> <span class="o">=</span> <span class="nx">session</span><span class="p">(</span><span class="s1">'usuario'</span><span class="p">);</span>
+
+        <span class="c1">// 1. Autenticación: ¿hay alguien identificado?</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$usuario</span> <span class="o">===</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">'login'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">'error'</span><span class="p">,</span> <span class="s1">'Inicia sesión para continuar.'</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="c1">// 2. Autorización: ¿tiene un rol permitido?</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$arguments</span> <span class="o">!==</span> <span class="k">null</span> <span class="o">&amp;&amp;</span> <span class="o">!</span> <span class="nb">in_array</span><span class="p">(</span><span class="nv">$usuario</span><span class="p">[</span><span class="s1">'rol'</span><span class="p">],</span> <span class="nv">$arguments</span><span class="p">,</span> <span class="k">true</span><span class="p">))</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="nx">service</span><span class="p">(</span><span class="s1">'response'</span><span class="p">)</span>
+                <span class="o">-&gt;</span><span class="na">setStatusCode</span><span class="p">(</span><span class="mi">403</span><span class="p">)</span>
+                <span class="o">-&gt;</span><span class="na">setBody</span><span class="p">(</span><span class="nx">view</span><span class="p">(</span><span class="s1">'errores/403'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'Acceso denegado'</span><span class="p">]));</span>
+        <span class="p">}</span>
+
+        <span class="c1">// Si no devuelve nada, la petición continúa hacia el controlador</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">after</span><span class="p">(</span><span class="nx">RequestInterface</span> <span class="nv">$request</span><span class="p">,</span> <span class="nx">ResponseInterface</span> <span class="nv">$response</span><span class="p">,</span> <span class="nv">$arguments</span> <span class="o">=</span> <span class="k">null</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="c1">// No necesitamos hacer nada después</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>FilterInterface</code> es una <strong>interfaz</strong> (apartado 3.6): obliga a que el filtro tenga los métodos <code>before()</code> y <code>after()</code>, que es lo que el framework sabe llamar.</p>
+<h3 id="184-registrar-el-filtro-y-aplicarlo">18.4. Registrar el filtro y aplicarlo</h3>
+<p><strong>1. Darle un alias</strong> en <code>app/Config/Filters.php</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">public array $aliases = [</span>
+<span class="x">    'csrf'     =&gt; CSRF::class,</span>
+<span class="x">    'toolbar'  =&gt; DebugToolbar::class,</span>
+<span class="x">    // …</span>
+<span class="x">    'auth'     =&gt; \App\Filters\Autenticado::class,   // ← nuestro filtro</span>
+<span class="x">];</span>
+</code></pre></div>
+<p><strong>2. Asignarlo a las rutas</strong> en <code>app/Config/Routes.php</code>. Lo que va detrás de los dos puntos son los <code>$arguments</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">// Cualquier usuario identificado</span>
+<span class="x">$routes-&gt;get('lista', 'Lista::index', ['as' =&gt; 'lista.index', 'filter' =&gt; 'auth']);</span>
+
+<span class="x">// Solo bibliotecarios y administradores: alta, edición y borrado de libros</span>
+<span class="x">$routes-&gt;group('', ['filter' =&gt; 'auth:bibliotecario,admin'], static function ($routes) {</span>
+<span class="x">    $routes-&gt;get('libros/nuevo', 'Libros::nuevo', ['as' =&gt; 'libros.nuevo']);</span>
+<span class="x">    $routes-&gt;post('libros', 'Libros::guardar', ['as' =&gt; 'libros.guardar']);</span>
+<span class="x">    $routes-&gt;get('libros/(:num)/editar', 'Libros::editar/$1', ['as' =&gt; 'libros.editar']);</span>
+<span class="x">    $routes-&gt;post('libros/(:num)', 'Libros::actualizar/$1', ['as' =&gt; 'libros.actualizar']);</span>
+<span class="x">    $routes-&gt;post('libros/(:num)/borrar', 'Libros::borrar/$1', ['as' =&gt; 'libros.borrar']);</span>
+<span class="x">});</span>
+
+<span class="x">// Solo administradores</span>
+<span class="x">$routes-&gt;group('admin', ['filter' =&gt; 'auth:admin'], static function ($routes) {</span>
+<span class="x">    $routes-&gt;get('/', 'Admin\Panel::index', ['as' =&gt; 'admin.panel']);</span>
+<span class="x">});</span>
+</code></pre></div>
+<p>Estas rutas <strong>sustituyen</strong> a las de alta, edición y borrado del apartado 15.2: no las dejes duplicadas. Crea también la vista <code>app/Views/errores/403.php</code> con un mensaje de acceso denegado.</p>
+<p><code>php spark routes</code> muestra, en la columna <em>Before Filters</em>, qué filtros tiene cada ruta. Compruébalo siempre.</p>
+<div class="admonition note">
+<p class="admonition-title">Recuerda el orden</p>
+<p>La ruta <code>libros/nuevo</code> (dentro del grupo) debe quedar <strong>antes</strong> que <code>libros/(:num)</code> en el fichero, o al menos no chocar con ella. Como <code>(:num)</code> solo admite dígitos, <code>nuevo</code> no coincide y aquí no hay problema; con <code>(:segment)</code> sí lo habría.</p>
+</div>
+<h3 id="185-adaptar-la-interfaz-al-usuario">18.5. Adaptar la interfaz al usuario</h3>
+<p>En las vistas, muestra u oculta botones según el rol. Añade al <em>helper</em> <code>biblioteca_helper.php</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">if (! function_exists('tiene_rol')) {</span>
+<span class="x">    function tiene_rol(string ...$roles): bool</span>
+<span class="x">    {</span>
+<span class="x">        $usuario = session('usuario');</span>
+<span class="x">        return $usuario !== null &amp;&amp; in_array($usuario['rol'], $roles, true);</span>
+<span class="x">    }</span>
+<span class="x">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span> <span class="k">if</span> <span class="p">(</span><span class="nx">tiene_rol</span><span class="p">(</span><span class="s1">'bibliotecario'</span><span class="p">,</span> <span class="s1">'admin'</span><span class="p">))</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;a class="button is-primary" href="</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">url_to</span><span class="p">(</span><span class="s1">'libros.nuevo'</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">"&gt;</span>
+<span class="x">        &lt;span class="icon"&gt;&lt;i class="fa-solid fa-plus"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Nuevo libro&lt;/span&gt;</span>
+<span class="x">    &lt;/a&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">endif</span><span class="p">;</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Ocultar un botón no es proteger</p>
+<p>Esto solo mejora la interfaz. La protección real es el <strong>filtro</strong>: aunque el socio escriba a mano la URL <code>/libros/nuevo</code> o envíe el POST con <code>curl</code>, el filtro lo detiene. Es la diferencia entre autenticación/autorización en el servidor y apariencia en el cliente que viste en la UT4.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<ol>
+<li>Haz la traza de estas tres peticiones e indica qué filtro se ejecuta, qué devuelve y qué ve el usuario: <code>GET /libros/nuevo</code> sin sesión; la misma petición con la sesión de Marcos (socio); la misma con la de Lucía (bibliotecaria).</li>
+<li>Escribe el contenido de la sesión (<code>session('usuario')</code>) justo después de que Lucía inicie sesión.</li>
+<li>¿Por qué el método <code>salir()</code> se atiende con POST y no con un enlace GET?</li>
+</ol>
+</div>
+<hr />
+<p><a href="../07-formularios-validacion/">← Anterior: Formularios y validación</a> · <a href="../09-paginas-dinamicas/">Siguiente: Páginas dinámicas →</a></p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Construído con <a href="https://properdocs.org/">ProperDocs</a> usando un <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> provisto por <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versiones">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+      <script src="../../../js/copy-button.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

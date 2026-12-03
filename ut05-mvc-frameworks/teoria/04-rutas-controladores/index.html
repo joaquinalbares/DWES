@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut05-mvc-frameworks/teoria/04-rutas-controladores/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>UT5 · RUTAS Y CONTROLADORES - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../css/estilo.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var properdocs_page_name = "UT5 \u00b7 RUTAS Y CONTROLADORES";
+        var properdocs_page_input_path = "ut05-mvc-frameworks/teoria/04-rutas-controladores.md";
+        var properdocs_page_url = "/DWES/ut05-mvc-frameworks/teoria/04-rutas-controladores/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Desarrollo Web en Entorno Servidor 2026/27
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" title="Escriba el término de búsqueda aquí" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegación">
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://joaquinalbares.github.io/">HOME</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Inicio</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Antes de empezar</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/buenas-practicas/">Buenas prácticas en desarrollo web</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/configuracion-vscode/">Configuración de VS Code para PHP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT1 · ARQUITECTURA Y DESARROLLO WEB</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut01-arquitectura-web/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut01-arquitectura-web/practicas/p01-postman-http/">P01 · Postman y peticiones HTTP (GET/POST)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT2 · SINTAXIS BÁSICA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT3 · SINTAXIS AVANZADA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/guia-resolucion/">Guía de Resolución de ejercicios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/P03-resuelta/">Práctica 03 resuelta</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Ejercicios de Clase</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c01-tabla/">Tabla E-P-S</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/ejemplos-formularios/">Ejemplos de uso de formularios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c03-subida-ficheros/">Subida de Ficheros</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT4 · UT4 · COOKIES, SESIONES Y SEGURIDAD</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Teoría</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../">Presentación</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menú de navegación en móvil">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Desarrollo Web en Entorno Servidor 2026/27</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
+      <li class="breadcrumb-item active">UT5 · RUTAS Y CONTROLADORES</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="ut5-rutas-y-controladores">UT5 · RUTAS Y CONTROLADORES</h1>
+<p><em>RA5 – CE b) · RA8 – CE d), g)</em></p>
+<hr />
+<h2 id="11-rutas">11. RUTAS</h2>
+<p>Una <strong>ruta</strong> asocia una URL y un método HTTP con el <strong>método de un controlador</strong> que la atiende. Todas las rutas se definen en <code>app/Config/Routes.php</code>.</p>
+<div class="highlight"><pre><span></span><code>GET  /libros        →  Libros::index()
+GET  /libros/3      →  Libros::ver('3')
+POST /libros        →  Libros::guardar()
+</code></pre></div>
+<h3 id="111-el-fichero-routesphp">11.1. El fichero <code>Routes.php</code></h3>
+<p>Al instalar, solo contiene la página de inicio:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">use</span> <span class="nx">CodeIgniter\Router\RouteCollection</span><span class="p">;</span>
+
+<span class="sd">/**</span>
+<span class="sd"> * @var RouteCollection $routes</span>
+<span class="sd"> */</span>
+<span class="nv">$routes</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'/'</span><span class="p">,</span> <span class="s1">'Home::index'</span><span class="p">);</span>
+</code></pre></div>
+<p>Se lee así: «cuando llegue una petición <strong>GET</strong> a <strong><code>/</code></strong>, ejecuta el método <strong><code>index</code></strong> del controlador <strong><code>Home</code></strong>».</p>
+<h3 id="112-rutas-por-metodo-http">11.2. Rutas por método HTTP</h3>
+<div class="highlight"><pre><span></span><code><span class="x">$routes-&gt;get('libros', 'Libros::index');             // listado</span>
+<span class="x">$routes-&gt;get('libros/nuevo', 'Libros::nuevo');        // formulario de alta</span>
+<span class="x">$routes-&gt;post('libros', 'Libros::guardar');           // procesa el alta</span>
+<span class="x">$routes-&gt;get('libros/(:num)', 'Libros::ver/$1');      // ficha de un libro</span>
+<span class="x">$routes-&gt;get('libros/(:num)/editar', 'Libros::editar/$1');</span>
+<span class="x">$routes-&gt;post('libros/(:num)', 'Libros::actualizar/$1');</span>
+<span class="x">$routes-&gt;post('libros/(:num)/borrar', 'Libros::borrar/$1');</span>
+
+<span class="x">$routes-&gt;match(['GET', 'POST'], 'contacto', 'Contacto::index');  // varios métodos</span>
+</code></pre></div>
+<ul>
+<li>Una petición <strong>GET</strong> a <code>libros/nuevo</code> y una <strong>POST</strong> a <code>libros</code> son rutas distintas, aunque se parezcan. Así el mismo «recurso» (<code>libros</code>) tiene una URL para ver y otra para modificar.</li>
+<li>Las acciones que <strong>cambian datos</strong> (crear, modificar, borrar) van siempre por <strong>POST</strong>, nunca por un enlace GET: un enlace lo puede activar cualquiera, un buscador o un ataque CSRF (UT4).</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Las rutas se comprueban en orden</p>
+<p>CodeIgniter usa la <strong>primera</strong> ruta que coincide. Por eso <code>libros/nuevo</code> va <strong>antes</strong> de <code>libros/(:segment)</code>: si no, <code>nuevo</code> se tomaría como si fuera un identificador.</p>
+</div>
+<h3 id="113-comodines-placeholders">11.3. Comodines (<em>placeholders</em>)</h3>
+<table>
+<thead>
+<tr>
+<th>Comodín</th>
+<th>Coincide con</th>
+<th>Ejemplo de URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(:num)</code></td>
+<td>Solo dígitos</td>
+<td><code>libros/15</code></td>
+</tr>
+<tr>
+<td><code>(:segment)</code></td>
+<td>Cualquier texto sin <code>/</code></td>
+<td><code>autores/perez-galdos</code></td>
+</tr>
+<tr>
+<td><code>(:alpha)</code></td>
+<td>Solo letras</td>
+<td><code>idioma/es</code></td>
+</tr>
+<tr>
+<td><code>(:alphanum)</code></td>
+<td>Letras y dígitos</td>
+<td><code>codigo/A12</code></td>
+</tr>
+<tr>
+<td><code>(:any)</code></td>
+<td>Cualquier cosa, <strong>incluidas</strong> las barras</td>
+<td><code>docs/ut05/rutas</code></td>
+</tr>
+</tbody>
+</table>
+<p>Lo capturado por cada comodín se pasa al método en orden: <code>$1</code>, <code>$2</code>…</p>
+<div class="highlight"><pre><span></span><code><span class="x">$routes-&gt;get('autores/(:segment)/libros/(:num)', 'Autores::libro/$1/$2');</span>
+<span class="x">// GET autores/galdos/libros/7  →  Autores::libro('galdos', '7')</span>
+</code></pre></div>
+<h3 id="114-rutas-con-nombre">11.4. Rutas con nombre</h3>
+<p>Si escribes las URL a mano en las vistas (<code>&lt;a href="/libros/3"&gt;</code>) y un día cambias la ruta, tendrás que buscarlas todas. Mejor ponle <strong>nombre</strong> a la ruta:</p>
+<div class="highlight"><pre><span></span><code><span class="x">$routes-&gt;get('libros', 'Libros::index', ['as' =&gt; 'libros.index']);</span>
+<span class="x">$routes-&gt;get('libros/(:num)', 'Libros::ver/$1', ['as' =&gt; 'libros.ver']);</span>
+</code></pre></div>
+<p>y genera la URL a partir del nombre:</p>
+<div class="highlight"><pre><span></span><code><span class="x">&lt;a href="</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">url_to</span><span class="p">(</span><span class="s1">'libros.ver'</span><span class="p">,</span> <span class="nv">$libro</span><span class="p">[</span><span class="s1">'id'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">"&gt;Ver ficha&lt;/a&gt;</span>
+<span class="x">&lt;!-- http://ut05-biblioteca.test/libros/3 --&gt;</span>
+</code></pre></div>
+<h3 id="115-grupos-de-rutas">11.5. Grupos de rutas</h3>
+<p>Un <strong>grupo</strong> comparte un prefijo de URL y, opcionalmente, opciones como un filtro (apartado 18) o un espacio de nombres:</p>
+<div class="highlight"><pre><span></span><code><span class="x">$routes-&gt;group('admin', ['filter' =&gt; 'auth:admin'], static function ($routes) {</span>
+<span class="x">    $routes-&gt;get('/', 'Admin\Panel::index');            // GET /admin</span>
+<span class="x">    $routes-&gt;get('socios', 'Admin\Socios::index');      // GET /admin/socios</span>
+<span class="x">});</span>
+</code></pre></div>
+<p><code>Admin\Panel</code> es el controlador <code>app/Controllers/Admin/Panel.php</code>, con <code>namespace App\Controllers\Admin;</code>.</p>
+<h3 id="116-redirecciones-y-pagina-404">11.6. Redirecciones y página 404</h3>
+<div class="highlight"><pre><span></span><code><span class="x">$routes-&gt;addRedirect('catalogo', 'libros');   // /catalogo → /libros (301)</span>
+
+<span class="x">// Página propia para las URL que no existen</span>
+<span class="x">$routes-&gt;set404Override(static function () {</span>
+<span class="x">    return view('errores/404');</span>
+<span class="x">});</span>
+</code></pre></div>
+<h3 id="117-comprobar-las-rutas">11.7. Comprobar las rutas</h3>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>spark<span class="w"> </span>routes
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>+--------+--------------------+--------------+---------------------------------------+
+| Method | Route              | Name         | Handler                               |
++--------+--------------------+--------------+---------------------------------------+
+| GET    | /                  | »            | \App\Controllers\Home::index          |
+| GET    | libros             | libros.index | \App\Controllers\Libros::index        |
+| GET    | libros/([0-9]+)    | libros.ver   | \App\Controllers\Libros::ver/$1       |
+| POST   | libros             | »            | \App\Controllers\Libros::guardar      |
++--------+--------------------+--------------+---------------------------------------+
+</code></pre></div>
+<p>Si una URL da 404, <strong>lo primero</strong> es ejecutar este comando.</p>
+<div class="admonition note">
+<p class="admonition-title">Enrutado automático</p>
+<p>CodeIgniter puede deducir el controlador a partir de la URL (<em>auto routing</em>), pero viene <strong>desactivado</strong> por seguridad: cualquier método público quedaría expuesto. Nosotros definiremos siempre las rutas a mano: así <code>Routes.php</code> es el mapa completo de la aplicación.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<p>Diseña el <strong>mapa de rutas</strong> de la biblioteca: una tabla con método HTTP, URL, controlador::método, nombre de la ruta y qué hace. Incluye listar, ver, alta (formulario y guardado), edición (formulario y guardado), borrado, inicio y cierre de sesión.</p>
+</div>
+<hr />
+<h2 id="12-controladores">12. CONTROLADORES</h2>
+<p>Un <strong>controlador</strong> es una clase de <code>app/Controllers/</code> que hereda de <code>BaseController</code>. Cada método público que asocies a una ruta es una <strong>acción</strong>.</p>
+<h3 id="121-primer-controlador">12.1. Primer controlador</h3>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>spark<span class="w"> </span>make:controller<span class="w"> </span>Libros
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Controllers</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Libros</span> <span class="k">extends</span> <span class="nx">BaseController</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="s1">'Listado de libros'</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">ver</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$id</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="s2">"Ficha del libro </span><span class="si">{</span><span class="nv">$id</span><span class="si">}</span><span class="s2">"</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Con las rutas del apartado 11.2, <code>http://ut05-biblioteca.test/libros/3</code> muestra <em>Ficha del libro 3</em>.</p>
+<ul>
+<li>El nombre de la clase y del fichero empiezan por <strong>mayúscula</strong> y coinciden: <code>Libros</code> → <code>Libros.php</code>.</li>
+<li>Lo que <strong>devuelve</strong> el método es el cuerpo de la respuesta. Normalmente devolverás una <strong>vista</strong> (apartado 13).</li>
+<li>Los valores que llegan desde la URL son <strong>texto</strong>: el parámetro <code>$id</code> es <code>'3'</code>. Conviértelo con <code>(int) $id</code> si necesitas un entero.</li>
+</ul>
+<h3 id="122-basecontroller">12.2. <code>BaseController</code></h3>
+<p>Todos tus controladores heredan de <code>app/Controllers/BaseController.php</code>, que a su vez hereda de <code>CodeIgniter\Controller</code>. Es el lugar para lo que comparten <strong>todos</strong> tus controladores, por ejemplo los <em>helpers</em> que quieras tener siempre cargados:</p>
+<div class="highlight"><pre><span></span><code><span class="x">abstract class BaseController extends Controller</span>
+<span class="x">{</span>
+<span class="x">    /**</span>
+<span class="x">     * Helpers que se cargan en todos los controladores.</span>
+<span class="x">     *</span>
+<span class="x">     * @var list&lt;string&gt;</span>
+<span class="x">     */</span>
+<span class="x">    protected $helpers = ['form', 'url'];</span>
+
+<span class="x">    // ...</span>
+<span class="x">}</span>
+</code></pre></div>
+<p>Gracias a la herencia, en cualquier controlador tienes disponibles:</p>
+<table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$this-&gt;request</code></td>
+<td>La petición: parámetros, método, cabeceras, ficheros.</td>
+</tr>
+<tr>
+<td><code>$this-&gt;response</code></td>
+<td>La respuesta que se enviará: código de estado, cabeceras, cuerpo.</td>
+</tr>
+<tr>
+<td><code>$this-&gt;validator</code></td>
+<td>El validador, tras llamar a <code>$this-&gt;validateData()</code> (apartado 16).</td>
+</tr>
+</tbody>
+</table>
+<p>Fíjate en que el controlador <strong>no crea</strong> estos objetos: los recibe ya preparados. Es la <strong>inyección de dependencias</strong> del apartado 4.</p>
+<h3 id="123-leer-la-peticion">12.3. Leer la petición</h3>
+<p>Olvídate de <code>$_GET</code> y <code>$_POST</code>: usa el objeto <code>$this-&gt;request</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="x">// GET /libros?buscar=quijote&amp;pagina=2</span>
+<span class="x">$buscar = $this-&gt;request-&gt;getGet('buscar');          // 'quijote' (null si no viene)</span>
+<span class="x">$todo   = $this-&gt;request-&gt;getGet();                  // array con todos los parámetros GET</span>
+
+<span class="x">// Formulario enviado por POST</span>
+<span class="x">$titulo = $this-&gt;request-&gt;getPost('titulo');</span>
+<span class="x">$datos  = $this-&gt;request-&gt;getPost(['titulo', 'autor', 'anio']);  // solo esos campos</span>
+
+<span class="x">// Otros datos útiles</span>
+<span class="x">$metodo = $this-&gt;request-&gt;getMethod();               // 'GET', 'POST'…</span>
+<span class="x">$esPost = $this-&gt;request-&gt;is('post');                // true / false</span>
+<span class="x">$esAjax = $this-&gt;request-&gt;isAJAX();                  // petición hecha con Axios/fetch</span>
+<span class="x">$ip     = $this-&gt;request-&gt;getIPAddress();</span>
+<span class="x">$agente = $this-&gt;request-&gt;getUserAgent()-&gt;getBrowser();</span>
+</code></pre></div>
+<h3 id="124-devolver-una-respuesta">12.4. Devolver una respuesta</h3>
+<table>
+<thead>
+<tr>
+<th>Quieres…</th>
+<th>Escribe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mostrar una vista</td>
+<td><code>return view('libros/index', $datos);</code></td>
+</tr>
+<tr>
+<td>Redirigir a una URL</td>
+<td><code>return redirect()-&gt;to('/libros');</code></td>
+</tr>
+<tr>
+<td>Redirigir a una ruta con nombre</td>
+<td><code>return redirect()-&gt;route('libros.ver', [$id]);</code></td>
+</tr>
+<tr>
+<td>Volver a la página anterior</td>
+<td><code>return redirect()-&gt;back();</code></td>
+</tr>
+<tr>
+<td>Redirigir con un mensaje <em>flash</em></td>
+<td><code>return redirect()-&gt;to('/libros')-&gt;with('mensaje', 'Libro guardado');</code></td>
+</tr>
+<tr>
+<td>Devolver JSON</td>
+<td><code>return $this-&gt;response-&gt;setJSON($datos);</code></td>
+</tr>
+<tr>
+<td>Cambiar el código de estado</td>
+<td><code>return $this-&gt;response-&gt;setStatusCode(403)-&gt;setBody('Prohibido');</code></td>
+</tr>
+<tr>
+<td>Mostrar la página 404</td>
+<td><code>throw PageNotFoundException::forPageNotFound();</code></td>
+</tr>
+</tbody>
+</table>
+<p>Cuando el método puede devolver cosas distintas (una vista o una redirección), declara el tipo de retorno con la unión <code>string|ResponseInterface</code>.</p>
+<h3 id="125-ejemplo-el-controlador-con-su-modelo-provisional">12.5. Ejemplo: el controlador con su «modelo» provisional</h3>
+<p>Hasta llegar a la base de datos (apartado 14) usaremos una clase sencilla que guarda los libros en un array. Así ves desde el principio la separación: el controlador <strong>no sabe</strong> de dónde salen los datos.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="c1">// app/Models/CatalogoLibros.php — modelo provisional, sin base de datos</span>
+
+<span class="k">namespace</span> <span class="nx">App\Models</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">CatalogoLibros</span>
+<span class="p">{</span>
+    <span class="k">private</span> <span class="k">array</span> <span class="nv">$libros</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="mi">1</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'id'</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'El Quijote'</span><span class="p">,</span>       <span class="s1">'autor'</span> <span class="o">=&gt;</span> <span class="s1">'Miguel de Cervantes'</span><span class="p">,</span> <span class="s1">'anio'</span> <span class="o">=&gt;</span> <span class="mi">1605</span><span class="p">,</span> <span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">],</span>
+        <span class="mi">2</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'id'</span> <span class="o">=&gt;</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'La Regenta'</span><span class="p">,</span>       <span class="s1">'autor'</span> <span class="o">=&gt;</span> <span class="s1">'Leopoldo Alas'</span><span class="p">,</span>        <span class="s1">'anio'</span> <span class="o">=&gt;</span> <span class="mi">1884</span><span class="p">,</span> <span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="k">false</span><span class="p">],</span>
+        <span class="mi">3</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'id'</span> <span class="o">=&gt;</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'Luces de bohemia'</span><span class="p">,</span> <span class="s1">'autor'</span> <span class="o">=&gt;</span> <span class="s1">'Ramón del Valle-Inclán'</span><span class="p">,</span> <span class="s1">'anio'</span> <span class="o">=&gt;</span> <span class="mi">1924</span><span class="p">,</span> <span class="s1">'disponible'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">],</span>
+    <span class="p">];</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">todos</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$buscar</span> <span class="o">=</span> <span class="s1">''</span><span class="p">)</span><span class="o">:</span> <span class="k">array</span>
+    <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$buscar</span> <span class="o">===</span> <span class="s1">''</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">libros</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nb">array_filter</span><span class="p">(</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">libros</span><span class="p">,</span>
+            <span class="nx">fn</span><span class="p">(</span><span class="nv">$l</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nb">stripos</span><span class="p">(</span><span class="nv">$l</span><span class="p">[</span><span class="s1">'titulo'</span><span class="p">],</span> <span class="nv">$buscar</span><span class="p">)</span> <span class="o">!==</span> <span class="k">false</span>
+        <span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">buscarPorId</span><span class="p">(</span><span class="nx">int</span> <span class="nv">$id</span><span class="p">)</span><span class="o">:</span> <span class="o">?</span><span class="k">array</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">libros</span><span class="p">[</span><span class="nv">$id</span><span class="p">]</span> <span class="o">??</span> <span class="k">null</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="c1">// app/Controllers/Libros.php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Controllers</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">App\Models\CatalogoLibros</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Exceptions\PageNotFoundException</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Libros</span> <span class="k">extends</span> <span class="nx">BaseController</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="nv">$buscar</span> <span class="o">=</span> <span class="nb">trim</span><span class="p">((</span><span class="nx">string</span><span class="p">)</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getGet</span><span class="p">(</span><span class="s1">'buscar'</span><span class="p">));</span>
+
+        <span class="nv">$catalogo</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">CatalogoLibros</span><span class="p">();</span>
+
+        <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">'libros/index'</span><span class="p">,</span> <span class="p">[</span>
+            <span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'Catálogo'</span><span class="p">,</span>
+            <span class="s1">'buscar'</span> <span class="o">=&gt;</span> <span class="nv">$buscar</span><span class="p">,</span>
+            <span class="s1">'libros'</span> <span class="o">=&gt;</span> <span class="nv">$catalogo</span><span class="o">-&gt;</span><span class="na">todos</span><span class="p">(</span><span class="nv">$buscar</span><span class="p">),</span>
+        <span class="p">]);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">ver</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$id</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="nv">$libro</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CatalogoLibros</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">buscarPorId</span><span class="p">((</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$id</span><span class="p">);</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$libro</span> <span class="o">===</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">throw</span> <span class="nx">PageNotFoundException</span><span class="o">::</span><span class="na">forPageNotFound</span><span class="p">(</span><span class="s2">"No existe el libro </span><span class="si">{</span><span class="nv">$id</span><span class="si">}</span><span class="s2">"</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">'libros/ver'</span><span class="p">,</span> <span class="p">[</span>
+            <span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="nv">$libro</span><span class="p">[</span><span class="s1">'titulo'</span><span class="p">],</span>
+            <span class="s1">'libro'</span>  <span class="o">=&gt;</span> <span class="nv">$libro</span><span class="p">,</span>
+        <span class="p">]);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>El controlador hace exactamente tres cosas: <strong>lee la petición</strong>, <strong>pide datos al modelo</strong> y <strong>elige la vista</strong>. Ni una línea de HTML ni de SQL. Las vistas <code>libros/index</code> y <code>libros/ver</code> las escribirás en el apartado 13.</p>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<p>Haz la <strong>traza</strong> de la petición <code>GET /libros/7</code>: qué ruta coincide, qué método se ejecuta, con qué valor de <code>$id</code>, qué devuelve <code>buscarPorId()</code> y qué ve finalmente el usuario. Repite la traza con <code>GET /libros/abc</code>. ¿Por qué el resultado es distinto?</p>
+</div>
+<hr />
+<p><a href="../03-codeigniter/">← Anterior: Instalación y configuración</a> · <a href="../05-vistas/">Siguiente: Vistas →</a></p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Construído con <a href="https://properdocs.org/">ProperDocs</a> usando un <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> provisto por <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versiones">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+      <script src="../../../js/copy-button.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

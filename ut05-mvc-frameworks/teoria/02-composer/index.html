@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut05-mvc-frameworks/teoria/02-composer/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>UT5 · COMPOSER - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../css/estilo.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var properdocs_page_name = "UT5 \u00b7 COMPOSER";
+        var properdocs_page_input_path = "ut05-mvc-frameworks/teoria/02-composer.md";
+        var properdocs_page_url = "/DWES/ut05-mvc-frameworks/teoria/02-composer/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Desarrollo Web en Entorno Servidor 2026/27
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" title="Escriba el término de búsqueda aquí" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegación">
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://joaquinalbares.github.io/">HOME</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Inicio</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Antes de empezar</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/buenas-practicas/">Buenas prácticas en desarrollo web</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/configuracion-vscode/">Configuración de VS Code para PHP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT1 · ARQUITECTURA Y DESARROLLO WEB</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut01-arquitectura-web/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut01-arquitectura-web/practicas/p01-postman-http/">P01 · Postman y peticiones HTTP (GET/POST)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT2 · SINTAXIS BÁSICA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT3 · SINTAXIS AVANZADA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/guia-resolucion/">Guía de Resolución de ejercicios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/P03-resuelta/">Práctica 03 resuelta</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Ejercicios de Clase</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c01-tabla/">Tabla E-P-S</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/ejemplos-formularios/">Ejemplos de uso de formularios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c03-subida-ficheros/">Subida de Ficheros</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT4 · UT4 · COOKIES, SESIONES Y SEGURIDAD</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Teoría</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../">Presentación</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menú de navegación en móvil">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Desarrollo Web en Entorno Servidor 2026/27</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
+      <li class="breadcrumb-item active">UT5 · COMPOSER</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="ut5-composer">UT5 · COMPOSER</h1>
+<p><em>RA5 – CE b), g) · RA8 – CE c)</em></p>
+<hr />
+<h2 id="5-gestion-de-dependencias-con-composer">5. GESTIÓN DE DEPENDENCIAS CON COMPOSER</h2>
+<p>Una aplicación moderna no se escribe desde cero: usa <strong>librerías de terceros</strong> (para generar PDF, enviar correo, crear datos de prueba…) y un <strong>framework</strong>. A cada una de esas piezas la llamamos <strong>dependencia</strong>, y a su vez cada dependencia puede necesitar otras.</p>
+<p><strong>Composer</strong> es el gestor de dependencias de PHP. Se encarga de:</p>
+<ul>
+<li><strong>Descargar</strong> las librerías que pides, con la versión adecuada, y también las que ellas necesitan.</li>
+<li><strong>Generar el cargador automático</strong> (<code>vendor/autoload.php</code>), de modo que no tienes que escribir ningún <code>require</code> de esas librerías ni de tus propias clases.</li>
+<li><strong>Fijar las versiones</strong> para que todo el equipo, y el servidor, usen exactamente las mismas.</li>
+<li><strong>Crear proyectos</strong> nuevos a partir de una plantilla, como haremos con CodeIgniter.</li>
+</ul>
+<p>Las librerías se publican en <strong><a href="https://packagist.org">Packagist</a></strong>, el repositorio central de paquetes de PHP. Cada paquete se identifica como <code>proveedor/paquete</code>: <code>codeigniter4/framework</code>, <code>fakerphp/faker</code>, <code>phpunit/phpunit</code>…</p>
+<div class="admonition note">
+<p class="admonition-title">Equivalentes en otros lenguajes</p>
+<p>Composer cumple la misma función que <strong>npm</strong> en JavaScript, <strong>pip</strong> en Python o <strong>Maven/Gradle</strong> en Java.</p>
+</div>
+<h3 id="51-instalacion">5.1. Instalación</h3>
+<p>Composer es un programa PHP (<code>composer.phar</code>), así que necesita PHP instalado.</p>
+<table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Cómo tenerlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows 11 con Herd</strong></td>
+<td>Herd ya incluye Composer. Abre una terminal <strong>nueva</strong> después de instalar Herd.</td>
+</tr>
+<tr>
+<td><strong>macOS con Herd</strong></td>
+<td>Igual que en Windows: viene incluido.</td>
+</tr>
+<tr>
+<td><strong>Xubuntu 24.04 con Lerd</strong></td>
+<td><code>lerd install</code> descarga Composer junto al resto de herramientas.</td>
+</tr>
+<tr>
+<td><strong>Sin Herd ni Lerd</strong></td>
+<td>Windows: instalador <code>Composer-Setup.exe</code> de <a href="https://getcomposer.org/download/">getcomposer.org</a>. macOS: <code>brew install composer</code>. Linux: las instrucciones de la página de descarga.</td>
+</tr>
+</tbody>
+</table>
+<p>Comprueba que funciona:</p>
+<div class="highlight"><pre><span></span><code>composer<span class="w"> </span>--version<span class="w">      </span><span class="c1"># Composer version 2.x.x</span>
+php<span class="w"> </span>-v<span class="w">                  </span><span class="c1"># PHP 8.4.x</span>
+php<span class="w"> </span>-m<span class="w">                  </span><span class="c1"># lista de extensiones cargadas</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Si <code>composer</code> no se reconoce como comando</p>
+<ul>
+<li>Cierra y vuelve a abrir la terminal (y VS Code o PhpStorm): el <code>PATH</code> se lee al abrirla.</li>
+<li>En Xubuntu con Lerd, comprueba que <code>~/.local/bin</code> está en el <code>PATH</code> (<code>echo $PATH</code>). Si <code>php</code> no está disponible fuera del contenedor, usa <code>lerd php …</code> en lugar de <code>php …</code>.</li>
+<li>Si tienes <strong>dos PHP</strong> instalados (por ejemplo, el de Herd y otro antiguo), <code>php -v</code> te dirá cuál se está usando. Debe ser el <strong>8.4</strong>.</li>
+</ul>
+</div>
+<p>Los instaladores manuales cambian de vez en cuando (sobre todo la comprobación de seguridad del fichero descargado), así que copia siempre los comandos de la página oficial en lugar de copiarlos de unos apuntes.</p>
+<h3 id="52-el-fichero-composerjson">5.2. El fichero <code>composer.json</code></h3>
+<p>Cada proyecto tiene en su raíz un <code>composer.json</code> que describe qué necesita. Ejemplo:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ieslosalbares/biblioteca"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Gestión de la biblioteca del IES Los Albares"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"project"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"require"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"php"</span><span class="p">:</span><span class="w"> </span><span class="s2">"^8.2"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"codeigniter4/framework"</span><span class="p">:</span><span class="w"> </span><span class="s2">"^4.7"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"require-dev"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"fakerphp/faker"</span><span class="p">:</span><span class="w"> </span><span class="s2">"^1.23"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"phpunit/phpunit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"^10.5"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"autoload"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"psr-4"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"App\\"</span><span class="p">:</span><span class="w"> </span><span class="s2">"app/"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"scripts"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"test"</span><span class="p">:</span><span class="w"> </span><span class="s2">"phpunit"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Clave</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>require</code></td>
+<td>Dependencias necesarias para que la aplicación <strong>funcione</strong>, también en producción.</td>
+</tr>
+<tr>
+<td><code>require-dev</code></td>
+<td>Dependencias que solo necesitas <strong>mientras desarrollas</strong>: pruebas, datos falsos, depuración.</td>
+</tr>
+<tr>
+<td><code>autoload</code></td>
+<td>Cómo cargar <strong>tus</strong> clases. Con <code>psr-4</code>, todo lo que empiece por <code>App\</code> está en <code>app/</code> (apartado 3.9).</td>
+</tr>
+<tr>
+<td><code>scripts</code></td>
+<td>Atajos de comandos: <code>composer test</code> ejecuta <code>phpunit</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-restricciones-de-version">5.3. Restricciones de versión</h3>
+<p>Los paquetes siguen el <strong>versionado semántico</strong> <code>MAYOR.MENOR.PARCHE</code> (por ejemplo, <code>4.7.2</code>):</p>
+<ul>
+<li><strong>PARCHE</strong> (4.7.<strong>2</strong>): corrige errores; no rompe nada.</li>
+<li><strong>MENOR</strong> (4.<strong>7</strong>.0): añade funciones; no rompe nada.</li>
+<li><strong>MAYOR</strong> (<strong>4</strong>.0.0): puede romper la compatibilidad.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Restricción</th>
+<th>Significa</th>
+<th>Acepta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"4.7.2"</code></td>
+<td>Exactamente esa versión</td>
+<td>Solo 4.7.2</td>
+</tr>
+<tr>
+<td><code>"^4.7"</code></td>
+<td>Compatible con 4.7: cualquier versión menor o parche de la 4</td>
+<td>4.7.0 … 4.99.99, <strong>no</strong> 5.0</td>
+</tr>
+<tr>
+<td><code>"~4.7.0"</code></td>
+<td>Solo parches de la 4.7</td>
+<td>4.7.0 … 4.7.99</td>
+</tr>
+<tr>
+<td><code>"&gt;=4.7 &lt;5.0"</code></td>
+<td>Rango explícito</td>
+<td>Igual que <code>^4.7</code></td>
+</tr>
+</tbody>
+</table>
+<p>La forma más habitual, y la que pone Composer por defecto, es el <strong>acento circunflejo</strong> <code>^</code>.</p>
+<h3 id="54-composerlock-y-la-carpeta-vendor">5.4. <code>composer.lock</code> y la carpeta <code>vendor/</code></h3>
+<p>Cuando instalas, Composer:</p>
+<ol>
+<li>Lee <code>composer.json</code> y calcula qué versiones concretas cumplen todas las restricciones.</li>
+<li>Descarga los paquetes en la carpeta <strong><code>vendor/</code></strong>.</li>
+<li>Anota en <strong><code>composer.lock</code></strong> la versión <strong>exacta</strong> que ha instalado de cada paquete.</li>
+<li>Genera <strong><code>vendor/autoload.php</code></strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Fichero o carpeta</th>
+<th>¿Se sube a Git?</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>composer.json</code></td>
+<td>✅ Sí</td>
+<td>Describe el proyecto.</td>
+</tr>
+<tr>
+<td><code>composer.lock</code></td>
+<td>✅ Sí</td>
+<td>Garantiza que todo el mundo instala <strong>las mismas</strong> versiones.</td>
+</tr>
+<tr>
+<td><code>vendor/</code></td>
+<td>❌ No</td>
+<td>Se regenera con <code>composer install</code>. Pesa mucho y no es código tuyo.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="55-comandos-principales">5.5. Comandos principales</h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>composer init</code></td>
+<td>Crea un <code>composer.json</code> haciéndote preguntas.</td>
+</tr>
+<tr>
+<td><code>composer require proveedor/paquete</code></td>
+<td>Añade una dependencia a <code>require</code>, la instala y actualiza el <code>.lock</code>.</td>
+</tr>
+<tr>
+<td><code>composer require --dev proveedor/paquete</code></td>
+<td>Igual, pero en <code>require-dev</code>.</td>
+</tr>
+<tr>
+<td><code>composer install</code></td>
+<td>Instala <strong>exactamente</strong> lo que dice <code>composer.lock</code>. Es lo primero que haces al clonar un proyecto.</td>
+</tr>
+<tr>
+<td><code>composer update</code></td>
+<td>Busca versiones más nuevas que cumplan <code>composer.json</code> y reescribe el <code>.lock</code>.</td>
+</tr>
+<tr>
+<td><code>composer remove proveedor/paquete</code></td>
+<td>Quita una dependencia.</td>
+</tr>
+<tr>
+<td><code>composer dump-autoload</code></td>
+<td>Regenera el cargador automático (tras cambiar la sección <code>autoload</code>).</td>
+</tr>
+<tr>
+<td><code>composer show</code></td>
+<td>Lista los paquetes instalados.</td>
+</tr>
+<tr>
+<td><code>composer outdated</code></td>
+<td>Muestra qué paquetes tienen versiones nuevas.</td>
+</tr>
+<tr>
+<td><code>composer create-project proveedor/paquete carpeta</code></td>
+<td>Crea un proyecto nuevo a partir de una plantilla.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title"><code>install</code> frente a <code>update</code></p>
+<ul>
+<li><strong><code>composer install</code></strong>: «instala lo que está anotado». Lo usas al clonar, al cambiar de ordenador y en producción.</li>
+<li><strong><code>composer update</code></strong>: «actualiza y anota de nuevo». Lo usas tú, a propósito, cuando quieres subir de versión. Después prueba la aplicación y sube el nuevo <code>composer.lock</code> a Git.</li>
+</ul>
+</div>
+<h3 id="56-ejemplo-completo-un-proyecto-pequeno-con-composer">5.6. Ejemplo completo: un proyecto pequeño con Composer</h3>
+<p>Antes de instalar el framework, haz este ejemplo para ver cómo funcionan juntos el <em>autoload</em> y una librería externa. Usaremos <strong>Faker</strong>, que genera datos falsos realistas (nombres, direcciones, frases…), muy útil para rellenar bases de datos de prueba.</p>
+<p><strong>1. Crea la carpeta e inicializa el proyecto</strong></p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>ut05-composer<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>ut05-composer
+composer<span class="w"> </span>init<span class="w"> </span>--name<span class="o">=</span>alumno/ut05-composer<span class="w"> </span>--type<span class="o">=</span>project<span class="w"> </span>-n
+composer<span class="w"> </span>require<span class="w"> </span>fakerphp/faker
+</code></pre></div>
+<p><strong>2. Configura el autoload</strong> de tus clases en <code>composer.json</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">"autoload"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"psr-4"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"Biblioteca\\"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src/"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>y regenera el cargador:</p>
+<div class="highlight"><pre><span></span><code>composer<span class="w"> </span>dump-autoload
+</code></pre></div>
+<p><strong>3. Crea una clase</strong> en <code>src/GeneradorSocios.php</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="k">namespace</span> <span class="nx">Biblioteca</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">Faker\Factory</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">GeneradorSocios</span>
+<span class="p">{</span>
+    <span class="sd">/**</span>
+<span class="sd">     * Genera una lista de socios falsos.</span>
+<span class="sd">     *</span>
+<span class="sd">     * @return array&lt;int, array{nombre: string, email: string, curso: string}&gt;</span>
+<span class="sd">     */</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">generar</span><span class="p">(</span><span class="nx">int</span> <span class="nv">$cantidad</span><span class="p">)</span><span class="o">:</span> <span class="k">array</span>
+    <span class="p">{</span>
+        <span class="nv">$faker</span> <span class="o">=</span> <span class="nx">Factory</span><span class="o">::</span><span class="na">create</span><span class="p">(</span><span class="s1">'es_ES'</span><span class="p">);</span>   <span class="c1">// datos en castellano</span>
+        <span class="nv">$socios</span> <span class="o">=</span> <span class="p">[];</span>
+        <span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;</span> <span class="nv">$cantidad</span><span class="p">;</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$socios</span><span class="p">[]</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="s1">'nombre'</span> <span class="o">=&gt;</span> <span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">name</span><span class="p">(),</span>
+                <span class="s1">'email'</span>  <span class="o">=&gt;</span> <span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">unique</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">safeEmail</span><span class="p">(),</span>
+                <span class="s1">'curso'</span>  <span class="o">=&gt;</span> <span class="nv">$faker</span><span class="o">-&gt;</span><span class="na">randomElement</span><span class="p">([</span><span class="s1">'1.º DAW'</span><span class="p">,</span> <span class="s1">'2.º DAW'</span><span class="p">,</span> <span class="s1">'1.º SMR'</span><span class="p">]),</span>
+            <span class="p">];</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nv">$socios</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>4. Úsala</strong> desde <code>index.php</code>, en la raíz del proyecto:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">require</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s1">'/vendor/autoload.php'</span><span class="p">;</span>   <span class="c1">// el ÚNICO require que necesitas</span>
+
+<span class="k">use</span> <span class="nx">Biblioteca\GeneradorSocios</span><span class="p">;</span>
+
+<span class="nv">$socios</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">GeneradorSocios</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">generar</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
+<span class="cp">?&gt;</span>
+<span class="x">&lt;ul&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$socios</span> <span class="k">as</span> <span class="nv">$s</span><span class="p">)</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;li&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nb">htmlspecialchars</span><span class="p">(</span><span class="nv">$s</span><span class="p">[</span><span class="s1">'nombre'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x"> (</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$s</span><span class="p">[</span><span class="s1">'curso'</span><span class="p">]</span> <span class="cp">?&gt;</span><span class="x">)&lt;/li&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">endforeach</span><span class="p">;</span> <span class="cp">?&gt;</span>
+<span class="x">&lt;/ul&gt;</span>
+</code></pre></div>
+<p><strong>5. Crea el <code>.gitignore</code></strong> con la línea <code>vendor/</code>, inicializa Git y haz el primer <em>commit</em>:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"vendor/"</span><span class="w"> </span>&gt;<span class="w"> </span>.gitignore
+git<span class="w"> </span>init
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Proyecto de ejemplo con Composer y Faker"</span>
+</code></pre></div>
+<p>Estructura final:</p>
+<div class="highlight"><pre><span></span><code>ut05-composer/
+├── composer.json
+├── composer.lock
+├── index.php
+├── .gitignore
+├── src/
+│   └── GeneradorSocios.php
+└── vendor/             ← no se sube a Git
+    ├── autoload.php
+    ├── composer/
+    └── fakerphp/
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Comprueba que lo has entendido</p>
+<p>Borra la carpeta <code>vendor/</code> y recarga la página: verás un error, porque falta <code>vendor/autoload.php</code>. Ejecuta <code>composer install</code> y vuelve a funcionar. Eso es lo que hará tu profesor, o un compañero, al clonar tu repositorio.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<ol>
+<li>Para cada restricción, escribe si acepta o no las versiones <code>1.23.0</code>, <code>1.24.5</code> y <code>2.0.0</code>: <code>^1.23</code>, <code>~1.23.0</code>, <code>1.23.0</code>.</li>
+<li>Explica con tus palabras la diferencia entre <code>composer install</code> y <code>composer update</code>, y cuándo usarías cada uno.</li>
+<li>Escribe la ruta del fichero que cargará el <em>autoload</em> para la clase <code>Biblioteca\Informes\PdfPrestamos</code>.</li>
+</ol>
+</div>
+<hr />
+<p><a href="../01-mvc-poo/">← Anterior: MVC y POO</a> · <a href="../03-codeigniter/">Siguiente: Instalación y configuración de CodeIgniter 4 →</a></p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Construído con <a href="https://properdocs.org/">ProperDocs</a> usando un <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> provisto por <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versiones">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+      <script src="../../../js/copy-button.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

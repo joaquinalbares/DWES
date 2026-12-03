@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut05-mvc-frameworks/teoria/07-formularios-validacion/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>UT5 · FORMULARIOS Y VALIDACIÓN - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../css/estilo.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var properdocs_page_name = "UT5 \u00b7 FORMULARIOS Y VALIDACI\u00d3N";
+        var properdocs_page_input_path = "ut05-mvc-frameworks/teoria/07-formularios-validacion.md";
+        var properdocs_page_url = "/DWES/ut05-mvc-frameworks/teoria/07-formularios-validacion/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Desarrollo Web en Entorno Servidor 2026/27
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" title="Escriba el término de búsqueda aquí" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegación">
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://joaquinalbares.github.io/">HOME</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Inicio</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Antes de empezar</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/buenas-practicas/">Buenas prácticas en desarrollo web</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/configuracion-vscode/">Configuración de VS Code para PHP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT1 · ARQUITECTURA Y DESARROLLO WEB</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut01-arquitectura-web/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut01-arquitectura-web/practicas/p01-postman-http/">P01 · Postman y peticiones HTTP (GET/POST)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT2 · SINTAXIS BÁSICA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT3 · SINTAXIS AVANZADA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/guia-resolucion/">Guía de Resolución de ejercicios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/P03-resuelta/">Práctica 03 resuelta</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Ejercicios de Clase</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c01-tabla/">Tabla E-P-S</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/ejemplos-formularios/">Ejemplos de uso de formularios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c03-subida-ficheros/">Subida de Ficheros</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT4 · UT4 · COOKIES, SESIONES Y SEGURIDAD</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Teoría</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../">Presentación</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menú de navegación en móvil">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Desarrollo Web en Entorno Servidor 2026/27</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
+      <li class="breadcrumb-item active">UT5 · FORMULARIOS Y VALIDACIÓN</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="ut5-formularios-y-validacion">UT5 · FORMULARIOS Y VALIDACIÓN</h1>
+<p><em>RA5 – CE c), d) · RA8 – CE d), e)</em></p>
+<hr />
+<h2 id="15-formularios-dinamicos">15. FORMULARIOS DINÁMICOS</h2>
+<p>En la UT3 escribías los formularios a mano y comprobabas cada campo con <code>filter_var()</code> e <code>if</code>. Con el framework, el formulario se <strong>genera desde el servidor</strong> a partir de datos (por ejemplo, las opciones de un desplegable salen de la configuración o de la base de datos) y la validación se describe con <strong>reglas</strong>.</p>
+<h3 id="151-activar-la-proteccion-csrf">15.1. Activar la protección CSRF</h3>
+<p>En la UT4 generabas a mano un <em>token</em> anti-CSRF. CodeIgniter lo hace por ti, pero hay que <strong>activar</strong> el filtro para todas las peticiones en <code>app/Config/Filters.php</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">public array $globals = [</span>
+<span class="x">    'before' =&gt; [</span>
+<span class="x">        // 'honeypot',</span>
+<span class="x">        'csrf',            // ← quita el comentario</span>
+<span class="x">        // 'invalidchars',</span>
+<span class="x">    ],</span>
+<span class="x">    'after' =&gt; [</span>
+<span class="x">        // 'honeypot',</span>
+<span class="x">        // 'secureheaders',</span>
+<span class="x">    ],</span>
+<span class="x">];</span>
+</code></pre></div>
+<p>Desde ese momento, toda petición POST que no lleve un <em>token</em> válido se rechaza con un error. <code>form_open()</code> añade el campo oculto con el <em>token</em> automáticamente. Si escribes un <code>&lt;form&gt;</code> a mano, añade tú el campo con <code>&lt;?= csrf_field() ?&gt;</code>.</p>
+<h3 id="152-las-rutas-del-alta-y-la-edicion">15.2. Las rutas del alta y la edición</h3>
+<p>Completa <code>app/Config/Routes.php</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">$routes-&gt;get('libros', 'Libros::index', ['as' =&gt; 'libros.index']);</span>
+<span class="x">$routes-&gt;get('libros/nuevo', 'Libros::nuevo', ['as' =&gt; 'libros.nuevo']);</span>
+<span class="x">$routes-&gt;post('libros', 'Libros::guardar', ['as' =&gt; 'libros.guardar']);</span>
+<span class="x">$routes-&gt;get('libros/(:num)', 'Libros::ver/$1', ['as' =&gt; 'libros.ver']);</span>
+<span class="x">$routes-&gt;get('libros/(:num)/editar', 'Libros::editar/$1', ['as' =&gt; 'libros.editar']);</span>
+<span class="x">$routes-&gt;post('libros/(:num)', 'Libros::actualizar/$1', ['as' =&gt; 'libros.actualizar']);</span>
+<span class="x">$routes-&gt;post('libros/(:num)/borrar', 'Libros::borrar/$1', ['as' =&gt; 'libros.borrar']);</span>
+</code></pre></div>
+<h3 id="153-el-helper-form">15.3. El <em>helper</em> <code>form</code></h3>
+<p>Con <code>'form'</code> en los <code>$helpers</code> de <code>BaseController</code> (apartado 12.2) tienes estas funciones:</p>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Genera</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>form_open($accion, $atributos)</code></td>
+<td><code>&lt;form action="…" method="post"&gt;</code> + campo oculto CSRF</td>
+</tr>
+<tr>
+<td><code>form_close()</code></td>
+<td><code>&lt;/form&gt;</code></td>
+</tr>
+<tr>
+<td><code>form_label($texto, $id, $atributos)</code></td>
+<td><code>&lt;label for="…"&gt;</code></td>
+</tr>
+<tr>
+<td><code>form_input($nombre, $valor, $atributos, $tipo)</code></td>
+<td><code>&lt;input type="text"&gt;</code> (o el tipo indicado)</td>
+</tr>
+<tr>
+<td><code>form_textarea($nombre, $valor, $atributos)</code></td>
+<td><code>&lt;textarea&gt;</code></td>
+</tr>
+<tr>
+<td><code>form_dropdown($nombre, $opciones, $seleccionado, $atributos)</code></td>
+<td><code>&lt;select&gt;</code> con sus <code>&lt;option&gt;</code></td>
+</tr>
+<tr>
+<td><code>form_checkbox($nombre, $valor, $marcado)</code></td>
+<td><code>&lt;input type="checkbox"&gt;</code></td>
+</tr>
+<tr>
+<td><code>form_hidden($nombre, $valor)</code></td>
+<td><code>&lt;input type="hidden"&gt;</code></td>
+</tr>
+<tr>
+<td><code>form_submit($nombre, $texto, $atributos)</code></td>
+<td><code>&lt;input type="submit"&gt;</code></td>
+</tr>
+<tr>
+<td><code>old($campo, $porDefecto)</code></td>
+<td>El valor que el usuario envió antes de un error de validación</td>
+</tr>
+<tr>
+<td><code>validation_show_error($campo)</code></td>
+<td>El mensaje de error de ese campo</td>
+</tr>
+<tr>
+<td><code>validation_list_errors()</code></td>
+<td>La lista de todos los errores</td>
+</tr>
+</tbody>
+</table>
+<p>Todas escapan los valores que reciben: no necesitas <code>esc()</code> dentro de ellas.</p>
+<h3 id="154-un-formulario-para-alta-y-edicion">15.4. Un formulario para alta y edición</h3>
+<p>El mismo formulario sirve para crear y para editar: solo cambian la acción, el texto del botón y los valores iniciales. El desplegable de <strong>géneros se genera dinámicamente</strong> a partir de la configuración (apartado 9.4).</p>
+<div class="highlight"><pre><span></span><code><span class="x">&lt;!-- app/Views/libros/formulario.php --&gt;</span>
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">extend</span><span class="p">(</span><span class="s1">'layouts/principal'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">section</span><span class="p">(</span><span class="s1">'contenido'</span><span class="p">)</span> <span class="cp">?&gt;</span>
+<span class="x">&lt;h1 class="title"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$titulo</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">&lt;/h1&gt;</span>
+
+<span class="cp">&lt;?php</span> <span class="k">if</span> <span class="p">(</span><span class="nx">validation_errors</span><span class="p">())</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;div class="notification is-danger is-light"&gt;</span>
+<span class="x">        Revisa los campos marcados en rojo.</span>
+<span class="x">    &lt;/div&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">endif</span><span class="p">;</span> <span class="cp">?&gt;</span>
+
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">form_open</span><span class="p">(</span><span class="nv">$accion</span><span class="p">,</span> <span class="p">[</span><span class="s1">'novalidate'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">])</span> <span class="cp">?&gt;</span>
+
+<span class="x">    </span><span class="cp">&lt;?php</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$campos</span> <span class="k">as</span> <span class="nv">$nombre</span> <span class="o">=&gt;</span> <span class="nv">$campo</span><span class="p">)</span><span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">        &lt;div class="field"&gt;</span>
+<span class="x">            </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">form_label</span><span class="p">(</span><span class="nv">$campo</span><span class="p">[</span><span class="s1">'etiqueta'</span><span class="p">],</span> <span class="nv">$nombre</span><span class="p">,</span> <span class="p">[</span><span class="s1">'class'</span> <span class="o">=&gt;</span> <span class="s1">'label'</span><span class="p">])</span> <span class="cp">?&gt;</span>
+<span class="x">            &lt;div class="control"&gt;</span>
+<span class="x">                </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">form_input</span><span class="p">([</span>
+                    <span class="s1">'name'</span>  <span class="o">=&gt;</span> <span class="nv">$nombre</span><span class="p">,</span>
+                    <span class="s1">'id'</span>    <span class="o">=&gt;</span> <span class="nv">$nombre</span><span class="p">,</span>
+                    <span class="s1">'type'</span>  <span class="o">=&gt;</span> <span class="nv">$campo</span><span class="p">[</span><span class="s1">'tipo'</span><span class="p">],</span>
+                    <span class="s1">'value'</span> <span class="o">=&gt;</span> <span class="nx">old</span><span class="p">(</span><span class="nv">$nombre</span><span class="p">,</span> <span class="nv">$libro</span><span class="p">[</span><span class="nv">$nombre</span><span class="p">]</span> <span class="o">??</span> <span class="s1">''</span><span class="p">),</span>
+                    <span class="s1">'class'</span> <span class="o">=&gt;</span> <span class="s1">'input'</span> <span class="o">.</span> <span class="p">(</span><span class="nx">validation_show_error</span><span class="p">(</span><span class="nv">$nombre</span><span class="p">)</span> <span class="o">?</span> <span class="s1">' is-danger'</span> <span class="o">:</span> <span class="s1">''</span><span class="p">),</span>
+                <span class="p">])</span> <span class="cp">?&gt;</span>
+<span class="x">            &lt;/div&gt;</span>
+<span class="x">            &lt;p class="help is-danger"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">validation_show_error</span><span class="p">(</span><span class="nv">$nombre</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">&lt;/p&gt;</span>
+<span class="x">        &lt;/div&gt;</span>
+<span class="x">    </span><span class="cp">&lt;?php</span> <span class="k">endforeach</span><span class="p">;</span> <span class="cp">?&gt;</span>
+
+<span class="x">    &lt;div class="field"&gt;</span>
+<span class="x">        </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">form_label</span><span class="p">(</span><span class="s1">'Género'</span><span class="p">,</span> <span class="s1">'genero'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'class'</span> <span class="o">=&gt;</span> <span class="s1">'label'</span><span class="p">])</span> <span class="cp">?&gt;</span>
+<span class="x">        &lt;div class="control"&gt;</span>
+<span class="x">            &lt;div class="select"&gt;</span>
+<span class="x">                </span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">form_dropdown</span><span class="p">(</span><span class="s1">'genero'</span><span class="p">,</span> <span class="nv">$generos</span><span class="p">,</span> <span class="nx">old</span><span class="p">(</span><span class="s1">'genero'</span><span class="p">,</span> <span class="nv">$libro</span><span class="p">[</span><span class="s1">'genero'</span><span class="p">]</span> <span class="o">??</span> <span class="s1">'novela'</span><span class="p">),</span> <span class="p">[</span><span class="s1">'id'</span> <span class="o">=&gt;</span> <span class="s1">'genero'</span><span class="p">])</span> <span class="cp">?&gt;</span>
+<span class="x">            &lt;/div&gt;</span>
+<span class="x">        &lt;/div&gt;</span>
+<span class="x">        &lt;p class="help is-danger"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">validation_show_error</span><span class="p">(</span><span class="s1">'genero'</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">&lt;/p&gt;</span>
+<span class="x">    &lt;/div&gt;</span>
+
+<span class="x">    &lt;div class="field is-grouped"&gt;</span>
+<span class="x">        &lt;div class="control"&gt;</span>
+<span class="x">            &lt;button class="button is-primary" type="submit"&gt;</span>
+<span class="x">                &lt;span class="icon"&gt;&lt;i class="fa-solid fa-floppy-disk"&gt;&lt;/i&gt;&lt;/span&gt;</span>
+<span class="x">                &lt;span&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$boton</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">&lt;/span&gt;</span>
+<span class="x">            &lt;/button&gt;</span>
+<span class="x">        &lt;/div&gt;</span>
+<span class="x">        &lt;div class="control"&gt;</span>
+<span class="x">            &lt;a class="button is-light" href="</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">url_to</span><span class="p">(</span><span class="s1">'libros.index'</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">"&gt;Cancelar&lt;/a&gt;</span>
+<span class="x">        &lt;/div&gt;</span>
+<span class="x">    &lt;/div&gt;</span>
+
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">form_close</span><span class="p">()</span> <span class="cp">?&gt;</span>
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">endSection</span><span class="p">()</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<p>Los campos de texto <strong>no están escritos uno a uno</strong> en la vista: se generan recorriendo el array <code>$campos</code> que prepara el controlador. Si mañana añades el campo «editorial», solo cambias ese array (y la tabla), no el HTML.</p>
+<div class="admonition note">
+<p class="admonition-title"><code>novalidate</code></p>
+<p>El atributo <code>novalidate</code> desactiva la validación del navegador (<code>required</code>, <code>type="number"</code>…) para que puedas comprobar que la validación <strong>del servidor</strong> funciona. En la aplicación final puedes quitarlo y tener las dos: la del cliente es cómoda para el usuario, pero <strong>la única fiable es la del servidor</strong>, porque la del cliente se salta con las herramientas del navegador o con <code>curl</code>.</p>
+</div>
+<hr />
+<h2 id="16-validacion">16. VALIDACIÓN</h2>
+<h3 id="161-el-patron-prg-postredirectget">16.1. El patrón PRG: <em>Post/Redirect/Get</em></h3>
+<p>Al procesar un formulario, el controlador sigue siempre este esquema:</p>
+<div class="highlight"><pre><span></span><code>GET  /libros/nuevo   → muestra el formulario vacío
+POST /libros         → valida
+                        ├─ ✗ errores → redirect()-&gt;back()-&gt;withInput()
+                        │               (vuelve al formulario con los datos y los errores)
+                        └─ ✓ correcto → guarda en la base de datos
+                                        redirect()-&gt;to('/libros')-&gt;with('mensaje', '…')
+GET  /libros         → muestra el listado con el mensaje flash
+</code></pre></div>
+<p>Después de un POST siempre se <strong>redirige</strong>. Así, si el usuario recarga la página, el navegador repite el GET y no vuelve a enviar el formulario (no se duplica el libro).</p>
+<h3 id="162-el-controlador">16.2. El controlador</h3>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Controllers</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">App\Models\LibroModel</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\Exceptions\PageNotFoundException</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">CodeIgniter\HTTP\ResponseInterface</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Libros</span> <span class="k">extends</span> <span class="nx">BaseController</span>
+<span class="p">{</span>
+    <span class="k">private</span> <span class="nx">LibroModel</span> <span class="nv">$libros</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">libros</span> <span class="o">=</span> <span class="nx">model</span><span class="p">(</span><span class="nx">LibroModel</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="c1">// … index() y ver() del apartado 14.7 …</span>
+
+    <span class="sd">/**</span>
+<span class="sd">     * Campos de texto del formulario: nombre =&gt; etiqueta y tipo.</span>
+<span class="sd">     */</span>
+    <span class="k">private</span> <span class="k">function</span> <span class="nf">campos</span><span class="p">()</span><span class="o">:</span> <span class="k">array</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'etiqueta'</span> <span class="o">=&gt;</span> <span class="s1">'Título'</span><span class="p">,</span> <span class="s1">'tipo'</span> <span class="o">=&gt;</span> <span class="s1">'text'</span><span class="p">],</span>
+            <span class="s1">'autor'</span>  <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'etiqueta'</span> <span class="o">=&gt;</span> <span class="s1">'Autor'</span><span class="p">,</span>  <span class="s1">'tipo'</span> <span class="o">=&gt;</span> <span class="s1">'text'</span><span class="p">],</span>
+            <span class="s1">'anio'</span>   <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'etiqueta'</span> <span class="o">=&gt;</span> <span class="s1">'Año'</span><span class="p">,</span>    <span class="s1">'tipo'</span> <span class="o">=&gt;</span> <span class="s1">'number'</span><span class="p">],</span>
+            <span class="s1">'isbn'</span>   <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'etiqueta'</span> <span class="o">=&gt;</span> <span class="s1">'ISBN'</span><span class="p">,</span>   <span class="s1">'tipo'</span> <span class="o">=&gt;</span> <span class="s1">'text'</span><span class="p">],</span>
+        <span class="p">];</span>
+    <span class="p">}</span>
+
+    <span class="sd">/**</span>
+<span class="sd">     * Reglas de validación. Para editar, el ISBN puede repetirse en el propio libro.</span>
+<span class="sd">     */</span>
+    <span class="k">private</span> <span class="k">function</span> <span class="nf">reglas</span><span class="p">()</span><span class="o">:</span> <span class="k">array</span>
+    <span class="p">{</span>
+        <span class="nv">$generos</span> <span class="o">=</span> <span class="nb">implode</span><span class="p">(</span><span class="s1">','</span><span class="p">,</span> <span class="nb">array_keys</span><span class="p">(</span><span class="nx">config</span><span class="p">(</span><span class="s1">'Biblioteca'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">generos</span><span class="p">));</span>
+
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="c1">// El comodín {id} de is_unique necesita que 'id' también tenga reglas</span>
+            <span class="s1">'id'</span>     <span class="o">=&gt;</span> <span class="s1">'permit_empty|is_natural_no_zero'</span><span class="p">,</span>
+            <span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="s1">'required|min_length[2]|max_length[150]'</span><span class="p">,</span>
+            <span class="s1">'autor'</span>  <span class="o">=&gt;</span> <span class="s1">'required|max_length[100]'</span><span class="p">,</span>
+            <span class="s1">'anio'</span>   <span class="o">=&gt;</span> <span class="s1">'permit_empty|is_natural|less_than_equal_to['</span> <span class="o">.</span> <span class="nb">date</span><span class="p">(</span><span class="s1">'Y'</span><span class="p">)</span> <span class="o">.</span> <span class="s1">']'</span><span class="p">,</span>
+            <span class="s1">'isbn'</span>   <span class="o">=&gt;</span> <span class="s1">'permit_empty|isbn|is_unique[libros.isbn,id,{id}]'</span><span class="p">,</span>
+            <span class="s1">'genero'</span> <span class="o">=&gt;</span> <span class="s2">"required|in_list[</span><span class="si">{</span><span class="nv">$generos</span><span class="si">}</span><span class="s2">]"</span><span class="p">,</span>
+        <span class="p">];</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">function</span> <span class="nf">mensajes</span><span class="p">()</span><span class="o">:</span> <span class="k">array</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="s1">'titulo'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+                <span class="s1">'required'</span>   <span class="o">=&gt;</span> <span class="s1">'El título es obligatorio.'</span><span class="p">,</span>
+                <span class="s1">'min_length'</span> <span class="o">=&gt;</span> <span class="s1">'El título debe tener al menos {param} caracteres.'</span><span class="p">,</span>
+            <span class="p">],</span>
+            <span class="s1">'isbn'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+                <span class="s1">'is_unique'</span> <span class="o">=&gt;</span> <span class="s1">'Ya hay otro libro con ese ISBN.'</span><span class="p">,</span>
+            <span class="p">],</span>
+        <span class="p">];</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">nuevo</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">'libros/formulario'</span><span class="p">,</span> <span class="p">[</span>
+            <span class="s1">'titulo'</span>  <span class="o">=&gt;</span> <span class="s1">'Nuevo libro'</span><span class="p">,</span>
+            <span class="s1">'accion'</span>  <span class="o">=&gt;</span> <span class="nx">url_to</span><span class="p">(</span><span class="s1">'libros.guardar'</span><span class="p">),</span>
+            <span class="s1">'boton'</span>   <span class="o">=&gt;</span> <span class="s1">'Guardar'</span><span class="p">,</span>
+            <span class="s1">'campos'</span>  <span class="o">=&gt;</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">campos</span><span class="p">(),</span>
+            <span class="s1">'generos'</span> <span class="o">=&gt;</span> <span class="nx">config</span><span class="p">(</span><span class="s1">'Biblioteca'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">generos</span><span class="p">,</span>
+            <span class="s1">'libro'</span>   <span class="o">=&gt;</span> <span class="p">[],</span>
+        <span class="p">]);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">guardar</span><span class="p">()</span><span class="o">:</span> <span class="nx">ResponseInterface</span>
+    <span class="p">{</span>
+        <span class="nv">$datos</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getPost</span><span class="p">([</span><span class="s1">'titulo'</span><span class="p">,</span> <span class="s1">'autor'</span><span class="p">,</span> <span class="s1">'anio'</span><span class="p">,</span> <span class="s1">'isbn'</span><span class="p">,</span> <span class="s1">'genero'</span><span class="p">]);</span>
+        <span class="nv">$datos</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">''</span><span class="p">;</span>    <span class="c1">// para el comodín {id} de is_unique</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">validateData</span><span class="p">(</span><span class="nv">$datos</span><span class="p">,</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">reglas</span><span class="p">(),</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">mensajes</span><span class="p">()))</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">back</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">withInput</span><span class="p">();</span>
+        <span class="p">}</span>
+
+        <span class="nv">$validos</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">validator</span><span class="o">-&gt;</span><span class="na">getValidated</span><span class="p">();</span>   <span class="c1">// solo los campos con reglas</span>
+        <span class="nb">unset</span><span class="p">(</span><span class="nv">$validos</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]);</span>
+
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">libros</span><span class="o">-&gt;</span><span class="na">insert</span><span class="p">(</span><span class="nv">$validos</span><span class="p">);</span>
+
+        <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">'libros.index'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">'mensaje'</span><span class="p">,</span> <span class="s1">'Libro añadido correctamente.'</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">editar</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$id</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="nv">$libro</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">libros</span><span class="o">-&gt;</span><span class="na">find</span><span class="p">((</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$id</span><span class="p">)</span> <span class="o">??</span> <span class="k">throw</span> <span class="nx">PageNotFoundException</span><span class="o">::</span><span class="na">forPageNotFound</span><span class="p">();</span>
+
+        <span class="k">return</span> <span class="nx">view</span><span class="p">(</span><span class="s1">'libros/formulario'</span><span class="p">,</span> <span class="p">[</span>
+            <span class="s1">'titulo'</span>  <span class="o">=&gt;</span> <span class="s1">'Editar «'</span> <span class="o">.</span> <span class="nv">$libro</span><span class="p">[</span><span class="s1">'titulo'</span><span class="p">]</span> <span class="o">.</span> <span class="s1">'»'</span><span class="p">,</span>
+            <span class="s1">'accion'</span>  <span class="o">=&gt;</span> <span class="nx">url_to</span><span class="p">(</span><span class="s1">'libros.actualizar'</span><span class="p">,</span> <span class="nv">$libro</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]),</span>
+            <span class="s1">'boton'</span>   <span class="o">=&gt;</span> <span class="s1">'Guardar cambios'</span><span class="p">,</span>
+            <span class="s1">'campos'</span>  <span class="o">=&gt;</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">campos</span><span class="p">(),</span>
+            <span class="s1">'generos'</span> <span class="o">=&gt;</span> <span class="nx">config</span><span class="p">(</span><span class="s1">'Biblioteca'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">generos</span><span class="p">,</span>
+            <span class="s1">'libro'</span>   <span class="o">=&gt;</span> <span class="nv">$libro</span><span class="p">,</span>
+        <span class="p">]);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">actualizar</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$id</span><span class="p">)</span><span class="o">:</span> <span class="nx">ResponseInterface</span>
+    <span class="p">{</span>
+        <span class="nv">$libro</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">libros</span><span class="o">-&gt;</span><span class="na">find</span><span class="p">((</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$id</span><span class="p">)</span> <span class="o">??</span> <span class="k">throw</span> <span class="nx">PageNotFoundException</span><span class="o">::</span><span class="na">forPageNotFound</span><span class="p">();</span>
+
+        <span class="nv">$datos</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">request</span><span class="o">-&gt;</span><span class="na">getPost</span><span class="p">([</span><span class="s1">'titulo'</span><span class="p">,</span> <span class="s1">'autor'</span><span class="p">,</span> <span class="s1">'anio'</span><span class="p">,</span> <span class="s1">'isbn'</span><span class="p">,</span> <span class="s1">'genero'</span><span class="p">]);</span>
+        <span class="nv">$datos</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span> <span class="o">=</span> <span class="nv">$libro</span><span class="p">[</span><span class="s1">'id'</span><span class="p">];</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">validateData</span><span class="p">(</span><span class="nv">$datos</span><span class="p">,</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">reglas</span><span class="p">(),</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">mensajes</span><span class="p">()))</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">back</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">withInput</span><span class="p">();</span>
+        <span class="p">}</span>
+
+        <span class="nv">$validos</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">validator</span><span class="o">-&gt;</span><span class="na">getValidated</span><span class="p">();</span>
+        <span class="nb">unset</span><span class="p">(</span><span class="nv">$validos</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]);</span>
+
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">libros</span><span class="o">-&gt;</span><span class="na">update</span><span class="p">(</span><span class="nv">$libro</span><span class="p">[</span><span class="s1">'id'</span><span class="p">],</span> <span class="nv">$validos</span><span class="p">);</span>
+
+        <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">'libros.ver'</span><span class="p">,</span> <span class="p">[</span><span class="nv">$libro</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]])</span><span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">'mensaje'</span><span class="p">,</span> <span class="s1">'Cambios guardados.'</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">borrar</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$id</span><span class="p">)</span><span class="o">:</span> <span class="nx">ResponseInterface</span>
+    <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">libros</span><span class="o">-&gt;</span><span class="na">delete</span><span class="p">((</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$id</span><span class="p">);</span>
+
+        <span class="k">return</span> <span class="nx">redirect</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">route</span><span class="p">(</span><span class="s1">'libros.index'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="s1">'mensaje'</span><span class="p">,</span> <span class="s1">'Libro eliminado.'</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Puntos clave:</p>
+<ul>
+<li><strong><code>validateData($datos, $reglas, $mensajes)</code></strong> devuelve <code>true</code> si todo es correcto.</li>
+<li><strong><code>redirect()-&gt;back()-&gt;withInput()</code></strong> vuelve al formulario y guarda en la sesión, para la siguiente petición, los datos enviados y los errores. En la vista, <code>old()</code> y <code>validation_show_error()</code> los recuperan.</li>
+<li><strong><code>$this-&gt;validator-&gt;getValidated()</code></strong> devuelve <strong>solo</strong> los campos que tienen reglas: nunca guardes directamente <code>getPost()</code> completo.</li>
+<li>El botón de borrar, por ser una acción que modifica datos, va dentro de un pequeño formulario POST (con su <em>token</em> CSRF), no en un enlace:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">form_open</span><span class="p">(</span><span class="nx">url_to</span><span class="p">(</span><span class="s1">'libros.borrar'</span><span class="p">,</span> <span class="nv">$libro</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]),</span> <span class="p">[</span><span class="s1">'onsubmit'</span> <span class="o">=&gt;</span> <span class="s2">"return confirm('¿Seguro que quieres borrar este libro?')"</span><span class="p">])</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;button class="button is-danger is-small" type="submit"&gt;</span>
+<span class="x">        &lt;span class="icon"&gt;&lt;i class="fa-solid fa-trash"&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Borrar&lt;/span&gt;</span>
+<span class="x">    &lt;/button&gt;</span>
+<span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">form_close</span><span class="p">()</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<h3 id="163-reglas-de-validacion-mas-usadas">16.3. Reglas de validación más usadas</h3>
+<p>Las reglas se separan con <code>|</code> y los parámetros van entre corchetes.</p>
+<table>
+<thead>
+<tr>
+<th>Regla</th>
+<th>Comprueba que el campo…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>required</code></td>
+<td>No está vacío.</td>
+</tr>
+<tr>
+<td><code>permit_empty</code></td>
+<td>Puede estar vacío; si no lo está, se aplican las demás reglas.</td>
+</tr>
+<tr>
+<td><code>min_length[n]</code> / <code>max_length[n]</code> / <code>exact_length[n]</code></td>
+<td>Tiene al menos / como mucho / exactamente <code>n</code> caracteres.</td>
+</tr>
+<tr>
+<td><code>integer</code> / <code>decimal</code> / <code>numeric</code></td>
+<td>Es un número entero / decimal / cualquier número.</td>
+</tr>
+<tr>
+<td><code>is_natural</code> / <code>is_natural_no_zero</code></td>
+<td>Es un entero ≥ 0 / ≥ 1.</td>
+</tr>
+<tr>
+<td><code>greater_than[n]</code> / <code>less_than_equal_to[n]</code></td>
+<td>Es mayor que / menor o igual que <code>n</code>.</td>
+</tr>
+<tr>
+<td><code>alpha</code> / <code>alpha_numeric</code> / <code>alpha_numeric_space</code></td>
+<td>Solo letras / letras y números / además espacios.</td>
+</tr>
+<tr>
+<td><code>valid_email</code> / <code>valid_url</code> / <code>valid_date[d/m/Y]</code></td>
+<td>Es un correo / una URL / una fecha con ese formato.</td>
+</tr>
+<tr>
+<td><code>in_list[a,b,c]</code></td>
+<td>Es uno de esos valores.</td>
+</tr>
+<tr>
+<td><code>matches[otro_campo]</code></td>
+<td>Es igual a otro campo (repetir contraseña).</td>
+</tr>
+<tr>
+<td><code>differs[otro_campo]</code></td>
+<td>Es distinto de otro campo.</td>
+</tr>
+<tr>
+<td><code>regex_match[/patrón/]</code></td>
+<td>Cumple una expresión regular.</td>
+</tr>
+<tr>
+<td><code>is_unique[tabla.columna,campo_ignorar,valor]</code></td>
+<td>No existe ya en la base de datos.</td>
+</tr>
+<tr>
+<td><code>is_not_unique[tabla.columna]</code></td>
+<td><strong>Sí</strong> existe en la base de datos (por ejemplo, un id de autor).</td>
+</tr>
+<tr>
+<td><code>uploaded[campo]</code>, <code>max_size[campo,KB]</code>, <code>is_image[campo]</code>, <code>ext_in[campo,jpg,png]</code></td>
+<td>Reglas para ficheros subidos.</td>
+</tr>
+</tbody>
+</table>
+<p>En los mensajes personalizados puedes usar <code>{field}</code> (nombre del campo), <code>{param}</code> (parámetro de la regla) y <code>{value}</code> (valor enviado).</p>
+<p>Las reglas también pueden escribirse como array, que es más fácil de leer cuando son largas:</p>
+<div class="highlight"><pre><span></span><code><span class="x">'titulo' =&gt; ['required', 'min_length[2]', 'max_length[150]'],</span>
+</code></pre></div>
+<h3 id="164-reglas-propias">16.4. Reglas propias</h3>
+<p>La regla <code>isbn</code> que usamos arriba <strong>no existe</strong> en el framework: es una regla propia. Créala en <code>app/Validation/ReglasBiblioteca.php</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Validation</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">ReglasBiblioteca</span>
+<span class="p">{</span>
+    <span class="sd">/**</span>
+<span class="sd">     * Comprueba que el valor es un ISBN-13 válido (con o sin guiones).</span>
+<span class="sd">     */</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">isbn</span><span class="p">(</span><span class="o">?</span><span class="nx">string</span> <span class="nv">$valor</span><span class="p">,</span> <span class="o">?</span><span class="nx">string</span> <span class="o">&amp;</span><span class="nv">$error</span> <span class="o">=</span> <span class="k">null</span><span class="p">)</span><span class="o">:</span> <span class="nx">bool</span>
+    <span class="p">{</span>
+        <span class="nv">$digitos</span> <span class="o">=</span> <span class="nb">str_replace</span><span class="p">([</span><span class="s1">'-'</span><span class="p">,</span> <span class="s1">' '</span><span class="p">],</span> <span class="s1">''</span><span class="p">,</span> <span class="p">(</span><span class="nx">string</span><span class="p">)</span> <span class="nv">$valor</span><span class="p">);</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nb">preg_match</span><span class="p">(</span><span class="s1">'/^\d{13}$/'</span><span class="p">,</span> <span class="nv">$digitos</span><span class="p">))</span> <span class="p">{</span>
+            <span class="nv">$error</span> <span class="o">=</span> <span class="s1">'El ISBN debe tener 13 dígitos.'</span><span class="p">;</span>
+            <span class="k">return</span> <span class="k">false</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="c1">// Dígito de control: pesos 1 y 3 alternos; la suma debe ser múltiplo de 10</span>
+        <span class="nv">$suma</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+        <span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;</span> <span class="mi">13</span><span class="p">;</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$suma</span> <span class="o">+=</span> <span class="p">(</span><span class="nx">int</span><span class="p">)</span> <span class="nv">$digitos</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">===</span> <span class="mi">0</span> <span class="o">?</span> <span class="mi">1</span> <span class="o">:</span> <span class="mi">3</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$suma</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">!==</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$error</span> <span class="o">=</span> <span class="s1">'El dígito de control del ISBN no es correcto.'</span><span class="p">;</span>
+            <span class="k">return</span> <span class="k">false</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="k">true</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>y regístrala en <code>app/Config/Validation.php</code>, añadiendo la clase a la lista:</p>
+<div class="highlight"><pre><span></span><code><span class="x">public array $ruleSets = [</span>
+<span class="x">    Rules::class,</span>
+<span class="x">    FormatRules::class,</span>
+<span class="x">    FileRules::class,</span>
+<span class="x">    CreditCardRules::class,</span>
+<span class="x">    \App\Validation\ReglasBiblioteca::class,   // ← nuestras reglas</span>
+<span class="x">];</span>
+</code></pre></div>
+<h3 id="165-grupos-de-reglas-en-la-configuracion">16.5. Grupos de reglas en la configuración</h3>
+<p>Si las mismas reglas se usan en varios controladores, puedes definirlas como un <strong>grupo</strong> en <code>app/Config/Validation.php</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">public array $socio = [</span>
+<span class="x">    'nombre' =&gt; 'required|max_length[80]',</span>
+<span class="x">    'email'  =&gt; 'required|valid_email|is_unique[socios.email]',</span>
+<span class="x">    'curso'  =&gt; 'required|in_list[1DAW,2DAW,1SMR,2SMR]',</span>
+<span class="x">];</span>
+
+<span class="x">public array $socio_errors = [</span>
+<span class="x">    'email' =&gt; ['is_unique' =&gt; 'Ese correo ya está registrado.'],</span>
+<span class="x">];</span>
+</code></pre></div>
+<p>y validar con el nombre del grupo:</p>
+<div class="highlight"><pre><span></span><code><span class="x">if (! $this-&gt;validateData($datos, 'socio')) { /* … */ }</span>
+</code></pre></div>
+<p>También es posible poner las reglas en el propio modelo (<code>$validationRules</code>), de modo que se comprueban cada vez que se llama a <code>insert()</code> o <code>update()</code>. Lo verás en la UT6.</p>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<ol>
+<li>Dibuja el <strong>diagrama de flujo</strong> del método <code>guardar()</code>, desde que llega el POST hasta las dos posibles redirecciones.</li>
+<li>Para estos envíos, indica qué reglas fallan y qué mensaje verá el usuario: <code>titulo = 'A'</code>, <code>anio = 2099</code>, <code>isbn = '978-84-376-0494-8'</code>, <code>genero = 'comic'</code>.</li>
+<li>Calcula a mano el dígito de control del ISBN <code>978-84-206-5145-?</code> siguiendo el algoritmo de la regla <code>isbn</code>.</li>
+</ol>
+</div>
+<hr />
+<p><a href="../06-modelo/">← Anterior: El modelo</a> · <a href="../08-estado-filtros/">Siguiente: Estado y filtros →</a></p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Construído con <a href="https://properdocs.org/">ProperDocs</a> usando un <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> provisto por <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versiones">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+      <script src="../../../js/copy-button.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

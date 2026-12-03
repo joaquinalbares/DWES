@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut04-cookies-sesiones-seguridad/practicas/boletin/" />
       <link rel="shortcut icon" href="../../../img/favicon.ico" />
-    <title>UT4 · Boletín de prácticas: cookies, sesiones y autenticación - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <title>Prácticas - Desarrollo Web en Entorno Servidor 2026/27</title>
     <link rel="stylesheet" href="../../../css/theme.css" />
     <link rel="stylesheet" href="../../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -13,7 +13,7 @@
     
       <script>
         // Current page data
-        var properdocs_page_name = "UT4 \u00b7 Bolet\u00edn de pr\u00e1cticas: cookies, sesiones y autenticaci\u00f3n";
+        var properdocs_page_name = "Pr\u00e1cticas";
         var properdocs_page_input_path = "ut04-cookies-sesiones-seguridad/practicas/boletin.md";
         var properdocs_page_url = "/DWES/ut04-cookies-sesiones-seguridad/practicas/boletin/";
       </script>
@@ -70,11 +70,7 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/teoria/">Teoría</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
-    <ul>
-                <li class="toctree-l2"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/practicas/boletin/">Boletín de prácticas</a>
-                </li>
-    </ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/practicas/boletin/">Prácticas</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">UT3 · SINTAXIS AVANZADA DE PHP</span></p>
@@ -85,13 +81,17 @@
     <ul>
                 <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/guia-resolucion/">Guía de Resolución de ejercicios</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/ejemplos-formularios/">Ejemplos de uso de formularios</a>
-                </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/boletin/">Boletín de prácticas</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c01-tabla/">Ejercicio de Clase</a>
-                </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/P03-resuelta/">Práctica 03 resuelta</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Ejercicios de Clase</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c01-tabla/">Tabla E-P-S</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/ejemplos-formularios/">Ejemplos de uso de formularios</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c03-subida-ficheros/">Subida de Ficheros</a>
                 </li>
@@ -99,8 +99,53 @@
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">UT4 · UT4 · COOKIES, SESIONES Y SEGURIDAD</span></p>
-              <ul>
+              <ul class="current">
                   <li class="toctree-l1"><a class="reference internal" href="../../teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Prácticas</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#nivel-basico">🟢 Nivel básico</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#p01-contador-de-visitas-con-cookies">P01 · Contador de visitas con cookies</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#p02-preferencias-de-aspecto">P02 · Preferencias de aspecto</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#p03-las-cookies-por-dentro">P03 · Las cookies por dentro</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#nivel-intermedio">🟡 Nivel intermedio</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#p04-carrito-de-la-compra-con-sesiones">P04 · Carrito de la compra con sesiones</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#p05-inscripcion-en-tres-pasos">P05 · Inscripción en tres pasos</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#p06-panel-con-autenticacion-http-basic">P06 · Panel con autenticación HTTP Basic</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#nivel-avanzado">🔴 Nivel avanzado</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#p07-intranet-con-inicio-de-sesion-y-roles">P07 · Intranet con inicio de sesión y roles</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#p08-reto-auditoria-de-una-aplicacion-insegura">P08 · Reto: auditoría de una aplicación insegura</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#entrega">Entrega</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#rubrica">Rúbrica</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Teoría</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut05-mvc-frameworks/teoria/">Presentación</a>
+                </li>
+    </ul>
                   </li>
               </ul>
       </div>
@@ -117,7 +162,8 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
-      <li class="breadcrumb-item active">UT4 · Boletín de prácticas: cookies, sesiones y autenticación</li>
+          <li class="breadcrumb-item">UT4 · UT4 · COOKIES, SESIONES Y SEGURIDAD</li>
+      <li class="breadcrumb-item active">Prácticas</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -335,17 +381,21 @@
 <li><strong>Ver.</strong> Abre la P01, ve a <em>Aplicación</em> (Chrome) o <em>Almacenamiento</em> (Firefox) → <em>Cookies</em>. Anota el nombre, el valor, la fecha de caducidad y los atributos <code>HttpOnly</code>, <code>Secure</code> y <code>SameSite</code> de cada cookie. <strong>Captura.</strong></li>
 <li><strong>Seguir el intercambio.</strong> En la pestaña <em>Red</em>, recarga la P01. Copia la cabecera <code>Cookie</code> de la petición y las cabeceras <code>Set-Cookie</code> de la respuesta. ¿Coinciden los valores? ¿Por qué no?</li>
 <li><strong>Manipular.</strong> Edita a mano la cookie <code>visitas</code> y escribe <code>abc</code>; recarga. Después escribe <code>99999</code>. ¿Qué hace tu aplicación en cada caso? ¿Qué impide que alguien se invente su número de visitas?</li>
-<li><strong>Manipular el JSON.</strong> En la P02, cambia la cookie <code>preferencias</code> a <code>{"tema":"rosa","letra":"enorme","idioma":"fr"}</code>. ¿Qué ves? Explica qué parte de tu código lo ha resuelto.</li>
+<li>
+<p><strong>Manipular el JSON.</strong> En la P02, cambia la cookie <code>preferencias</code> a <code>{"tema":"rosa","letra":"enorme","idioma":"fr"}</code>. ¿Qué ves? Explica qué parte de tu código lo ha resuelto.<strong>Captura.</strong></p>
+</li>
 <li>
 <p><strong>Sin navegador.</strong> Ejecuta en la terminal (ajusta la URL a la tuya):</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-i<span class="w"> </span>http://localhost/ut04/ut04p01.php
 curl<span class="w"> </span>-i<span class="w"> </span>-c<span class="w"> </span>galletas.txt<span class="w"> </span>-b<span class="w"> </span>galletas.txt<span class="w"> </span>http://localhost/ut04/ut04p01.php
 curl<span class="w"> </span>-i<span class="w"> </span>-c<span class="w"> </span>galletas.txt<span class="w"> </span>-b<span class="w"> </span>galletas.txt<span class="w"> </span>http://localhost/ut04/ut04p01.php
 </code></pre></div>
-<p>Copia la salida de la tercera orden. ¿Qué número de visita aparece? ¿Qué hace cada opción <code>-i</code>, <code>-c</code> y <code>-b</code>? Abre <code>galletas.txt</code> y explica su contenido.
-6. <strong>Enviar lo que quieras.</strong> Ejecuta <code>curl -b "visitas=41" http://localhost/ut04/ut04p01.php</code>. ¿Qué número aparece? ¿Qué conclusión sacas sobre la confianza que merece una cookie?
-7. <strong>JavaScript.</strong> En la consola del navegador, escribe <code>document.cookie</code> en la P01 y en la P02. ¿Por qué ves unas cookies y otras no?</p>
+<p>Copia la salida de la tercera orden. ¿Qué número de visita aparece? ¿Qué hace cada opción <code>-i</code>, <code>-c</code> y <code>-b</code>? Abre <code>galletas.txt</code> y explica su contenido.<strong>Captura.</strong></p>
 </li>
+<li>
+<p><strong>Enviar lo que quieras.</strong> Ejecuta <code>curl -b "visitas=41" http://localhost/ut04/ut04p01.php</code>. ¿Qué número aparece? ¿Qué conclusión sacas sobre la confianza que merece una cookie?</p>
+</li>
+<li><strong>JavaScript.</strong> En la consola del navegador, escribe <code>document.cookie</code> en la P01 y en la P02. ¿Por qué ves unas cookies y otras no?</li>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Cuaderno</p>
@@ -655,7 +705,7 @@ curl<span class="w"> </span>-i<span class="w"> </span>-c<span class="w"> </span>
 <h2 id="entrega">Entrega</h2>
 <div class="admonition note">
 <p class="admonition-title">Cómo entregar</p>
-<p>Sube a <strong>Moodle</strong> (aulavirtual.murciaeduca.es) un <code>.zip</code> llamado <code>ut04-apellido-nombre.zip</code> con una carpeta por práctica (<code>p01/</code>, <code>p02/</code>… <code>p08/</code>) que contenga:</p>
+<p>Sube a <strong>Moodle</strong> (aulavirtual.murciaeduca.es) un <code>.zip</code> llamado <code>ut04-NRE.zip</code> con una carpeta por práctica (<code>p01/</code>, <code>p02/</code>… <code>p08/</code>) que contenga:</p>
 <table>
 <thead>
 <tr>
@@ -688,7 +738,6 @@ curl<span class="w"> </span>-i<span class="w"> </span>-c<span class="w"> </span>
 </table>
 <ul>
 <li>Añade en el comentario de la entrega el enlace a tu repositorio de <strong>GitHub</strong>.</li>
-<li>Entrega también las fotos de las páginas del <strong>cuaderno</strong> que se piden en P01, P03, P04, P06 y P07.</li>
 <li><strong>Mínimo para entregar:</strong> P01 a P07. La P08 sube nota.</li>
 </ul>
 </div>
@@ -743,10 +792,14 @@ curl<span class="w"> </span>-i<span class="w"> </span>-c<span class="w"> </span>
 </tbody>
 </table>
 <p>En la <strong>P03</strong> y en el <strong>informe de la P08</strong>, el criterio de <em>Funcionalidad</em> se aplica a la corrección y la claridad de las respuestas, y el de <em>Interfaz</em>, a la presentación del documento y las capturas.</p>
-<p>La nota del boletín cuenta dentro del 50 % de <strong>tareas y prácticas</strong> del RA4.</p>
+<p>La nota del boletín cuenta en el instrumento <strong>prácticas del Aula Virtual</strong> del RA4 (15 % de la nota del RA).</p>
               
             </div>
           </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navegación de pie de página">
+        <a href="../../teoria/" class="btn btn-neutral float-left" title="Teoría"><span class="icon icon-circle-arrow-left"></span> Anterior</a>
+        <a href="../../../ut05-mvc-frameworks/teoria/" class="btn btn-neutral float-right" title="Presentación">Siguiente <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
 
   <hr/>
 
@@ -768,6 +821,10 @@ curl<span class="w"> </span>-i<span class="w"> </span>-c<span class="w"> </span>
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
+      <span><a href="../../teoria/" style="color: #fcfcfc">&laquo; Anterior</a></span>
+    
+    
+      <span><a href="../../../ut05-mvc-frameworks/teoria/" style="color: #fcfcfc">Siguiente &raquo;</a></span>
     
   </span>
 </div>
