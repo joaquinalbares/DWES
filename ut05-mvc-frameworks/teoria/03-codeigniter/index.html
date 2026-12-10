@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut05-mvc-frameworks/teoria/03-codeigniter/" />
       <link rel="shortcut icon" href="../../../img/favicon.ico" />
-    <title>UT5 · INSTALACIÓN Y CONFIGURACIÓN DE CODEIGNITER 4 - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <title>6-10 · Instalación y configuración de CodeIgniter 4 - Desarrollo Web en Entorno Servidor 2026/27</title>
     <link rel="stylesheet" href="../../../css/theme.css" />
     <link rel="stylesheet" href="../../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -13,7 +13,7 @@
     
       <script>
         // Current page data
-        var properdocs_page_name = "UT5 \u00b7 INSTALACI\u00d3N Y CONFIGURACI\u00d3N DE CODEIGNITER 4";
+        var properdocs_page_name = "6-10 \u00b7 Instalaci\u00f3n y configuraci\u00f3n de CodeIgniter 4";
         var properdocs_page_input_path = "ut05-mvc-frameworks/teoria/03-codeigniter.md";
         var properdocs_page_url = "/DWES/ut05-mvc-frameworks/teoria/03-codeigniter/";
       </script>
@@ -102,14 +102,80 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/teoria/">Teoría</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Prácticas</a>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/ut04p04-guia-paso-a-paso/">Resolución paso a paso P04</a>
+                </li>
+    </ul>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" >Teoría</a>
-    <ul>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" >Teoría</a>
+    <ul class="current">
                 <li class="toctree-l2"><a class="reference internal" href="../">Presentación</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../01-mvc-poo/">1-4 · MVC y POO</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../02-composer/">5 · Composer</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">6-10 · Instalación y configuración de CodeIgniter 4</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#6-frameworks-del-servidor">6. FRAMEWORKS DEL SERVIDOR</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#61-ventajas-e-inconvenientes">6.1. Ventajas e inconvenientes</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#62-frameworks-y-tecnologias-del-servidor">6.2. Frameworks y tecnologías del servidor</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#63-por-que-codeigniter-4">6.3. ¿Por qué CodeIgniter 4?</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#7-instalacion-de-codeigniter-4">7. INSTALACIÓN DE CODEIGNITER 4</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#71-requisitos">7.1. Requisitos</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#72-crear-el-proyecto-con-composer">7.2. Crear el proyecto con Composer</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#73-servir-el-proyecto">7.3. Servir el proyecto</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#8-estructura-de-un-proyecto-codeigniter-4">8. ESTRUCTURA DE UN PROYECTO CODEIGNITER 4</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#9-configuracion-de-la-aplicacion">9. CONFIGURACIÓN DE LA APLICACIÓN</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#91-el-fichero-env">9.1. El fichero .env</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#92-entornos">9.2. Entornos</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#93-las-clases-de-appconfig">9.3. Las clases de app/Config/</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#94-una-configuracion-propia">9.4. Una configuración propia</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#95-idioma-espanol">9.5. Idioma español</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#10-spark-git-y-herramientas-de-depuracion">10. SPARK, GIT Y HERRAMIENTAS DE DEPURACIÓN</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#101-la-consola-spark">10.1. La consola Spark</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#102-el-proyecto-en-git-y-github">10.2. El proyecto en Git y GitHub</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#103-el-editor">10.3. El editor</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#104-la-barra-de-depuracion">10.4. La barra de depuración</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#105-otras-herramientas">10.5. Otras herramientas</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../04-rutas-controladores/">11-12 · Rutas y controladores</a>
                 </li>
     </ul>
                   </li>
@@ -128,7 +194,9 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
-      <li class="breadcrumb-item active">UT5 · INSTALACIÓN Y CONFIGURACIÓN DE CODEIGNITER 4</li>
+          <li class="breadcrumb-item">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</li>
+          <li class="breadcrumb-item">Teoría</li>
+      <li class="breadcrumb-item active">6-10 · Instalación y configuración de CodeIgniter 4</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -721,6 +789,10 @@ php<span class="w"> </span>spark<span class="w"> </span>db:seed<span class="w"> 
               
             </div>
           </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navegación de pie de página">
+        <a href="../02-composer/" class="btn btn-neutral float-left" title="5 · Composer"><span class="icon icon-circle-arrow-left"></span> Anterior</a>
+        <a href="../04-rutas-controladores/" class="btn btn-neutral float-right" title="11-12 · Rutas y controladores">Siguiente <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
 
   <hr/>
 
@@ -742,6 +814,10 @@ php<span class="w"> </span>spark<span class="w"> </span>db:seed<span class="w"> 
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
+      <span><a href="../02-composer/" style="color: #fcfcfc">&laquo; Anterior</a></span>
+    
+    
+      <span><a href="../04-rutas-controladores/" style="color: #fcfcfc">Siguiente &raquo;</a></span>
     
   </span>
 </div>

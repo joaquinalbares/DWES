@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut05-mvc-frameworks/teoria/01-mvc-poo/" />
       <link rel="shortcut icon" href="../../../img/favicon.ico" />
-    <title>UT5 · MVC Y PROGRAMACIÓN ORIENTADA A OBJETOS - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <title>1-4 · MVC y POO - Desarrollo Web en Entorno Servidor 2026/27</title>
     <link rel="stylesheet" href="../../../css/theme.css" />
     <link rel="stylesheet" href="../../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -13,7 +13,7 @@
     
       <script>
         // Current page data
-        var properdocs_page_name = "UT5 \u00b7 MVC Y PROGRAMACI\u00d3N ORIENTADA A OBJETOS";
+        var properdocs_page_name = "1-4 \u00b7 MVC y POO";
         var properdocs_page_input_path = "ut05-mvc-frameworks/teoria/01-mvc-poo.md";
         var properdocs_page_url = "/DWES/ut05-mvc-frameworks/teoria/01-mvc-poo/";
       </script>
@@ -102,14 +102,80 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/teoria/">Teoría</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Prácticas</a>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/ut04p04-guia-paso-a-paso/">Resolución paso a paso P04</a>
+                </li>
+    </ul>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" >Teoría</a>
-    <ul>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" >Teoría</a>
+    <ul class="current">
                 <li class="toctree-l2"><a class="reference internal" href="../">Presentación</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">1-4 · MVC y POO</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#1-separar-la-presentacion-de-la-logica-de-negocio">1. SEPARAR LA PRESENTACIÓN DE LA LÓGICA DE NEGOCIO</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#11-ventajas-de-separar-en-capas">1.1. Ventajas de separar en capas</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#2-el-patron-modelo-vista-controlador-mvc">2. EL PATRÓN MODELO-VISTA-CONTROLADOR (MVC)</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#21-el-recorrido-de-una-peticion">2.1. El recorrido de una petición</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#22-el-controlador-frontal-front-controller">2.2. El controlador frontal (Front Controller)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#23-mvc-sin-framework">2.3. MVC sin framework</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#3-programacion-orientada-a-objetos-en-php">3. PROGRAMACIÓN ORIENTADA A OBJETOS EN PHP</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#31-clases-objetos-propiedades-y-metodos">3.1. Clases, objetos, propiedades y métodos</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#32-visibilidad-y-encapsulacion">3.2. Visibilidad y encapsulación</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#33-promocion-de-propiedades-en-el-constructor-y-readonly">3.3. Promoción de propiedades en el constructor y readonly</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#34-miembros-estaticos-y-constantes-de-clase">3.4. Miembros estáticos y constantes de clase</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#35-herencia-y-clases-abstractas">3.5. Herencia y clases abstractas</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#36-interfaces">3.6. Interfaces</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#37-traits">3.7. Traits</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#38-espacios-de-nombres-namespaces">3.8. Espacios de nombres (namespaces)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#39-carga-automatica-autoload-y-psr-4">3.9. Carga automática (autoload) y PSR-4</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#310-excepciones">3.10. Excepciones</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#4-principios-y-patrones-de-diseno">4. PRINCIPIOS Y PATRONES DE DISEÑO</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#41-principios">4.1. Principios</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#42-patrones-que-vas-a-encontrar">4.2. Patrones que vas a encontrar</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#43-inyeccion-de-dependencias-en-un-ejemplo">4.3. Inyección de dependencias en un ejemplo</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../02-composer/">5 · Composer</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../03-codeigniter/">6-10 · Instalación y configuración de CodeIgniter 4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../04-rutas-controladores/">11-12 · Rutas y controladores</a>
                 </li>
     </ul>
                   </li>
@@ -128,7 +194,9 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
-      <li class="breadcrumb-item active">UT5 · MVC Y PROGRAMACIÓN ORIENTADA A OBJETOS</li>
+          <li class="breadcrumb-item">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</li>
+          <li class="breadcrumb-item">Teoría</li>
+      <li class="breadcrumb-item active">1-4 · MVC y POO</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -742,6 +810,10 @@
               
             </div>
           </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navegación de pie de página">
+        <a href="../" class="btn btn-neutral float-left" title="Presentación"><span class="icon icon-circle-arrow-left"></span> Anterior</a>
+        <a href="../02-composer/" class="btn btn-neutral float-right" title="5 · Composer">Siguiente <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
 
   <hr/>
 
@@ -763,6 +835,10 @@
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
+      <span><a href="../" style="color: #fcfcfc">&laquo; Anterior</a></span>
+    
+    
+      <span><a href="../02-composer/" style="color: #fcfcfc">Siguiente &raquo;</a></span>
     
   </span>
 </div>

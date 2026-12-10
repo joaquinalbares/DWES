@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut04-cookies-sesiones-seguridad/practicas/ut04p04-guia-paso-a-paso/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Resolución paso a paso P04 - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../css/estilo.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var properdocs_page_name = "Resoluci\u00f3n paso a paso P04";
+        var properdocs_page_input_path = "ut04-cookies-sesiones-seguridad/practicas/ut04p04-guia-paso-a-paso.md";
+        var properdocs_page_url = "/DWES/ut04-cookies-sesiones-seguridad/practicas/ut04p04-guia-paso-a-paso/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Desarrollo Web en Entorno Servidor 2026/27
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" title="Escriba el término de búsqueda aquí" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegación">
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://joaquinalbares.github.io/">HOME</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Inicio</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Antes de empezar</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/buenas-practicas/">Buenas prácticas en desarrollo web</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/configuracion-vscode/">Configuración de VS Code para PHP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT1 · ARQUITECTURA Y DESARROLLO WEB</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut01-arquitectura-web/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut01-arquitectura-web/practicas/p01-postman-http/">P01 · Postman y peticiones HTTP (GET/POST)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT2 · SINTAXIS BÁSICA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT3 · SINTAXIS AVANZADA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/guia-resolucion/">Guía de Resolución de ejercicios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/P03-resuelta/">Práctica 03 resuelta</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Ejercicios de Clase</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c01-tabla/">Tabla E-P-S</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/ejemplos-formularios/">Ejemplos de uso de formularios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c03-subida-ficheros/">Subida de Ficheros</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT4 · UT4 · COOKIES, SESIONES Y SEGURIDAD</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >Prácticas</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">Resolución paso a paso P04</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#0-la-idea-general">0. La idea general</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#01-que-es-una-sesion">0.1. ¿Qué es una sesión?</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#02-una-pagina-que-hace-dos-cosas">0.2. Una página que hace dos cosas</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#03-el-orden-del-fichero">0.3. El orden del fichero</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#paso-1-iniciar-la-sesion-todo-1">Paso 1 · Iniciar la sesión (TODO 1)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#paso-2-funciones-auxiliares-todo-2">Paso 2 · Funciones auxiliares (TODO 2)</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#21-h-y-euros">2.1. h() y euros()</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#22-flash-y-obtenerflash">2.2. flash() y obtenerFlash()</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#paso-3-crear-el-carrito-todo-3">Paso 3 · Crear el carrito (TODO 3)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#paso-4-procesar-las-acciones-todo-4">Paso 4 · Procesar las acciones (TODO 4)</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#41-ha-llegado-un-formulario">4.1. ¿Ha llegado un formulario?</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#42-leer-los-datos-comunes">4.2. Leer los datos comunes</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#43-elegir-la-accion">4.3. Elegir la acción</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#44-anadir-un-producto">4.4. Añadir un producto</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#45-quitar-un-producto">4.5. Quitar un producto</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#46-vaciar-el-carrito">4.6. Vaciar el carrito</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#47-redirigir-postredirectget">4.7. Redirigir (POST/Redirect/GET)</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#paso-5-preparar-los-datos-para-la-vista-todo-5">Paso 5 · Preparar los datos para la vista (TODO 5)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#paso-6-la-vista-html-todo-6-a-9">Paso 6 · La vista HTML (TODO 6 a 9)</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#61-arreglar-el-html">6.1. Arreglar el HTML</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#62-mensajes-flash-todo-6">6.2. Mensajes flash (TODO 6)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#63-catalogo-todo-7">6.3. Catálogo (TODO 7)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#64-carrito-vacio-o-tabla-todo-8-y-9">6.4. Carrito vacío o tabla (TODO 8 y 9)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#65-contador-de-la-barra-superior">6.5. Contador de la barra superior</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#7-codigo-completo">7. Código completo</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#8-comprobaciones-finales">8. Comprobaciones finales</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#errores-frecuentes">Errores frecuentes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#9-para-pensar">9. Para pensar</a>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Teoría</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut05-mvc-frameworks/teoria/">Presentación</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut05-mvc-frameworks/teoria/01-mvc-poo/">1-4 · MVC y POO</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut05-mvc-frameworks/teoria/02-composer/">5 · Composer</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut05-mvc-frameworks/teoria/03-codeigniter/">6-10 · Instalación y configuración de CodeIgniter 4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut05-mvc-frameworks/teoria/04-rutas-controladores/">11-12 · Rutas y controladores</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menú de navegación en móvil">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Desarrollo Web en Entorno Servidor 2026/27</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
+          <li class="breadcrumb-item">UT4 · UT4 · COOKIES, SESIONES Y SEGURIDAD</li>
+          <li class="breadcrumb-item">Prácticas</li>
+      <li class="breadcrumb-item active">Resolución paso a paso P04</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="ut04-p04-guia-paso-a-paso-carrito-de-la-compra-con-sesiones">UT04 · P04 · Guía paso a paso: carrito de la compra con sesiones</h1>
+<p><strong>RA/CE:</strong> RA4 – CE a), b) · <strong>Duración estimada:</strong> 1,5 h (resolución guiada en clase) · <strong>Ficheros:</strong> <code>ut04p04.php</code> y <code>catalogo.php</code></p>
+<p>Esta guía resuelve la práctica <strong>en el mismo orden que los <code>TODO</code> de la plantilla</strong>. En cada paso verás:</p>
+<ol>
+<li><strong>Qué queremos conseguir</strong>, en una frase.</li>
+<li><strong>El concepto de programación</strong> que usamos (variable, condicional, bucle, función…).</li>
+<li><strong>El pseudocódigo</strong>: primero se piensa y luego se escribe en PHP.</li>
+<li><strong>El código</strong> y <strong>cómo comprobarlo</strong>.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Antes de empezar</p>
+<p>No intentes escribir todo el fichero de golpe. Termina cada paso, <strong>guarda, recarga el navegador y comprueba</strong> que funciona. Si algo falla, el error estará en lo último que has escrito.</p>
+</div>
+<hr />
+<h2 id="0-la-idea-general">0. La idea general</h2>
+<h3 id="01-que-es-una-sesion">0.1. ¿Qué es una sesión?</h3>
+<p>HTTP <strong>no tiene memoria</strong>: cada petición llega al servidor como si fuera la primera. Para que el carrito «se acuerde» de lo que has añadido, PHP guarda los datos <strong>en el servidor</strong> y le da al navegador una <strong>llave</strong> (la cookie <code>PHPSESSID</code>).</p>
+<p>Piensa en la consigna de una estación:</p>
+<table>
+<thead>
+<tr>
+<th>Consigna</th>
+<th>Sesión en PHP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La taquilla donde dejas la maleta</td>
+<td>Los datos de <code>$_SESSION</code>, guardados en el servidor</td>
+</tr>
+<tr>
+<td>El tique con el número de taquilla</td>
+<td>La cookie <code>PHPSESSID</code> que guarda el navegador</td>
+</tr>
+<tr>
+<td>Enseñar el tique para recuperar la maleta</td>
+<td>El navegador envía la cookie en cada petición y <code>session_start()</code> abre la taquilla correcta</td>
+</tr>
+</tbody>
+</table>
+<p>Por eso, si abres la tienda en una <strong>ventana privada</strong> (sin el tique), ves un carrito distinto.</p>
+<h3 id="02-una-pagina-que-hace-dos-cosas">0.2. Una página que hace dos cosas</h3>
+<p><code>ut04p04.php</code> es <strong>una sola página</strong> que se comporta de forma distinta según cómo le llegue la petición:</p>
+<div class="highlight"><pre><span></span><code>          ┌──────────────── ¿Cómo llega la petición? ────────────────┐
+          │                                                          │
+        POST (se ha pulsado un botón)                        GET (se visita la página)
+          │                                                          │
+  1. Leer la acción (añadir, quitar, vaciar)               1. Calcular las líneas, el total
+  2. Validar los datos                                        y las unidades del carrito
+  3. Cambiar $_SESSION['carrito']                          2. Recoger los mensajes flash
+  4. Guardar un mensaje flash                              3. Pintar el HTML
+  5. Redirigir a la misma página  ──── (el navegador hace un GET) ────►
+</code></pre></div>
+<h3 id="03-el-orden-del-fichero">0.3. El orden del fichero</h3>
+<div class="highlight"><pre><span></span><code>┌──────────────────────────────┐
+│  PHP: lógica (pasos 1 a 5)   │  ← aquí NO se escribe nada en pantalla
+├──────────────────────────────┤
+│  HTML: vista (paso 6)        │  ← aquí solo se muestran datos ya calculados
+└──────────────────────────────┘
+</code></pre></div>
+<p><code>session_start()</code> y <code>header()</code> envían <strong>cabeceras HTTP</strong>, y las cabeceras viajan <strong>antes</strong> que el contenido de la página. En cuanto PHP escribe algo (un <code>echo</code>, un espacio o un salto de línea antes de <code>&lt;?php</code>), las cabeceras ya se han enviado y la redirección deja de funcionar. Esa es la razón de que la lógica vaya arriba y el HTML abajo.</p>
+<hr />
+<h2 id="paso-1-iniciar-la-sesion-todo-1">Paso 1 · Iniciar la sesión (TODO 1)</h2>
+<p><strong>Qué queremos:</strong> abrir la «taquilla» del usuario antes de usar <code>$_SESSION</code>.</p>
+<p><strong>Concepto:</strong> llamar a una <strong>función</strong> pasándole un <strong>array de opciones</strong>.</p>
+<div class="highlight"><pre><span></span><code><span class="x">if (session_status() !== PHP_SESSION_ACTIVE) {</span>
+<span class="x">    session_start([</span>
+<span class="x">        'cookie_httponly' =&gt; true,    // JavaScript no puede leer la cookie</span>
+<span class="x">        'cookie_samesite' =&gt; 'Lax',   // no se envía en formularios de otras webs</span>
+<span class="x">        'use_strict_mode' =&gt; true,    // PHP rechaza identificadores inventados</span>
+<span class="x">    ]);</span>
+<span class="x">}</span>
+<span class="x">$catalogo = require __DIR__ . '/catalogo.php';</span>
+</code></pre></div>
+<ul>
+<li>El <code>if</code> evita iniciar la sesión dos veces si otro fichero ya lo ha hecho.</li>
+<li><code>require</code> <strong>devuelve</strong> lo que hay en el <code>return</code> de <code>catalogo.php</code>, así que <code>$catalogo</code> es un array.</li>
+</ul>
+<p><strong>Comprueba:</strong> abre la página, pulsa F12 → <em>Almacenamiento</em> (<em>Application</em> en Chrome) → <em>Cookies</em>. Debe aparecer <code>PHPSESSID</code> con la marca <strong>HttpOnly</strong>.</p>
+<hr />
+<h2 id="paso-2-funciones-auxiliares-todo-2">Paso 2 · Funciones auxiliares (TODO 2)</h2>
+<p><strong>Concepto:</strong> una <strong>función</strong> es una caja con <strong>entrada</strong> (parámetros) y <strong>salida</strong> (<code>return</code>). La escribimos una vez y la usamos muchas veces.</p>
+<h3 id="21-h-y-euros">2.1. <code>h()</code> y <code>euros()</code></h3>
+<div class="highlight"><pre><span></span><code><span class="x">/** Escapa un texto para mostrarlo en HTML. */</span>
+<span class="x">function h(?string $texto): string</span>
+<span class="x">{</span>
+<span class="x">    return htmlspecialchars($texto ?? '', ENT_QUOTES, 'UTF-8');</span>
+<span class="x">}</span>
+
+<span class="x">/** Formatea un importe con formato español: 1.234,56 € */</span>
+<span class="x">function euros(float $euros): string</span>
+<span class="x">{</span>
+<span class="x">    $resultado = number_format($euros, 2, ',', '.');</span>
+<span class="x">    return $resultado . ' €';</span>
+<span class="x">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Llamada</th>
+<th>Devuelve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>euros(69.9)</code></td>
+<td><code>69,90 €</code></td>
+</tr>
+<tr>
+<td><code>euros(1234.5)</code></td>
+<td><code>1.234,50 €</code></td>
+</tr>
+<tr>
+<td><code>h('Monitor 27"')</code></td>
+<td><code>Monitor 27&amp;quot;</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Corrección respecto a la versión de clase</p>
+<p>En clase <code>euros()</code> devolvía el número sin el símbolo <code>€</code>. Si el símbolo se añade <strong>dentro</strong> de la función, no hay que acordarse de escribirlo en cada sitio del HTML.</p>
+</div>
+<h3 id="22-flash-y-obtenerflash">2.2. <code>flash()</code> y <code>obtenerFlash()</code></h3>
+<p>Un mensaje <em>flash</em> se guarda <strong>antes de redirigir</strong> y se borra <strong>en cuanto se muestra</strong>: aparece una sola vez.</p>
+<div class="highlight"><pre><span></span><code><span class="x">/** Guarda un mensaje para mostrarlo en la siguiente petición. */</span>
+<span class="x">function flash(string $tipo, string $texto): void</span>
+<span class="x">{</span>
+<span class="x">    $_SESSION['flash'][] = ['tipo' =&gt; $tipo, 'texto' =&gt; $texto];</span>
+<span class="x">}</span>
+
+<span class="x">/** Devuelve los mensajes guardados y los borra. */</span>
+<span class="x">function obtenerFlash(): array</span>
+<span class="x">{</span>
+<span class="x">    $mensajes = $_SESSION['flash'] ?? [];</span>
+<span class="x">    unset($_SESSION['flash']);</span>
+<span class="x">    return $mensajes;</span>
+<span class="x">}</span>
+</code></pre></div>
+<ul>
+<li><code>[]</code> <strong>sin índice</strong> añade un elemento <strong>al final</strong> del array.</li>
+<li><code>$_SESSION['flash']</code> es un <strong>array de arrays</strong>: una lista de mensajes, cada uno con su tipo y su texto.</li>
+</ul>
+<p>Traza de <code>$_SESSION['flash']</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Instrucción</th>
+<th><code>$_SESSION['flash']</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(al empezar)</td>
+<td>no existe</td>
+</tr>
+<tr>
+<td><code>flash('success', 'Has añadido 2 × Teclado mecánico.')</code></td>
+<td><code>[ ['tipo'=&gt;'success', 'texto'=&gt;'Has añadido…'] ]</code></td>
+</tr>
+<tr>
+<td><code>obtenerFlash()</code></td>
+<td>no existe (pero la función <strong>devuelve</strong> el mensaje)</td>
+</tr>
+</tbody>
+</table>
+<p><code>tipo</code> es el color de Bulma: <code>success</code> (verde), <code>info</code> (azul), <code>warning</code> (amarillo) o <code>danger</code> (rojo).</p>
+<hr />
+<h2 id="paso-3-crear-el-carrito-todo-3">Paso 3 · Crear el carrito (TODO 3)</h2>
+<p><strong>Qué queremos:</strong> que <code>$_SESSION['carrito']</code> exista siempre, aunque sea vacío.</p>
+<p><strong>Concepto:</strong> <strong>array asociativo</strong> (clave ⇒ valor). En el carrito, la <strong>clave</strong> es el código del producto y el <strong>valor</strong>, las unidades:</p>
+<div class="highlight"><pre><span></span><code><span class="x">// Ejemplo de carrito con 2 teclados y 1 monitor</span>
+<span class="x">['TEC01' =&gt; 2, 'MON03' =&gt; 1]</span>
+</code></pre></div>
+<p>Así no puede haber dos líneas del mismo producto: las claves de un array no se repiten.</p>
+<div class="highlight"><pre><span></span><code><span class="x">$_SESSION['carrito'] = $_SESSION['carrito'] ?? [];</span>
+</code></pre></div>
+<p>El operador <code>??</code> significa «<strong>si existe y no es <code>null</code></strong>, usa lo de la izquierda; <strong>si no</strong>, lo de la derecha». La línea equivale a:</p>
+<div class="highlight"><pre><span></span><code><span class="x">if (!isset($_SESSION['carrito'])) {</span>
+<span class="x">    $_SESSION['carrito'] = [];</span>
+<span class="x">}</span>
+</code></pre></div>
+<details>
+<summary>Forma abreviada</summary>
+<p>PHP también tiene el operador <code>??=</code>: <code>$_SESSION['carrito'] ??= [];</code> hace exactamente lo mismo.</p>
+</details>
+<hr />
+<h2 id="paso-4-procesar-las-acciones-todo-4">Paso 4 · Procesar las acciones (TODO 4)</h2>
+<p>Es el paso más largo. Lo dividimos en partes.</p>
+<h3 id="41-ha-llegado-un-formulario">4.1. ¿Ha llegado un formulario?</h3>
+<p><strong>Concepto:</strong> <strong>condicional</strong> <code>if</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="x">if ($_SERVER['REQUEST_METHOD'] === 'POST') {</span>
+<span class="x">    // … aquí van las acciones …</span>
+<span class="x">}</span>
+</code></pre></div>
+<p>Todo lo que hay dentro <strong>solo se ejecuta al pulsar un botón</strong>. Una visita normal (GET) se lo salta y pasa directamente al paso 5.</p>
+<h3 id="42-leer-los-datos-comunes">4.2. Leer los datos comunes</h3>
+<div class="highlight"><pre><span></span><code><span class="x">    $accion = $_POST['accion'] ?? '';</span>
+<span class="x">    $codigo = $_POST['codigo'] ?? '';</span>
+
+<span class="x">    // El código es válido si es un texto y es una clave del catálogo (lista blanca)</span>
+<span class="x">    $codigoValido = is_string($codigo) &amp;&amp; array_key_exists($codigo, $catalogo);</span>
+</code></pre></div>
+<p><strong>Concepto:</strong> <strong>variable booleana</strong>. <code>$codigoValido</code> vale <code>true</code> o <code>false</code>, y la calculamos <strong>una sola vez</strong> porque la usan <code>anadir</code> y <code>quitar</code>.</p>
+<p><strong>Lista blanca</strong> significa «solo acepto lo que está en esta lista». Los únicos códigos válidos son las claves de <code>$catalogo</code>: <code>TEC01</code>, <code>RAT02</code>, <code>MON03</code>, <code>AUR04</code> y <code>WEB05</code>. Cualquier otro se rechaza.</p>
+<details>
+<summary>¿Por qué <code>is_string()</code>?</summary>
+<p>Un usuario puede modificar el formulario con F12 y enviar <code>codigo[]=TEC01</code>. Entonces <code>$_POST['codigo']</code> es un <strong>array</strong>, no un texto, y <code>array_key_exists()</code> produciría un error fatal. Con <code>is_string()</code> delante, si no es un texto la comprobación se para ahí (el <code>&amp;&amp;</code> no evalúa la segunda parte).</p>
+</details>
+<h3 id="43-elegir-la-accion">4.3. Elegir la acción</h3>
+<p><strong>Concepto:</strong> <strong>condicional múltiple</strong> <code>switch</code>. Equivale a una cadena de <code>if … elseif … else</code>, pero es más fácil de leer cuando se compara <strong>la misma variable</strong> con varios valores.</p>
+<div class="highlight"><pre><span></span><code><span class="x">    switch ($accion) {</span>
+<span class="x">        case 'anadir':</span>
+<span class="x">            // 4.4</span>
+<span class="x">            break;</span>
+<span class="x">        case 'quitar':</span>
+<span class="x">            // 4.5</span>
+<span class="x">            break;</span>
+<span class="x">        case 'vaciar':</span>
+<span class="x">            // 4.6</span>
+<span class="x">            break;</span>
+<span class="x">        default:</span>
+<span class="x">            flash('danger', 'Acción no válida.');</span>
+<span class="x">    }</span>
+</code></pre></div>
+<ul>
+<li><code>break</code> sale del <code>switch</code>. Si se te olvida, PHP sigue ejecutando el <code>case</code> siguiente.</li>
+<li><code>default</code> recoge <strong>cualquier otro valor</strong>, incluida la acción vacía. Por eso no hace falta el <code>if (empty($accion))</code> que dejamos vacío en clase.</li>
+</ul>
+<h3 id="44-anadir-un-producto">4.4. Añadir un producto</h3>
+<p><strong>Pseudocódigo</strong> (escríbelo en el cuaderno antes del PHP):</p>
+<div class="highlight"><pre><span></span><code>leer la cantidad como entero de 1 a 10
+SI el código no es válido
+    mensaje de error «El producto no existe»
+SI NO, SI la cantidad no es válida
+    mensaje de error «La cantidad debe ser…»
+SI NO
+    actual ← unidades que ya hay en el carrito (0 si no está)
+    nueva  ← el menor entre (actual + cantidad) y 20
+    guardar nueva en el carrito
+    añadidas ← nueva − actual
+    SI añadidas = 0 → aviso «Ya tienes el máximo»
+    SI NO          → mensaje «Has añadido N × producto»
+</code></pre></div>
+<p><strong>Código:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="x">        case 'anadir':</span>
+<span class="x">            // Entero de 1 a 10; si no lo es, devuelve false (o null si no llega)</span>
+<span class="x">            $cantidad = filter_input(INPUT_POST, 'cantidad', FILTER_VALIDATE_INT, [</span>
+<span class="x">                'options' =&gt; ['min_range' =&gt; 1, 'max_range' =&gt; 10],</span>
+<span class="x">            ]);</span>
+
+<span class="x">            if (!$codigoValido) {</span>
+<span class="x">                flash('danger', 'El producto no existe.');</span>
+<span class="x">            } elseif ($cantidad === false || $cantidad === null) {</span>
+<span class="x">                flash('danger', 'La cantidad debe ser un número entero entre 1 y 10.');</span>
+<span class="x">            } else {</span>
+<span class="x">                $nombre = $catalogo[$codigo]['nombre'];</span>
+<span class="x">                $actual = $_SESSION['carrito'][$codigo] ?? 0;          // lo que ya había</span>
+<span class="x">                $nueva  = min($actual + $cantidad, MAX_POR_PRODUCTO);  // nunca más de 20</span>
+<span class="x">                $_SESSION['carrito'][$codigo] = $nueva;</span>
+
+<span class="x">                $anadidas = $nueva - $actual;</span>
+<span class="x">                if ($anadidas === 0) {</span>
+<span class="x">                    flash('warning', 'Ya tienes el máximo de ' . MAX_POR_PRODUCTO . " unidades de $nombre.");</span>
+<span class="x">                } else {</span>
+<span class="x">                    flash('success', "Has añadido $anadidas × $nombre.");</span>
+<span class="x">                }</span>
+<span class="x">            }</span>
+<span class="x">            break;</span>
+</code></pre></div>
+<p>Y al principio del fichero, debajo del <code>require</code>, la <strong>constante</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">const MAX_POR_PRODUCTO = 20;</span>
+</code></pre></div>
+<p><strong>Conceptos de este bloque:</strong></p>
+<ul>
+<li><strong>Validar antes de usar.</strong> Primero se comprueban los datos y solo después se toca el carrito.</li>
+<li>
+<p><strong><code>filter_input()</code></strong> devuelve tres tipos de resultado:</p>
+<table>
+<thead>
+<tr>
+<th>Lo que envía el formulario</th>
+<th><code>$cantidad</code> vale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3</code></td>
+<td><code>3</code> (un <strong>entero</strong>, no el texto <code>"3"</code>)</td>
+</tr>
+<tr>
+<td><code>25</code>, <code>0</code>, <code>-1</code>, <code>abc</code>, <code>2.5</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td>No envía el campo</td>
+<td><code>null</code></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Valor por defecto con <code>??</code>:</strong> si el producto no está en el carrito, <code>$actual</code> vale <code>0</code>.</p>
+</li>
+<li><strong><code>min()</code></strong> devuelve el menor de sus argumentos: así <strong>acotamos</strong> el resultado a 20 sin escribir otro <code>if</code>.</li>
+<li><strong>Constante:</strong> el 20 se escribe una sola vez. Si mañana el límite cambia, se cambia en un único sitio.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Fallos de la versión de clase</p>
+<p><div class="highlight"><pre><span></span><code><span class="x">case 'anadir':</span>
+<span class="x">    echo "añadido";                      // ❌ escribe en pantalla antes del header()</span>
+<span class="x">    $cod = $_POST['codigo'];             // ❌ sin validar: acepta códigos inventados</span>
+<span class="x">    $cant = $_POST['cantidad'];          // ❌ sin validar y es un texto, no un entero</span>
+<span class="x">    $_SESSION['carrito'][$cod] = $cant;  // ❌ sustituye las unidades en lugar de sumarlas</span>
+</code></pre></div>
+Con esta versión, si añades 2 teclados y luego 1, el carrito muestra <strong>1</strong>, no 3. Y si alguien envía <code>codigo=PATATA</code>, aparece una línea que no existe en el catálogo.</p>
+</div>
+<h3 id="45-quitar-un-producto">4.5. Quitar un producto</h3>
+<div class="highlight"><pre><span></span><code><span class="x">        case 'quitar':</span>
+<span class="x">            if ($codigoValido &amp;&amp; isset($_SESSION['carrito'][$codigo])) {</span>
+<span class="x">                unset($_SESSION['carrito'][$codigo]);</span>
+<span class="x">                flash('info', "Has quitado {$catalogo[$codigo]['nombre']} del carrito.");</span>
+<span class="x">            }</span>
+<span class="x">            break;</span>
+</code></pre></div>
+<p><code>unset()</code> <strong>elimina una clave</strong> del array: la línea desaparece entera.</p>
+<h3 id="46-vaciar-el-carrito">4.6. Vaciar el carrito</h3>
+<div class="highlight"><pre><span></span><code><span class="x">        case 'vaciar':</span>
+<span class="x">            $_SESSION['carrito'] = [];</span>
+<span class="x">            flash('info', 'Has vaciado el carrito.');</span>
+<span class="x">            break;</span>
+</code></pre></div>
+<p>Se <strong>reasigna</strong> un array vacío. No uses <code>unset($_SESSION['carrito'])</code>: el carrito tiene que seguir existiendo, aunque esté vacío.</p>
+<h3 id="47-redirigir-postredirectget">4.7. Redirigir (POST/Redirect/GET)</h3>
+<p>Fuera del <code>switch</code>, pero <strong>dentro</strong> del <code>if</code> del POST:</p>
+<div class="highlight"><pre><span></span><code><span class="x">    // POST/Redirect/GET: al recargar (F5) no se repite la acción</span>
+<span class="x">    header('Location: ' . $_SERVER['SCRIPT_NAME']);</span>
+<span class="x">    exit;</span>
+<span class="x">}</span>
+</code></pre></div>
+<ul>
+<li>Sin redirección, al pulsar F5 el navegador <strong>reenvía el POST</strong> y vuelve a añadir los productos.</li>
+<li>Con redirección, la última petición es un GET; recargar solo vuelve a mostrar la página.</li>
+<li><code>exit</code> detiene el script: después de redirigir no tiene sentido seguir generando HTML.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Cuaderno: traza del carrito</p>
+<p>Completa la tabla <strong>sin ejecutar el programa</strong>. Después compruébala en el navegador.</p>
+<table>
+<thead>
+<tr>
+<th>Acción</th>
+<th>¿Se acepta?</th>
+<th><code>$_SESSION['carrito']</code> después</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(inicio)</td>
+<td>—</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td>Añadir 2 × <code>TEC01</code></td>
+<td>Sí</td>
+<td><code>['TEC01' =&gt; 2]</code></td>
+</tr>
+<tr>
+<td>Añadir 1 × <code>MON03</code></td>
+<td>Sí</td>
+<td><code>['TEC01' =&gt; 2, 'MON03' =&gt; 1]</code></td>
+</tr>
+<tr>
+<td>Añadir 1 × <code>TEC01</code></td>
+<td>Sí (se <strong>suma</strong>)</td>
+<td><code>['TEC01' =&gt; 3, 'MON03' =&gt; 1]</code></td>
+</tr>
+<tr>
+<td>Quitar <code>MON03</code></td>
+<td>Sí</td>
+<td><code>['TEC01' =&gt; 3]</code></td>
+</tr>
+<tr>
+<td>Añadir 25 × <code>RAT02</code></td>
+<td><strong>No</strong>: 25 no está entre 1 y 10</td>
+<td><code>['TEC01' =&gt; 3]</code></td>
+</tr>
+</tbody>
+</table>
+<p>La última fila tiene trampa: no se añaden 20 ratones. La cantidad <strong>no supera la validación</strong> y el carrito no cambia.</p>
+</div>
+<hr />
+<h2 id="paso-5-preparar-los-datos-para-la-vista-todo-5">Paso 5 · Preparar los datos para la vista (TODO 5)</h2>
+<p><strong>Qué queremos:</strong> dejar calculado <strong>todo</strong> lo que va a mostrar el HTML: una línea por producto, el total en euros y el número total de unidades.</p>
+<p><strong>Conceptos:</strong> <strong>bucle</strong> <code>foreach</code> y <strong>acumuladores</strong>. Un acumulador es una variable que <strong>empieza en 0</strong> y a la que <strong>se le suma algo en cada vuelta</strong>.</p>
+<div class="highlight"><pre><span></span><code><span class="x">$totalUnidades = 0;      // acumulador de unidades</span>
+<span class="x">$total = 0.0;            // acumulador de euros</span>
+<span class="x">$lineasCarrito = [];     // aquí guardamos una línea por producto</span>
+
+<span class="x">foreach ($_SESSION['carrito'] as $codigo =&gt; $cantidad) {</span>
+<span class="x">    if (!isset($catalogo[$codigo])) {</span>
+<span class="x">        continue;   // por si un producto ya no está en el catálogo</span>
+<span class="x">    }</span>
+<span class="x">    $subtotal = $cantidad * $catalogo[$codigo]['precio'];</span>
+<span class="x">    $totalUnidades += $cantidad;</span>
+<span class="x">    $total += $subtotal;</span>
+
+<span class="x">    $lineasCarrito[$codigo] = [</span>
+<span class="x">        'nombre'   =&gt; $catalogo[$codigo]['nombre'],</span>
+<span class="x">        'precio'   =&gt; $catalogo[$codigo]['precio'],</span>
+<span class="x">        'cantidad' =&gt; $cantidad,</span>
+<span class="x">        'subtotal' =&gt; $subtotal,</span>
+<span class="x">    ];</span>
+<span class="x">}</span>
+
+<span class="x">$mensajes = obtenerFlash();</span>
+</code></pre></div>
+<ul>
+<li><code>continue</code> salta a la <strong>siguiente vuelta</strong> del bucle sin ejecutar el resto.</li>
+<li><code>$lineasCarrito</code> es un <strong>array de arrays</strong>: cada línea guarda <strong>por separado</strong> los datos que pintaremos en cada columna de la tabla.</li>
+<li><code>obtenerFlash()</code> se llama <strong>una sola vez</strong>, aquí. Si la llamaras dos veces, la segunda devolvería un array vacío.</li>
+</ul>
+<p>Traza del bucle con el carrito <code>['TEC01' =&gt; 3, 'RAT02' =&gt; 2]</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Vuelta</th>
+<th><code>$codigo</code></th>
+<th><code>$cantidad</code></th>
+<th><code>$subtotal</code></th>
+<th><code>$totalUnidades</code></th>
+<th><code>$total</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(antes)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>TEC01</code></td>
+<td>3</td>
+<td>209.70</td>
+<td>3</td>
+<td>209.70</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>RAT02</code></td>
+<td>2</td>
+<td>49.00</td>
+<td>5</td>
+<td>258.70</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Fallos de la versión de clase</p>
+<p><div class="highlight"><pre><span></span><code><span class="x">$lineasCarrito[$codigo] = $catalogo[$codigo]['nombre'] . $cantidad . $subtotal;</span>
+</code></pre></div>
+El punto <code>.</code> <strong>concatena</strong>: la línea queda como el texto <code>"Teclado mecánico3209.7"</code>, imposible de repartir en columnas. Además, a <code>$total</code> nunca se le sumaba nada, así que el total siempre valía 0.</p>
+</div>
+<hr />
+<h2 id="paso-6-la-vista-html-todo-6-a-9">Paso 6 · La vista HTML (TODO 6 a 9)</h2>
+<p><strong>Concepto:</strong> <strong>sintaxis alternativa</strong> de PHP para mezclar con HTML. Es igual que la normal, pero cambia la llave <code>{</code> por los dos puntos <code>:</code> y la llave <code>}</code> por <code>endforeach;</code> o <code>endif;</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$lista</span> <span class="k">as</span> <span class="nv">$elemento</span><span class="p">)</span> <span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    … HTML que se repite …</span>
+<span class="cp">&lt;?php</span> <span class="k">endforeach</span><span class="p">;</span> <span class="cp">?&gt;</span>
+
+<span class="cp">&lt;?php</span> <span class="k">if</span> <span class="p">(</span><span class="nv">$condicion</span><span class="p">)</span> <span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    … HTML si se cumple …</span>
+<span class="cp">&lt;?php</span> <span class="k">else</span> <span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    … HTML si no se cumple …</span>
+<span class="cp">&lt;?php</span> <span class="k">endif</span><span class="p">;</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<p><code>&lt;?= $variable ?&gt;</code> es la forma corta de <code>&lt;?php echo $variable; ?&gt;</code>.</p>
+<p><strong>Regla de oro:</strong> todo texto que venga de datos se muestra con <code>h()</code>; todo importe, con <code>euros()</code>.</p>
+<h3 id="61-arreglar-el-html">6.1. Arreglar el HTML</h3>
+<p>La plantilla de clase quedó con algunos restos que hay que corregir:</p>
+<table>
+<thead>
+<tr>
+<th>Dónde</th>
+<th>Está escrito</th>
+<th>Debe ser</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;nav&gt;</code></td>
+<td><code>class="navbarTeclado mecánico-brand"</code></td>
+<td><code>class="navbar-brand"</code></td>
+</tr>
+<tr>
+<td>Contador del carrito</td>
+<td>La palabra <code>quitar</code> junto al icono</td>
+<td>Solo el icono y el contador</td>
+</tr>
+<tr>
+<td>Debajo de <code>&lt;/nav&gt;</code></td>
+<td><code>&lt;input type="hidden" name="codigo" value="TEC01"&gt;</code> suelto</td>
+<td>Se borra: fuera de un formulario no hace nada</td>
+</tr>
+<tr>
+<td>Mensaje de ejemplo</td>
+<td><code>class="noTeclado mecánicotification …"</code></td>
+<td>Se sustituye por el bucle del paso 6.2</td>
+</tr>
+<tr>
+<td><code>&lt;tfoot&gt;</code></td>
+<td><code>&lt;/th&gt;&lt;/th&gt;</code> repetido</td>
+<td>Un solo <code>&lt;/th&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-mensajes-flash-todo-6">6.2. Mensajes flash (TODO 6)</h3>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$mensajes</span> <span class="k">as</span> <span class="nv">$mensaje</span><span class="p">)</span> <span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;div class="notification is-</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">h</span><span class="p">(</span><span class="nv">$mensaje</span><span class="p">[</span><span class="s1">'tipo'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x"> is-light"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">h</span><span class="p">(</span><span class="nv">$mensaje</span><span class="p">[</span><span class="s1">'texto'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;/div&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">endforeach</span><span class="p">;</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<p>Si no hay mensajes, <code>$mensajes</code> es un array vacío y el bucle no da ninguna vuelta: no se pinta nada.</p>
+<h3 id="63-catalogo-todo-7">6.3. Catálogo (TODO 7)</h3>
+<p>Ya lo teníamos casi hecho en clase. Solo faltaba <strong>escapar</strong> y <strong>formatear</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">&lt;p class="has-text-weight-semibold"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">h</span><span class="p">(</span><span class="nv">$producto</span><span class="p">[</span><span class="s1">'nombre'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;/p&gt;</span>
+<span class="x">&lt;p class="has-text-grey"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">euros</span><span class="p">(</span><span class="nv">$producto</span><span class="p">[</span><span class="s1">'precio'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;/p&gt;</span>
+<span class="x">…</span>
+<span class="x">&lt;input type="hidden" name="codigo" value="</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">h</span><span class="p">(</span><span class="nv">$clave</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">"&gt;</span>
+</code></pre></div>
+<p>Sin <code>h()</code>, el producto <code>Monitor 27"</code> rompería el HTML: las comillas cerrarían antes de tiempo el atributo <code>value</code>.</p>
+<h3 id="64-carrito-vacio-o-tabla-todo-8-y-9">6.4. Carrito vacío o tabla (TODO 8 y 9)</h3>
+<p><strong>Concepto:</strong> <code>if … else</code>. Se muestra <strong>o</strong> el aviso <strong>o</strong> la tabla, nunca los dos.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span> <span class="k">if</span> <span class="p">(</span><span class="k">empty</span><span class="p">(</span><span class="nv">$lineasCarrito</span><span class="p">))</span> <span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;div class="notification"&gt;Tu carrito está vacío.&lt;/div&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">else</span> <span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">    &lt;table class="table is-fullwidth is-striped"&gt;</span>
+<span class="x">        &lt;thead&gt;</span>
+<span class="x">        &lt;tr&gt;&lt;th&gt;Producto&lt;/th&gt;&lt;th class="has-text-right"&gt;Ud.&lt;/th&gt;&lt;th class="has-text-right"&gt;Subtotal&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;</span>
+<span class="x">        &lt;/thead&gt;</span>
+<span class="x">        &lt;tbody&gt;</span>
+<span class="x">        </span><span class="cp">&lt;?php</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$lineasCarrito</span> <span class="k">as</span> <span class="nv">$codigo</span> <span class="o">=&gt;</span> <span class="nv">$linea</span><span class="p">)</span> <span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">        &lt;tr&gt;</span>
+<span class="x">            &lt;td&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">h</span><span class="p">(</span><span class="nv">$linea</span><span class="p">[</span><span class="s1">'nombre'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;br&gt;&lt;small class="has-text-grey"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">euros</span><span class="p">(</span><span class="nv">$linea</span><span class="p">[</span><span class="s1">'precio'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;/small&gt;&lt;/td&gt;</span>
+<span class="x">            &lt;td class="has-text-right"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$linea</span><span class="p">[</span><span class="s1">'cantidad'</span><span class="p">]</span> <span class="cp">?&gt;</span><span class="x">&lt;/td&gt;</span>
+<span class="x">            &lt;td class="has-text-right"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">euros</span><span class="p">(</span><span class="nv">$linea</span><span class="p">[</span><span class="s1">'subtotal'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;/td&gt;</span>
+<span class="x">            &lt;td&gt;</span>
+<span class="x">                &lt;form method="post"&gt;</span>
+<span class="x">                    &lt;input type="hidden" name="accion" value="quitar"&gt;</span>
+<span class="x">                    &lt;input type="hidden" name="codigo" value="</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">h</span><span class="p">(</span><span class="nv">$codigo</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">"&gt;</span>
+<span class="x">                    &lt;button class="button is-small is-danger is-light" title="Quitar"&gt;&lt;i class="fa fa-trash"&gt;&lt;/i&gt;&lt;/button&gt;</span>
+<span class="x">                &lt;/form&gt;</span>
+<span class="x">            &lt;/td&gt;</span>
+<span class="x">        &lt;/tr&gt;</span>
+<span class="x">        </span><span class="cp">&lt;?php</span> <span class="k">endforeach</span><span class="p">;</span> <span class="cp">?&gt;</span>
+<span class="x">        &lt;/tbody&gt;</span>
+<span class="x">        &lt;tfoot&gt;</span>
+<span class="x">        &lt;tr&gt;&lt;th&gt;Total&lt;/th&gt;&lt;th class="has-text-right"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$totalUnidades</span> <span class="cp">?&gt;</span><span class="x">&lt;/th&gt;&lt;th class="has-text-right"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">euros</span><span class="p">(</span><span class="nv">$total</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;</span>
+<span class="x">        &lt;/tfoot&gt;</span>
+<span class="x">    &lt;/table&gt;</span>
+<span class="x">    &lt;form method="post"&gt;</span>
+<span class="x">        &lt;input type="hidden" name="accion" value="vaciar"&gt;</span>
+<span class="x">        &lt;button class="button is-light is-fullwidth"&gt;&lt;i class="fa fa-times mr-2"&gt;&lt;/i&gt; Vaciar carrito&lt;/button&gt;</span>
+<span class="x">    &lt;/form&gt;</span>
+<span class="cp">&lt;?php</span> <span class="k">endif</span><span class="p">;</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<ul>
+<li>En clase, las filas tenían los datos <strong>escritos a mano</strong> (<code>Teclado mecánico</code>, <code>2</code>, <code>139,80 €</code>). Ahora cada celda usa <code>$linea</code>.</li>
+<li>El botón <strong>Quitar</strong> envía el código <strong>de esa fila</strong> (<code>$codigo</code>), no siempre <code>TEC01</code>.</li>
+<li>El botón <strong>Vaciar</strong> va <strong>dentro</strong> del <code>else</code>: con el carrito vacío no tiene sentido.</li>
+</ul>
+<h3 id="65-contador-de-la-barra-superior">6.5. Contador de la barra superior</h3>
+<div class="highlight"><pre><span></span><code><span class="x">&lt;span class="tag is-warning is-rounded"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$totalUnidades</span> <span class="cp">?&gt;</span><span class="x">&lt;/span&gt;</span>
+</code></pre></div>
+<p>Usa el acumulador del paso 5. Por eso los cálculos se hacen <strong>antes</strong> del HTML: la barra está al principio de la página y necesita el dato ya calculado.</p>
+<hr />
+<h2 id="7-codigo-completo">7. Código completo</h2>
+<details>
+<summary><code>ut04p04.php</code> terminado</summary>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="sd">/**</span>
+<span class="sd"> * UT04 · P04: Carrito de la compra con sesiones</span>
+<span class="sd"> * RA4 – CE a), b)</span>
+<span class="sd"> */</span>
+
+<span class="c1">// PASO 1 · Iniciar la sesión con una configuración segura</span>
+<span class="k">if</span> <span class="p">(</span><span class="nb">session_status</span><span class="p">()</span> <span class="o">!==</span> <span class="nx">PHP_SESSION_ACTIVE</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">session_start</span><span class="p">([</span>
+        <span class="s1">'cookie_httponly'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">,</span>
+        <span class="s1">'cookie_samesite'</span> <span class="o">=&gt;</span> <span class="s1">'Lax'</span><span class="p">,</span>
+        <span class="s1">'use_strict_mode'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">,</span>
+    <span class="p">]);</span>
+<span class="p">}</span>
+<span class="nv">$catalogo</span> <span class="o">=</span> <span class="k">require</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s1">'/catalogo.php'</span><span class="p">;</span>
+
+<span class="k">const</span> <span class="no">MAX_POR_PRODUCTO</span> <span class="o">=</span> <span class="mi">20</span><span class="p">;</span>
+
+<span class="c1">// PASO 2 · Funciones auxiliares</span>
+
+<span class="sd">/** Escapa un texto para mostrarlo en HTML. */</span>
+<span class="k">function</span> <span class="nf">h</span><span class="p">(</span><span class="o">?</span><span class="nx">string</span> <span class="nv">$texto</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
+<span class="p">{</span>
+    <span class="k">return</span> <span class="nb">htmlspecialchars</span><span class="p">(</span><span class="nv">$texto</span> <span class="o">??</span> <span class="s1">''</span><span class="p">,</span> <span class="nx">ENT_QUOTES</span><span class="p">,</span> <span class="s1">'UTF-8'</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="sd">/** Formatea un importe con formato español: 1.234,56 € */</span>
+<span class="k">function</span> <span class="nf">euros</span><span class="p">(</span><span class="nx">float</span> <span class="nv">$euros</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
+<span class="p">{</span>
+    <span class="nv">$resultado</span> <span class="o">=</span> <span class="nb">number_format</span><span class="p">(</span><span class="nv">$euros</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">','</span><span class="p">,</span> <span class="s1">'.'</span><span class="p">);</span>
+    <span class="k">return</span> <span class="nv">$resultado</span> <span class="o">.</span> <span class="s1">' €'</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="sd">/** Guarda un mensaje para mostrarlo en la siguiente petición. */</span>
+<span class="k">function</span> <span class="nf">flash</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$tipo</span><span class="p">,</span> <span class="nx">string</span> <span class="nv">$texto</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span>
+<span class="p">{</span>
+    <span class="nv">$_SESSION</span><span class="p">[</span><span class="s1">'flash'</span><span class="p">][]</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'tipo'</span> <span class="o">=&gt;</span> <span class="nv">$tipo</span><span class="p">,</span> <span class="s1">'texto'</span> <span class="o">=&gt;</span> <span class="nv">$texto</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="sd">/** Devuelve los mensajes guardados y los borra. */</span>
+<span class="k">function</span> <span class="nf">obtenerFlash</span><span class="p">()</span><span class="o">:</span> <span class="k">array</span>
+<span class="p">{</span>
+    <span class="nv">$mensajes</span> <span class="o">=</span> <span class="nv">$_SESSION</span><span class="p">[</span><span class="s1">'flash'</span><span class="p">]</span> <span class="o">??</span> <span class="p">[];</span>
+    <span class="nb">unset</span><span class="p">(</span><span class="nv">$_SESSION</span><span class="p">[</span><span class="s1">'flash'</span><span class="p">]);</span>
+    <span class="k">return</span> <span class="nv">$mensajes</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// PASO 3 · El carrito: código del producto =&gt; unidades</span>
+<span class="nv">$_SESSION</span><span class="p">[</span><span class="s1">'carrito'</span><span class="p">]</span> <span class="o">=</span> <span class="nv">$_SESSION</span><span class="p">[</span><span class="s1">'carrito'</span><span class="p">]</span> <span class="o">??</span> <span class="p">[];</span>
+
+<span class="c1">// PASO 4 · Procesar las acciones (POST) y redirigir</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$_SERVER</span><span class="p">[</span><span class="s1">'REQUEST_METHOD'</span><span class="p">]</span> <span class="o">===</span> <span class="s1">'POST'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$accion</span> <span class="o">=</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'accion'</span><span class="p">]</span> <span class="o">??</span> <span class="s1">''</span><span class="p">;</span>
+    <span class="nv">$codigo</span> <span class="o">=</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'codigo'</span><span class="p">]</span> <span class="o">??</span> <span class="s1">''</span><span class="p">;</span>
+
+    <span class="c1">// El código es válido si es un texto y es una clave del catálogo (lista blanca)</span>
+    <span class="nv">$codigoValido</span> <span class="o">=</span> <span class="nb">is_string</span><span class="p">(</span><span class="nv">$codigo</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="nb">array_key_exists</span><span class="p">(</span><span class="nv">$codigo</span><span class="p">,</span> <span class="nv">$catalogo</span><span class="p">);</span>
+
+    <span class="k">switch</span> <span class="p">(</span><span class="nv">$accion</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">case</span> <span class="s1">'anadir'</span><span class="o">:</span>
+            <span class="c1">// Entero de 1 a 10; si no lo es, devuelve false (o null si no llega)</span>
+            <span class="nv">$cantidad</span> <span class="o">=</span> <span class="nb">filter_input</span><span class="p">(</span><span class="nx">INPUT_POST</span><span class="p">,</span> <span class="s1">'cantidad'</span><span class="p">,</span> <span class="nx">FILTER_VALIDATE_INT</span><span class="p">,</span> <span class="p">[</span>
+                <span class="s1">'options'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'min_range'</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'max_range'</span> <span class="o">=&gt;</span> <span class="mi">10</span><span class="p">],</span>
+            <span class="p">]);</span>
+
+            <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$codigoValido</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nx">flash</span><span class="p">(</span><span class="s1">'danger'</span><span class="p">,</span> <span class="s1">'El producto no existe.'</span><span class="p">);</span>
+            <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$cantidad</span> <span class="o">===</span> <span class="k">false</span> <span class="o">||</span> <span class="nv">$cantidad</span> <span class="o">===</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nx">flash</span><span class="p">(</span><span class="s1">'danger'</span><span class="p">,</span> <span class="s1">'La cantidad debe ser un número entero entre 1 y 10.'</span><span class="p">);</span>
+            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                <span class="nv">$nombre</span> <span class="o">=</span> <span class="nv">$catalogo</span><span class="p">[</span><span class="nv">$codigo</span><span class="p">][</span><span class="s1">'nombre'</span><span class="p">];</span>
+                <span class="nv">$actual</span> <span class="o">=</span> <span class="nv">$_SESSION</span><span class="p">[</span><span class="s1">'carrito'</span><span class="p">][</span><span class="nv">$codigo</span><span class="p">]</span> <span class="o">??</span> <span class="mi">0</span><span class="p">;</span>          <span class="c1">// lo que ya había</span>
+                <span class="nv">$nueva</span>  <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nv">$actual</span> <span class="o">+</span> <span class="nv">$cantidad</span><span class="p">,</span> <span class="nx">MAX_POR_PRODUCTO</span><span class="p">);</span>  <span class="c1">// nunca más de 20</span>
+                <span class="nv">$_SESSION</span><span class="p">[</span><span class="s1">'carrito'</span><span class="p">][</span><span class="nv">$codigo</span><span class="p">]</span> <span class="o">=</span> <span class="nv">$nueva</span><span class="p">;</span>
+
+                <span class="nv">$anadidas</span> <span class="o">=</span> <span class="nv">$nueva</span> <span class="o">-</span> <span class="nv">$actual</span><span class="p">;</span>
+                <span class="k">if</span> <span class="p">(</span><span class="nv">$anadidas</span> <span class="o">===</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="nx">flash</span><span class="p">(</span><span class="s1">'warning'</span><span class="p">,</span> <span class="s1">'Ya tienes el máximo de '</span> <span class="o">.</span> <span class="nx">MAX_POR_PRODUCTO</span> <span class="o">.</span> <span class="s2">" unidades de </span><span class="si">$nombre</span><span class="s2">."</span><span class="p">);</span>
+                <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                    <span class="nx">flash</span><span class="p">(</span><span class="s1">'success'</span><span class="p">,</span> <span class="s2">"Has añadido </span><span class="si">$anadidas</span><span class="s2"> × </span><span class="si">$nombre</span><span class="s2">."</span><span class="p">);</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+            <span class="k">break</span><span class="p">;</span>
+
+        <span class="k">case</span> <span class="s1">'quitar'</span><span class="o">:</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$codigoValido</span> <span class="o">&amp;&amp;</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_SESSION</span><span class="p">[</span><span class="s1">'carrito'</span><span class="p">][</span><span class="nv">$codigo</span><span class="p">]))</span> <span class="p">{</span>
+                <span class="nb">unset</span><span class="p">(</span><span class="nv">$_SESSION</span><span class="p">[</span><span class="s1">'carrito'</span><span class="p">][</span><span class="nv">$codigo</span><span class="p">]);</span>
+                <span class="nx">flash</span><span class="p">(</span><span class="s1">'info'</span><span class="p">,</span> <span class="s2">"Has quitado </span><span class="si">{</span><span class="nv">$catalogo</span><span class="p">[</span><span class="nv">$codigo</span><span class="p">][</span><span class="s1">'nombre'</span><span class="p">]</span><span class="si">}</span><span class="s2"> del carrito."</span><span class="p">);</span>
+            <span class="p">}</span>
+            <span class="k">break</span><span class="p">;</span>
+
+        <span class="k">case</span> <span class="s1">'vaciar'</span><span class="o">:</span>
+            <span class="nv">$_SESSION</span><span class="p">[</span><span class="s1">'carrito'</span><span class="p">]</span> <span class="o">=</span> <span class="p">[];</span>
+            <span class="nx">flash</span><span class="p">(</span><span class="s1">'info'</span><span class="p">,</span> <span class="s1">'Has vaciado el carrito.'</span><span class="p">);</span>
+            <span class="k">break</span><span class="p">;</span>
+
+        <span class="k">default</span><span class="o">:</span>
+            <span class="nx">flash</span><span class="p">(</span><span class="s1">'danger'</span><span class="p">,</span> <span class="s1">'Acción no válida.'</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="c1">// POST/Redirect/GET: al recargar (F5) no se repite la acción</span>
+    <span class="nb">header</span><span class="p">(</span><span class="s1">'Location: '</span> <span class="o">.</span> <span class="nv">$_SERVER</span><span class="p">[</span><span class="s1">'SCRIPT_NAME'</span><span class="p">]);</span>
+    <span class="k">exit</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// PASO 5 · Preparar los datos para la vista</span>
+<span class="nv">$totalUnidades</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="nv">$total</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">;</span>
+<span class="nv">$lineasCarrito</span> <span class="o">=</span> <span class="p">[];</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$_SESSION</span><span class="p">[</span><span class="s1">'carrito'</span><span class="p">]</span> <span class="k">as</span> <span class="nv">$codigo</span> <span class="o">=&gt;</span> <span class="nv">$cantidad</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nb">isset</span><span class="p">(</span><span class="nv">$catalogo</span><span class="p">[</span><span class="nv">$codigo</span><span class="p">]))</span> <span class="p">{</span>
+        <span class="k">continue</span><span class="p">;</span>   <span class="c1">// por si un producto ya no está en el catálogo</span>
+    <span class="p">}</span>
+    <span class="nv">$subtotal</span> <span class="o">=</span> <span class="nv">$cantidad</span> <span class="o">*</span> <span class="nv">$catalogo</span><span class="p">[</span><span class="nv">$codigo</span><span class="p">][</span><span class="s1">'precio'</span><span class="p">];</span>
+    <span class="nv">$totalUnidades</span> <span class="o">+=</span> <span class="nv">$cantidad</span><span class="p">;</span>
+    <span class="nv">$total</span> <span class="o">+=</span> <span class="nv">$subtotal</span><span class="p">;</span>
+
+    <span class="nv">$lineasCarrito</span><span class="p">[</span><span class="nv">$codigo</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s1">'nombre'</span>   <span class="o">=&gt;</span> <span class="nv">$catalogo</span><span class="p">[</span><span class="nv">$codigo</span><span class="p">][</span><span class="s1">'nombre'</span><span class="p">],</span>
+        <span class="s1">'precio'</span>   <span class="o">=&gt;</span> <span class="nv">$catalogo</span><span class="p">[</span><span class="nv">$codigo</span><span class="p">][</span><span class="s1">'precio'</span><span class="p">],</span>
+        <span class="s1">'cantidad'</span> <span class="o">=&gt;</span> <span class="nv">$cantidad</span><span class="p">,</span>
+        <span class="s1">'subtotal'</span> <span class="o">=&gt;</span> <span class="nv">$subtotal</span><span class="p">,</span>
+    <span class="p">];</span>
+<span class="p">}</span>
+
+<span class="nv">$mensajes</span> <span class="o">=</span> <span class="nx">obtenerFlash</span><span class="p">();</span>
+<span class="cp">?&gt;</span>
+<span class="x">&lt;!DOCTYPE html&gt;</span>
+<span class="x">&lt;html lang="es"&gt;</span>
+
+<span class="x">&lt;head&gt;</span>
+<span class="x">    &lt;meta charset="UTF-8"&gt;</span>
+<span class="x">    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span>
+<span class="x">    &lt;title&gt;UT04 · P04: Carrito de la compra&lt;/title&gt;</span>
+<span class="x">    &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"&gt;</span>
+<span class="x">    &lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"&gt;</span>
+<span class="x">&lt;/head&gt;</span>
+
+<span class="x">&lt;body&gt;</span>
+<span class="x">&lt;nav class="navbar is-dark"&gt;</span>
+<span class="x">    &lt;div class="navbar-brand"&gt;</span>
+<span class="x">        &lt;span class="navbar-item has-text-weight-bold"&gt;&lt;i class="fa fa-desktop mr-2"&gt;&lt;/i&gt; TecnoAlbares&lt;/span&gt;</span>
+<span class="x">    &lt;/div&gt;</span>
+<span class="x">    &lt;div class="navbar-end"&gt;</span>
+<span class="x">        &lt;span class="navbar-item"&gt;</span>
+<span class="x">            &lt;i class="fa fa-shopping-cart mr-2"&gt;&lt;/i&gt;</span>
+<span class="x">            &lt;span class="tag is-warning is-rounded"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$totalUnidades</span> <span class="cp">?&gt;</span><span class="x">&lt;/span&gt;</span>
+<span class="x">        &lt;/span&gt;</span>
+<span class="x">    &lt;/div&gt;</span>
+<span class="x">&lt;/nav&gt;</span>
+
+<span class="x">&lt;section class="section"&gt;</span>
+<span class="x">    &lt;div class="container"&gt;</span>
+<span class="x">        &lt;!-- PASO 6.2 · Mensajes flash --&gt;</span>
+<span class="x">        </span><span class="cp">&lt;?php</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$mensajes</span> <span class="k">as</span> <span class="nv">$mensaje</span><span class="p">)</span> <span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">            &lt;div class="notification is-</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">h</span><span class="p">(</span><span class="nv">$mensaje</span><span class="p">[</span><span class="s1">'tipo'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x"> is-light"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">h</span><span class="p">(</span><span class="nv">$mensaje</span><span class="p">[</span><span class="s1">'texto'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;/div&gt;</span>
+<span class="x">        </span><span class="cp">&lt;?php</span> <span class="k">endforeach</span><span class="p">;</span> <span class="cp">?&gt;</span>
+
+<span class="x">        &lt;div class="columns"&gt;</span>
+<span class="x">            &lt;!-- PASO 6.3 · Catálogo --&gt;</span>
+<span class="x">            &lt;div class="column is-7"&gt;</span>
+<span class="x">                &lt;h2 class="title is-4"&gt;Catálogo&lt;/h2&gt;</span>
+<span class="x">                </span><span class="cp">&lt;?php</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$catalogo</span> <span class="k">as</span> <span class="nv">$clave</span> <span class="o">=&gt;</span> <span class="nv">$producto</span><span class="p">)</span> <span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">                &lt;div class="box"&gt;</span>
+<span class="x">                    &lt;form method="post" class="is-flex is-align-items-center is-justify-content-space-between"&gt;</span>
+<span class="x">                        &lt;div&gt;</span>
+<span class="x">                            &lt;p class="has-text-weight-semibold"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">h</span><span class="p">(</span><span class="nv">$producto</span><span class="p">[</span><span class="s1">'nombre'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;/p&gt;</span>
+<span class="x">                            &lt;p class="has-text-grey"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">euros</span><span class="p">(</span><span class="nv">$producto</span><span class="p">[</span><span class="s1">'precio'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;/p&gt;</span>
+<span class="x">                        &lt;/div&gt;</span>
+<span class="x">                        &lt;div class="field has-addons mb-0"&gt;</span>
+<span class="x">                            &lt;input type="hidden" name="accion" value="anadir"&gt;</span>
+<span class="x">                            &lt;input type="hidden" name="codigo" value="</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">h</span><span class="p">(</span><span class="nv">$clave</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">"&gt;</span>
+<span class="x">                            &lt;div class="control"&gt;</span>
+<span class="x">                                &lt;input class="input" type="number" name="cantidad" value="1" min="1" max="10" style="width: 5rem;"&gt;</span>
+<span class="x">                            &lt;/div&gt;</span>
+<span class="x">                            &lt;div class="control"&gt;</span>
+<span class="x">                                &lt;button class="button is-link"&gt;&lt;i class="fa fa-cart-plus"&gt;&lt;/i&gt;&lt;/button&gt;</span>
+<span class="x">                            &lt;/div&gt;</span>
+<span class="x">                        &lt;/div&gt;</span>
+<span class="x">                    &lt;/form&gt;</span>
+<span class="x">                &lt;/div&gt;</span>
+<span class="x">                </span><span class="cp">&lt;?php</span> <span class="k">endforeach</span><span class="p">;</span> <span class="cp">?&gt;</span>
+<span class="x">            &lt;/div&gt;</span>
+
+<span class="x">            &lt;!-- PASO 6.4 · Carrito --&gt;</span>
+<span class="x">            &lt;div class="column is-5"&gt;</span>
+<span class="x">                &lt;h2 class="title is-4"&gt;Tu carrito&lt;/h2&gt;</span>
+
+<span class="x">                </span><span class="cp">&lt;?php</span> <span class="k">if</span> <span class="p">(</span><span class="k">empty</span><span class="p">(</span><span class="nv">$lineasCarrito</span><span class="p">))</span> <span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">                    &lt;div class="notification"&gt;Tu carrito está vacío.&lt;/div&gt;</span>
+<span class="x">                </span><span class="cp">&lt;?php</span> <span class="k">else</span> <span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">                    &lt;table class="table is-fullwidth is-striped"&gt;</span>
+<span class="x">                        &lt;thead&gt;</span>
+<span class="x">                        &lt;tr&gt;&lt;th&gt;Producto&lt;/th&gt;&lt;th class="has-text-right"&gt;Ud.&lt;/th&gt;&lt;th class="has-text-right"&gt;Subtotal&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;</span>
+<span class="x">                        &lt;/thead&gt;</span>
+<span class="x">                        &lt;tbody&gt;</span>
+<span class="x">                        </span><span class="cp">&lt;?php</span> <span class="k">foreach</span> <span class="p">(</span><span class="nv">$lineasCarrito</span> <span class="k">as</span> <span class="nv">$codigo</span> <span class="o">=&gt;</span> <span class="nv">$linea</span><span class="p">)</span> <span class="o">:</span> <span class="cp">?&gt;</span>
+<span class="x">                        &lt;tr&gt;</span>
+<span class="x">                            &lt;td&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">h</span><span class="p">(</span><span class="nv">$linea</span><span class="p">[</span><span class="s1">'nombre'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;br&gt;&lt;small class="has-text-grey"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">euros</span><span class="p">(</span><span class="nv">$linea</span><span class="p">[</span><span class="s1">'precio'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;/small&gt;&lt;/td&gt;</span>
+<span class="x">                            &lt;td class="has-text-right"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$linea</span><span class="p">[</span><span class="s1">'cantidad'</span><span class="p">]</span> <span class="cp">?&gt;</span><span class="x">&lt;/td&gt;</span>
+<span class="x">                            &lt;td class="has-text-right"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">euros</span><span class="p">(</span><span class="nv">$linea</span><span class="p">[</span><span class="s1">'subtotal'</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="x">&lt;/td&gt;</span>
+<span class="x">                            &lt;td&gt;</span>
+<span class="x">                                &lt;form method="post"&gt;</span>
+<span class="x">                                    &lt;input type="hidden" name="accion" value="quitar"&gt;</span>
+<span class="x">                                    &lt;input type="hidden" name="codigo" value="</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">h</span><span class="p">(</span><span class="nv">$codigo</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">"&gt;</span>
+<span class="x">                                    &lt;button class="button is-small is-danger is-light" title="Quitar"&gt;&lt;i class="fa fa-trash"&gt;&lt;/i&gt;&lt;/button&gt;</span>
+<span class="x">                                &lt;/form&gt;</span>
+<span class="x">                            &lt;/td&gt;</span>
+<span class="x">                        &lt;/tr&gt;</span>
+<span class="x">                        </span><span class="cp">&lt;?php</span> <span class="k">endforeach</span><span class="p">;</span> <span class="cp">?&gt;</span>
+<span class="x">                        &lt;/tbody&gt;</span>
+<span class="x">                        &lt;tfoot&gt;</span>
+<span class="x">                        &lt;tr&gt;&lt;th&gt;Total&lt;/th&gt;&lt;th class="has-text-right"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nv">$totalUnidades</span> <span class="cp">?&gt;</span><span class="x">&lt;/th&gt;&lt;th class="has-text-right"&gt;</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nx">euros</span><span class="p">(</span><span class="nv">$total</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;</span>
+<span class="x">                        &lt;/tfoot&gt;</span>
+<span class="x">                    &lt;/table&gt;</span>
+<span class="x">                    &lt;form method="post"&gt;</span>
+<span class="x">                        &lt;input type="hidden" name="accion" value="vaciar"&gt;</span>
+<span class="x">                        &lt;button class="button is-light is-fullwidth"&gt;&lt;i class="fa fa-times mr-2"&gt;&lt;/i&gt; Vaciar carrito&lt;/button&gt;</span>
+<span class="x">                    &lt;/form&gt;</span>
+<span class="x">                </span><span class="cp">&lt;?php</span> <span class="k">endif</span><span class="p">;</span> <span class="cp">?&gt;</span>
+<span class="x">            &lt;/div&gt;</span>
+<span class="x">        &lt;/div&gt;</span>
+<span class="x">    &lt;/div&gt;</span>
+<span class="x">&lt;/section&gt;</span>
+<span class="x">&lt;/body&gt;</span>
+
+<span class="x">&lt;/html&gt;</span>
+</code></pre></div>
+</details>
+<hr />
+<h2 id="8-comprobaciones-finales">8. Comprobaciones finales</h2>
+<p>Recorre esta lista en el navegador. Cada punto corresponde a un apartado de <strong>«Se comprueba»</strong> del boletín.</p>
+<table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Añadir 2 × Teclado y recargar con F5</td>
+<td>Siguen siendo 2 y el mensaje <strong>no</strong> vuelve a salir</td>
+</tr>
+<tr>
+<td>Añadir 1 × Teclado más</td>
+<td>La línea pasa a 3 (se <strong>suma</strong>, no se sustituye)</td>
+</tr>
+<tr>
+<td>Añadir 10 + 10 + 10 ratones</td>
+<td>Se queda en 20 y aparece el aviso amarillo del máximo</td>
+</tr>
+<tr>
+<td>Con F12, cambiar <code>max="10"</code> a <code>max="99"</code> y enviar 50</td>
+<td>Mensaje rojo: la validación del servidor lo rechaza</td>
+</tr>
+<tr>
+<td>Con F12, cambiar el <code>codigo</code> a <code>PATATA</code></td>
+<td>Mensaje rojo «El producto no existe»</td>
+</tr>
+<tr>
+<td>Abrir la tienda en una ventana privada</td>
+<td>Carrito vacío: es otra sesión</td>
+</tr>
+<tr>
+<td>Comprobar los importes</td>
+<td>Formato <code>1.234,56 €</code> y total correcto</td>
+</tr>
+<tr>
+<td>Vaciar el carrito</td>
+<td>Aparece el aviso «Tu carrito está vacío» y desaparece la tabla</td>
+</tr>
+</tbody>
+</table>
+<h3 id="errores-frecuentes">Errores frecuentes</h3>
+<table>
+<thead>
+<tr>
+<th>Lo que ves</th>
+<th>Causa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cannot modify header information - headers already sent</code></td>
+<td>Hay un <code>echo</code>, HTML o un espacio antes de <code>header()</code></td>
+<td>Quita el <code>echo</code> o el espacio; la lógica va siempre antes del HTML</td>
+</tr>
+<tr>
+<td>El carrito se vacía en cada recarga</td>
+<td>Falta <code>session_start()</code> o se ejecuta <code>$_SESSION['carrito'] = []</code> en cada petición</td>
+<td>Usa <code>??</code> para crearlo solo si no existe</td>
+</tr>
+<tr>
+<td><code>Undefined array key "TEC01"</code></td>
+<td>Se lee <code>$_SESSION['carrito'][$codigo]</code> cuando el producto aún no está en el carrito</td>
+<td><code>$_SESSION['carrito'][$codigo] ?? 0</code></td>
+</tr>
+<tr>
+<td>Al pulsar F5 se añaden productos otra vez</td>
+<td>Falta la redirección</td>
+<td><code>header('Location: …')</code> + <code>exit</code> al final del POST</td>
+</tr>
+<tr>
+<td>Los mensajes no se ven nunca</td>
+<td>Se llama a <code>obtenerFlash()</code> antes de tiempo o dos veces</td>
+<td>Llámala una sola vez, al preparar la vista</td>
+</tr>
+<tr>
+<td>El total siempre es <code>0,00 €</code></td>
+<td>No se acumula en <code>$total</code> dentro del bucle</td>
+<td><code>$total += $subtotal;</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-para-pensar">9. Para pensar</h2>
+<details>
+<summary>¿Qué pasa si copias <code>PHPSESSID</code> de una ventana a otra?</summary>
+<p>La otra ventana pasa a ver <strong>el mismo carrito</strong>: quien tiene el tique abre la taquilla. Este ataque se llama <strong>secuestro de sesión</strong> (<em>session hijacking</em>). Se previene así:</p>
+<ul>
+<li><strong><code>HttpOnly</code></strong>: un script inyectado (XSS) no puede leer la cookie.</li>
+<li><strong>HTTPS</strong> y la opción <strong><code>Secure</code></strong>: la cookie no viaja en claro por la red.</li>
+<li><strong><code>session_regenerate_id(true)</code></strong> al iniciar sesión, para cambiar la llave en cuanto el usuario se identifica (lo verás en la P07).</li>
+<li><strong>Caducidad por inactividad</strong>: una sesión robada deja de servir pasado un tiempo.</li>
+</ul>
+</details>
+<details>
+<summary>Git</summary>
+<p>Cuando funcione todo:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>add<span class="w"> </span>ut04p04.php<span class="w"> </span>catalogo.php
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"P04: carrito con sesiones"</span>
+</code></pre></div>
+</details>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navegación de pie de página">
+        <a href="../boletin/" class="btn btn-neutral float-left" title="Boletín de prácticas"><span class="icon icon-circle-arrow-left"></span> Anterior</a>
+        <a href="../../../ut05-mvc-frameworks/teoria/" class="btn btn-neutral float-right" title="Presentación">Siguiente <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Construído con <a href="https://properdocs.org/">ProperDocs</a> usando un <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> provisto por <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versiones">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../boletin/" style="color: #fcfcfc">&laquo; Anterior</a></span>
+    
+    
+      <span><a href="../../../ut05-mvc-frameworks/teoria/" style="color: #fcfcfc">Siguiente &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+      <script src="../../../js/copy-button.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

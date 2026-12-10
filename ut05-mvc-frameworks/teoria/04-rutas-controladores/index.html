@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut05-mvc-frameworks/teoria/04-rutas-controladores/" />
       <link rel="shortcut icon" href="../../../img/favicon.ico" />
-    <title>UT5 · RUTAS Y CONTROLADORES - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <title>11-12 · Rutas y controladores - Desarrollo Web en Entorno Servidor 2026/27</title>
     <link rel="stylesheet" href="../../../css/theme.css" />
     <link rel="stylesheet" href="../../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -13,7 +13,7 @@
     
       <script>
         // Current page data
-        var properdocs_page_name = "UT5 \u00b7 RUTAS Y CONTROLADORES";
+        var properdocs_page_name = "11-12 \u00b7 Rutas y controladores";
         var properdocs_page_input_path = "ut05-mvc-frameworks/teoria/04-rutas-controladores.md";
         var properdocs_page_url = "/DWES/ut05-mvc-frameworks/teoria/04-rutas-controladores/";
       </script>
@@ -102,14 +102,62 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/teoria/">Teoría</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Prácticas</a>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/ut04p04-guia-paso-a-paso/">Resolución paso a paso P04</a>
+                </li>
+    </ul>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" >Teoría</a>
-    <ul>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" >Teoría</a>
+    <ul class="current">
                 <li class="toctree-l2"><a class="reference internal" href="../">Presentación</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../01-mvc-poo/">1-4 · MVC y POO</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../02-composer/">5 · Composer</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../03-codeigniter/">6-10 · Instalación y configuración de CodeIgniter 4</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">11-12 · Rutas y controladores</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#11-rutas">11. RUTAS</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#111-el-fichero-routesphp">11.1. El fichero Routes.php</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#112-rutas-por-metodo-http">11.2. Rutas por método HTTP</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#113-comodines-placeholders">11.3. Comodines (placeholders)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#114-rutas-con-nombre">11.4. Rutas con nombre</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#115-grupos-de-rutas">11.5. Grupos de rutas</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#116-redirecciones-y-pagina-404">11.6. Redirecciones y página 404</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#117-comprobar-las-rutas">11.7. Comprobar las rutas</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#12-controladores">12. CONTROLADORES</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#121-primer-controlador">12.1. Primer controlador</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#122-basecontroller">12.2. BaseController</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#123-leer-la-peticion">12.3. Leer la petición</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#124-devolver-una-respuesta">12.4. Devolver una respuesta</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#125-ejemplo-el-controlador-con-su-modelo-provisional">12.5. Ejemplo: el controlador con su «modelo» provisional</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
                 </li>
     </ul>
                   </li>
@@ -128,7 +176,9 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
-      <li class="breadcrumb-item active">UT5 · RUTAS Y CONTROLADORES</li>
+          <li class="breadcrumb-item">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</li>
+          <li class="breadcrumb-item">Teoría</li>
+      <li class="breadcrumb-item active">11-12 · Rutas y controladores</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -472,6 +522,9 @@ POST /libros        →  Libros::guardar()
               
             </div>
           </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navegación de pie de página">
+        <a href="../03-codeigniter/" class="btn btn-neutral float-left" title="6-10 · Instalación y configuración de CodeIgniter 4"><span class="icon icon-circle-arrow-left"></span> Anterior</a>
+    </div>
 
   <hr/>
 
@@ -492,6 +545,8 @@ POST /libros        →  Libros::guardar()
   <div class="rst-versions" role="note" aria-label="Versiones">
   <span class="rst-current-version" data-toggle="rst-current-version">
     
+    
+      <span><a href="../03-codeigniter/" style="color: #fcfcfc">&laquo; Anterior</a></span>
     
     
   </span>
