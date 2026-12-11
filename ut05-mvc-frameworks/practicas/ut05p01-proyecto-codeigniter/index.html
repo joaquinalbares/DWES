@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut05-mvc-frameworks/practicas/ut05p01-proyecto-codeigniter/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>UT5 · P01 · Tu proyecto CodeIgniter 4: instalación, configuración y rutas - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../css/estilo.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var properdocs_page_name = "UT5 \u00b7 P01 \u00b7 Tu proyecto CodeIgniter 4: instalaci\u00f3n, configuraci\u00f3n y rutas";
+        var properdocs_page_input_path = "ut05-mvc-frameworks/practicas/ut05p01-proyecto-codeigniter.md";
+        var properdocs_page_url = "/DWES/ut05-mvc-frameworks/practicas/ut05p01-proyecto-codeigniter/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Desarrollo Web en Entorno Servidor 2026/27
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" title="Escriba el término de búsqueda aquí" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegación">
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://joaquinalbares.github.io/">HOME</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Inicio</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Antes de empezar</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/buenas-practicas/">Buenas prácticas en desarrollo web</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../previo/configuracion-vscode/">Configuración de VS Code para PHP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT1 · ARQUITECTURA Y DESARROLLO WEB</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut01-arquitectura-web/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut01-arquitectura-web/practicas/p01-postman-http/">P01 · Postman y peticiones HTTP (GET/POST)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT2 · SINTAXIS BÁSICA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut02-sintaxis-basica-php/practicas/boletin/">Prácticas</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT3 · SINTAXIS AVANZADA DE PHP</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/guia-resolucion/">Guía de Resolución de ejercicios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/P03-resuelta/">Práctica 03 resuelta</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Ejercicios de Clase</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c01-tabla/">Tabla E-P-S</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/ejemplos-formularios/">Ejemplos de uso de formularios</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut03-sintaxis-avanzada-php/practicas/c03-subida-ficheros/">Subida de Ficheros</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT4 · UT4 · COOKIES, SESIONES Y SEGURIDAD</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/teoria/">Teoría</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/boletin/">Boletín de prácticas</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../ut04-cookies-sesiones-seguridad/practicas/ut04p04-guia-paso-a-paso/">Resolución paso a paso P04</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" >Teoría</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../teoria/">Presentación</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../teoria/01-mvc-poo/">1-4 · MVC y POO</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../teoria/02-composer/">5 · Composer</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../teoria/03-codeigniter/">6-10 · Instalación y configuración de CodeIgniter 4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../teoria/04-rutas-controladores/">11-12 · Rutas y controladores</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../teoria/05-vistas/">13 · Vistas</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
+    <ul>
+                <li class="toctree-l2"><a class="" href="/ut05-mvc-frameworks/practicas/ut05p01-proyecto-codeigniter.md">Instalacion de Codeigniter</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menú de navegación en móvil">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Desarrollo Web en Entorno Servidor 2026/27</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
+      <li class="breadcrumb-item active">UT5 · P01 · Tu proyecto CodeIgniter 4: instalación, configuración y rutas</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="ut5-p01-tu-proyecto-codeigniter-4-instalacion-configuracion-y-rutas">UT5 · P01 · Tu proyecto CodeIgniter 4: instalación, configuración y rutas</h1>
+<p><strong>RA/CE:</strong> RA5 – CE b), e) · RA8 – CE c), d), g)
+<strong>Apartados de los apuntes:</strong> 6 a 11 (<a href="../../teoria/03-codeigniter/">Instalación y configuración</a> y <a href="../../teoria/04-rutas-controladores/#11-rutas">Rutas</a>)
+<strong>Duración estimada:</strong> 6 h (unas tres sesiones de clase más el remate en casa)
+<strong>Instrumento de evaluación:</strong> prácticas del aula virtual</p>
+<hr />
+<h2 id="objetivos">OBJETIVOS</h2>
+<ul>
+<li>Instalar CodeIgniter 4 con Composer y servirlo correctamente desde su carpeta <code>public/</code>.</li>
+<li>Reconocer la estructura de un proyecto CodeIgniter y saber qué carpetas se editan y cuáles no.</li>
+<li>Configurar la aplicación con el fichero <code>.env</code> y con clases de <code>app/Config/</code>, incluida una configuración propia.</li>
+<li>Distinguir los entornos <code>development</code> y <code>production</code> y usar las herramientas de depuración del framework.</li>
+<li>Versionar el proyecto con Git y GitHub sin subir lo que no se debe subir.</li>
+<li>Definir rutas por método HTTP, con comodines, con nombre, en grupos, con redirecciones y con página 404 propia.</li>
+<li><strong>Justificar</strong> cada paso: no basta con que funcione, tienes que saber explicar por qué.</li>
+</ul>
+<h2 id="requisitos">REQUISITOS</h2>
+<ul>
+<li>Herd (Windows 11 y macOS) o Lerd (Xubuntu 24.04) con <strong>PHP 8.4</strong> y <strong>MySQL</strong>.</li>
+<li><strong>Composer 2</strong>, <strong>Git</strong> y tu cuenta de <strong>GitHub</strong>.</li>
+<li>VS Code o PhpStorm.</li>
+<li>Haber leído los apartados 6 a 11 de los apuntes.</li>
+<li>La libreta de clase.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Con Lerd</p>
+<p>Si en tu Xubuntu <code>php</code> no se encuentra fuera del contenedor, ejecuta los comandos como <code>lerd php spark …</code> y <code>lerd composer …</code>.</p>
+</div>
+<hr />
+<h2 id="antes-de-empezar-tu-repositorio-proyecto-nre">ANTES DE EMPEZAR: TU REPOSITORIO <code>proyecto-NRE</code></h2>
+<p>Desde esta práctica y <strong>hasta el final del curso</strong> (UT5, UT6, UT7 y UT8, es decir, los RA5, RA6, RA7, RA8 y RA9) trabajarás sobre <strong>un único proyecto CodeIgniter</strong> que irá creciendo unidad a unidad. Ese proyecto tiene su propio repositorio:</p>
+<ul>
+<li>Se llama <strong><code>proyecto-NRE</code></strong>, sustituyendo <code>NRE</code> por tu <strong>número regional de estudiante</strong>. Por ejemplo: <code>proyecto-1234567</code>.</li>
+<li>Es un repositorio <strong>nuevo y distinto</strong> de <code>misitio</code>. <strong>No</strong> lo crees dentro de la carpeta <code>misitio</code> ni copies <code>misitio</code> dentro de él: son dos proyectos independientes, cada uno con su propia carpeta y su propio <code>.git</code>.</li>
+<li>La carpeta del proyecto en tu ordenador también se llamará <code>proyecto-NRE</code>, así que tu sitio local será <code>http://proyecto-NRE.test</code>.</li>
+</ul>
+<p>Crea ahora el repositorio en GitHub:</p>
+<ol>
+<li><strong>New repository</strong> → nombre <code>proyecto-NRE</code> → <strong>Private</strong>.</li>
+<li><strong>No</strong> marques <em>Add a README</em>, <em>.gitignore</em> ni licencia: el repositorio debe nacer <strong>vacío</strong> (el proyecto ya trae su <code>.gitignore</code> y tú escribirás el <code>README.md</code>).</li>
+<li><em>Settings → Collaborators</em> → invita al profesor (<strong>joaquinalbares</strong>).</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Por qué vacío</p>
+<p>Si GitHub crea un <code>README.md</code>, tu primer <code>git push</code> será rechazado porque el repositorio remoto tiene un <em>commit</em> que tu copia local no tiene. Te ahorras el problema creándolo vacío.</p>
+</div>
+<hr />
+<h2 id="como-documentar-la-practica-la-memoria">CÓMO DOCUMENTAR LA PRÁCTICA: LA MEMORIA</h2>
+<p>Además del código, entregas una <strong>memoria en PDF</strong> con una <strong>captura de pantalla</strong> y una <strong>justificación</strong> de cada paso marcado con 📸. Usa este formato para cada uno:</p>
+<div class="highlight"><pre><span></span><code><span class="gu">### Paso 2.3 · Servir el proyecto</span>
+
+<span class="gs">**Captura C03.**</span> (la imagen)
+
+<span class="gs">**Justificación.**</span> Qué has hecho, por qué se hace así y qué pasaría si lo hicieras de otra forma.
+</code></pre></div>
+<p>Normas de las capturas:</p>
+<ul>
+<li>Numéralas (<strong>C01</strong>, <strong>C02</strong>…) en el orden de este enunciado.</li>
+<li>Deben ser <strong>tuyas</strong> y demostrarlo: en cada una tiene que verse tu <code>proyecto-NRE</code> (en la barra de direcciones, en el <em>prompt</em> de la terminal o en el explorador del editor).</li>
+<li>Que se lean: recorta lo que sobre, pero no lo que importa (la URL, el comando y su salida).</li>
+<li>Si en una captura aparece una contraseña, <strong>tápala</strong>.</li>
+</ul>
+<p>Normas de las justificaciones:</p>
+<ul>
+<li>Con <strong>tus palabras</strong>, entre dos y cinco líneas. No copies los apuntes ni la documentación oficial.</li>
+<li>Una justificación responde a <strong>por qué</strong>, no repite <strong>qué</strong> se ve en la captura.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Puedes tener que defenderla</p>
+<p>En clase te puedo pedir que repitas cualquier paso delante de mí o que expliques una de tus justificaciones. La memoria es tuya: tienes que poder defenderla.</p>
+</div>
+<hr />
+<h2 id="enunciado">ENUNCIADO</h2>
+<h3 id="parte-1-frameworks-del-servidor-apartado-6-15-min">PARTE 1 · FRAMEWORKS DEL SERVIDOR (apartado 6) · 15 min</h3>
+<p>Responde en la memoria (esta parte no lleva captura):</p>
+<p>1.1. Explica qué es la <strong>inversión de control</strong> con un ejemplo de lo que vas a hacer en esta práctica: ¿quién llama a quién cuando un navegador pide <code>http://proyecto-NRE.test/info</code>?</p>
+<p>1.2. Elige de la tabla 6.2 un framework de <strong>otro lenguaje</strong> distinto de PHP. Indica cuál sería su equivalente a CodeIgniter y a su sistema de plantillas.</p>
+<p>1.3. De la tabla de ventajas e inconvenientes, elige <strong>una ventaja</strong> y <strong>un inconveniente</strong> que creas que vas a notar en tu proyecto. Razónalo.</p>
+<hr />
+<h3 id="parte-2-instalacion-apartado-7-45-min">PARTE 2 · INSTALACIÓN (apartado 7) · 45 min</h3>
+<p><strong>2.1. Comprobar los requisitos.</strong> 📸 <strong>C01</strong></p>
+<p>Ejecuta en la terminal:</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>-v
+composer<span class="w"> </span>--version
+
+<span class="c1"># macOS / Linux</span>
+php<span class="w"> </span>-m<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>-E<span class="w"> </span><span class="s1">'intl|mbstring|mysqlnd|dom|libxml'</span>
+<span class="c1"># Windows (PowerShell)</span>
+php<span class="w"> </span>-m<span class="w"> </span><span class="p">|</span><span class="w"> </span>Select-String<span class="w"> </span>-Pattern<span class="w"> </span><span class="s1">'intl|mbstring|mysqlnd|dom|libxml'</span>
+</code></pre></div>
+<p><em>Justifica:</em> ¿para qué necesita CodeIgniter las extensiones <code>intl</code> y <code>mbstring</code>? ¿Y <code>mysqlnd</code>?</p>
+<p><strong>2.2. Crear el proyecto.</strong> 📸 <strong>C02</strong></p>
+<p>Abre la terminal <strong>en la carpeta de sitios</strong> de tu servidor local (tabla del apartado 7.2) y ejecuta:</p>
+<div class="highlight"><pre><span></span><code>composer<span class="w"> </span>create-project<span class="w"> </span>codeigniter4/appstarter<span class="w"> </span>proyecto-NRE
+</code></pre></div>
+<p>Captura las <strong>últimas líneas</strong> de la salida.</p>
+<p><em>Justifica:</em> ¿qué es el <em>App Starter</em>? ¿En qué carpeta queda el código del framework y por qué no es buena idea descargar CodeIgniter como un <code>.zip</code> y copiarlo?</p>
+<p><strong>2.3. Servir el proyecto.</strong> 📸 <strong>C03</strong></p>
+<ul>
+<li><strong>Herd:</strong> si la carpeta está en la carpeta de sitios, ya funciona.</li>
+<li><strong>Lerd:</strong> <code>cd proyecto-NRE</code> y <code>lerd link</code>.</li>
+</ul>
+<p>Abre <code>http://proyecto-NRE.test</code> y captura la página de bienvenida con la <strong>barra de direcciones visible</strong>.</p>
+<p><strong>2.4. La raíz web es <code>public/</code>.</strong> 📸 <strong>C04</strong></p>
+<p>Intenta abrir en el navegador estas tres direcciones, que corresponden a ficheros que <strong>sí existen</strong> en tu proyecto:</p>
+<div class="highlight"><pre><span></span><code>http://proyecto-NRE.test/composer.json
+http://proyecto-NRE.test/env
+http://proyecto-NRE.test/app/Config/App.php
+</code></pre></div>
+<p>Captura una de ellas.</p>
+<p><em>Justifica:</em> ¿por qué no ves el contenido de esos ficheros? ¿Quién está respondiendo: el servidor web o CodeIgniter? ¿Qué pasaría si la raíz web fuera la carpeta del proyecto en lugar de <code>public/</code>?</p>
+<p><strong>2.5. Primer <em>commit</em>.</strong> 📸 <strong>C05</strong></p>
+<p>Desde la carpeta del proyecto:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>init
+git<span class="w"> </span>status
+</code></pre></div>
+<p>Captura la salida de <code>git status</code>. Comprueba que <strong>no</strong> aparecen <code>vendor/</code> ni <code>.env</code> (este último todavía no existe; lo crearás en la parte 4). Después:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"UT5-P01: proyecto CodeIgniter 4 recién instalado"</span>
+git<span class="w"> </span>branch<span class="w"> </span>-M<span class="w"> </span>main
+git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>https://github.com/TU_USUARIO/proyecto-NRE.git
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre></div>
+<p><em>Justifica:</em> ¿qué línea del <code>.gitignore</code> impide que se suba <code>vendor/</code>? ¿Por qué no se sube si la aplicación no funciona sin ella?</p>
+<hr />
+<h3 id="parte-3-estructura-del-proyecto-apartado-8-20-min">PARTE 3 · ESTRUCTURA DEL PROYECTO (apartado 8) · 20 min</h3>
+<p><strong>3.1. El proyecto en el editor.</strong> 📸 <strong>C06</strong></p>
+<p>Abre la <strong>carpeta del proyecto</strong> (no <code>app/</code> ni <code>public/</code>) en VS Code o PhpStorm. Captura el explorador con las carpetas <code>app/</code> y <code>public/</code> desplegadas.</p>
+<p><strong>3.2. ¿Lo toco o no lo toco?</strong></p>
+<p>Copia y completa esta tabla en la memoria:</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Qué contiene</th>
+<th style="text-align: center;">¿Lo editas?</th>
+<th style="text-align: center;">¿Va a Git?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app/Controllers/</code></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td><code>app/Config/</code></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td><code>public/index.php</code></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td><code>writable/logs/</code></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td><code>vendor/</code></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td><code>spark</code></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<p><em>Justifica</em> las filas de <code>public/index.php</code> y <code>writable/logs/</code>.</p>
+<hr />
+<h3 id="parte-4-configuracion-apartado-9-1-h-15-min">PARTE 4 · CONFIGURACIÓN (apartado 9) · 1 h 15 min</h3>
+<p><strong>4.1. El fichero <code>.env</code>.</strong> 📸 <strong>C07</strong></p>
+<p>Copia la plantilla <code>env</code> como <code>.env</code> (<code>cp env .env</code> o, en PowerShell, <code>Copy-Item env .env</code>) y configura, quitando el <code>#</code> donde haga falta:</p>
+<ul>
+<li>Entorno de <strong>desarrollo</strong>.</li>
+<li><code>app.baseURL</code> con <strong>tu</strong> dirección (<code>'http://proyecto-NRE.test/'</code>, terminada en <code>/</code>).</li>
+<li><code>app.indexPage</code> vacío.</li>
+<li>Zona horaria <code>Europe/Madrid</code>.</li>
+<li>La conexión a MySQL con tu usuario y contraseña y la base de datos <strong><code>proyecto_nre</code></strong> (con tu número). Todavía <strong>no</strong> la crees: lo harás en el apartado 14.</li>
+</ul>
+<p>Captura el <code>.env</code> (tapa la contraseña) y, a continuación, la salida de <code>git status</code>, en la que <strong>no</strong> debe aparecer <code>.env</code>.</p>
+<p><em>Justifica:</em> ¿por qué estos valores van en <code>.env</code> y no directamente en <code>app/Config/App.php</code>? Explica la regla que convierte <code>app.baseURL</code> en <code>Config\App::$baseURL</code>.</p>
+<p><strong>4.2. Entornos.</strong> 📸 <strong>C08a</strong>, <strong>C08b</strong> y <strong>C08c</strong></p>
+<p>Añade <strong>temporalmente</strong> esta ruta al final de <code>app/Config/Routes.php</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">// TEMPORAL (paso 4.2): ruta para provocar un error. Bórrala al terminar el paso.</span>
+<span class="x">$routes-&gt;get('provocar-error', static function () {</span>
+<span class="x">    return funcion_que_no_existe();</span>
+<span class="x">});</span>
+</code></pre></div>
+<ol>
+<li>Pon <code>CI_ENVIRONMENT = production</code> y abre <code>http://proyecto-NRE.test/provocar-error</code>. 📸 <strong>C08a</strong></li>
+<li>Pon <code>CI_ENVIRONMENT = development</code> y recarga. 📸 <strong>C08b</strong></li>
+<li>Abre el fichero de registro de hoy en <code>writable/logs/</code> y localiza el error. 📸 <strong>C08c</strong></li>
+</ol>
+<p>Borra la ruta temporal y deja el entorno en <code>development</code>.</p>
+<p><em>Justifica:</em> ¿por qué en producción no se muestra el error? ¿Por qué <code>production</code> es el valor por defecto si no existe <code>.env</code>? ¿Dónde mirarías si un usuario te dice que tu aplicación «da un error» en el servidor real?</p>
+<p><strong>4.3. Una configuración propia.</strong></p>
+<p>Crea la clase de configuración de tu proyecto:</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>spark<span class="w"> </span>make:config<span class="w"> </span>Proyecto
+</code></pre></div>
+<p>En <code>app/Config/Proyecto.php</code> define estas propiedades públicas, con sus tipos y con un comentario cada una:</p>
+<table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Tipo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$alumno</code></td>
+<td><code>string</code></td>
+<td>Tu nombre y apellidos</td>
+</tr>
+<tr>
+<td><code>$nre</code></td>
+<td><code>string</code></td>
+<td>Tu NRE</td>
+</tr>
+<tr>
+<td><code>$curso</code></td>
+<td><code>string</code></td>
+<td><code>'2026-27'</code></td>
+</tr>
+<tr>
+<td><code>$modulo</code></td>
+<td><code>string</code></td>
+<td><code>'DWES'</code></td>
+</tr>
+</tbody>
+</table>
+<p>Después, <strong>sin tocar la clase</strong>, añade al <code>.env</code> una línea que cambie el curso a <code>'2026-2027'</code>.</p>
+<p><strong>4.4. Idioma español.</strong></p>
+<p>Instala las traducciones oficiales y configura el castellano como idioma por defecto (apartado 9.5): paquete con Composer, <code>app.defaultLocale</code> en el <code>.env</code> y <code>'es'</code> en <code>$supportedLocales</code> de <code>app/Config/App.php</code>.</p>
+<p><strong>4.5. Comprobar la configuración.</strong> 📸 <strong>C09</strong></p>
+<p>Crea un controlador provisional (los controladores se estudian a fondo en el apartado 12; aquí solo lo usamos para ver resultados):</p>
+<div class="highlight"><pre><span></span><code>php<span class="w"> </span>spark<span class="w"> </span>make:controller<span class="w"> </span>Info
+</code></pre></div>
+<p>Añade la ruta <code>$routes-&gt;get('info', 'Info::index');</code> y completa el método <code>index()</code> para que devuelva un texto con <strong>una línea por dato</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">public function index(): string</span>
+<span class="x">{</span>
+<span class="x">    $proyecto = config('Proyecto');</span>
+
+<span class="x">    $lineas = [];</span>
+<span class="x">    $lineas[] = 'Alumno: ' . esc($proyecto-&gt;alumno) . ' · NRE: ' . esc($proyecto-&gt;nre);</span>
+<span class="x">    // TODO: curso y módulo (de tu configuración Proyecto)</span>
+<span class="x">    // TODO: entorno actual (constante ENVIRONMENT)</span>
+<span class="x">    // TODO: zona horaria (de la configuración App) y fecha y hora actuales</span>
+<span class="x">    // TODO: el mensaje lang('Validation.required', ['field' =&gt; 'nombre'])</span>
+
+<span class="x">    return implode('&lt;br&gt;', $lineas);</span>
+<span class="x">}</span>
+</code></pre></div>
+<p>Abre <code>http://proyecto-NRE.test/info</code> y captúralo.</p>
+<p><em>Justifica:</em> ¿de qué fichero sale cada dato? ¿Por qué aparece <code>2026-2027</code> y no <code>2026-27</code>? Quita un momento <code>app.defaultLocale</code> del <code>.env</code>, recarga y explica qué cambia y por qué. Vuelve a dejarlo.</p>
+<p>Haz <em>commit</em>: <code>UT5-P01: configuración, idioma y página de información</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<p>Haz la tabla <strong>Va a Git / No va a Git</strong> del apartado 9.5: clasifica <code>app/</code>, <code>public/</code>, <code>vendor/</code>, <code>writable/logs/log-2026-12-01.log</code>, <code>.env</code>, <code>env</code>, <code>composer.json</code>, <code>composer.lock</code> y <code>spark</code>, y justifica tres de ellos.</p>
+</div>
+<hr />
+<h3 id="parte-5-spark-git-y-depuracion-apartado-10-1-h-15-min">PARTE 5 · SPARK, GIT Y DEPURACIÓN (apartado 10) · 1 h 15 min</h3>
+<p><strong>5.1. La consola Spark.</strong> 📸 <strong>C10</strong></p>
+<p>Ejecuta <code>php spark list</code> y captura el grupo de comandos <strong>Generators</strong>. Después ejecuta <code>php spark help make:controller</code>.</p>
+<p><em>Justifica:</em> ¿desde qué carpeta hay que ejecutar Spark y por qué? ¿Qué opción de <code>make:controller</code> crearía un controlador preparado para un servicio REST (lo usaremos en la UT7)?</p>
+<p><strong>5.2. El <code>README.md</code>.</strong></p>
+<p>Escribe en la raíz del proyecto un <code>README.md</code> con: título del proyecto, tu nombre y NRE, módulo y curso, requisitos y los <strong>pasos de instalación</strong> para quien clone el repositorio (apartado 10.2; sin migraciones ni <em>seeders</em> todavía).</p>
+<p>Haz <em>commit</em> y <code>git push</code>.</p>
+<p><strong>5.3. Prueba de clonado.</strong> 📸 <strong>C11</strong></p>
+<p>Comprueba que tu <code>README.md</code> sirve. <strong>Fuera</strong> de la carpeta de sitios (por ejemplo, en tu carpeta de descargas), clona tu propio repositorio y sigue tus instrucciones al pie de la letra. Para servirlo usa el servidor de desarrollo en otro puerto:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/TU_USUARIO/proyecto-NRE.git<span class="w"> </span>proyecto-NRE-clon
+<span class="nb">cd</span><span class="w"> </span>proyecto-NRE-clon
+<span class="c1"># … los pasos de tu README …</span>
+php<span class="w"> </span>spark<span class="w"> </span>serve<span class="w"> </span>--port<span class="w"> </span><span class="m">8081</span>
+</code></pre></div>
+<p>Captura <code>http://localhost:8081/info</code>. Si algo falla, corrige el <code>README.md</code>, haz <em>commit</em> y repite. Al terminar, para el servidor (<span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span>) y borra la carpeta del clon.</p>
+<p><em>Justifica:</em> ¿qué le faltaba al clon nada más descargarlo y por qué? ¿Qué orden lo arregla?</p>
+<p><strong>5.4. La barra de depuración.</strong> 📸 <strong>C12</strong></p>
+<p>Abre <code>http://proyecto-NRE.test/info</code>, despliega la barra de depuración y captura la pestaña <strong>Routes</strong>.</p>
+<p><em>Justifica:</em> ¿qué ruta y qué controlador han atendido la petición? ¿Qué ventaja tiene la pestaña <strong>Vars</strong> frente al <code>var_dump($_SESSION)</code> que usabas en la UT4? ¿Por qué no aparece la barra en producción?</p>
+<p><strong>5.5. Volcados y registro.</strong> 📸 <strong>C13</strong> y <strong>C14</strong></p>
+<ol>
+<li>Añade <code>d(config('Proyecto'));</code> al principio de <code>Info::index()</code> y recarga. 📸 <strong>C13</strong></li>
+<li>Cambia <code>d()</code> por <code>dd()</code> y recarga. Explica la diferencia. Quita el volcado.</li>
+<li>
+<p>Añade al método un registro de cada visita:</p>
+<div class="highlight"><pre><span></span><code><span class="x">log_message('info', 'Página de información consultada desde {ip}', [</span>
+<span class="x">    'ip' =&gt; $this-&gt;request-&gt;getIPAddress(),</span>
+<span class="x">]);</span>
+</code></pre></div>
+<p>Recarga dos veces y captura las líneas en el registro de <code>writable/logs/</code>. 📸 <strong>C14</strong></p>
+</li>
+</ol>
+<p><em>Justifica:</em> ¿cuándo usarías <code>log_message()</code> en lugar de <code>d()</code> o <code>dd()</code>?</p>
+<p>Haz <em>commit</em>: <code>UT5-P01: README, depuración y registro</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta</p>
+<p>Escribe, sin mirar los apuntes y <strong>antes</strong> de comprobarlo en el ordenador, la secuencia completa de comandos para crear un proyecto llamado <code>ut05-prueba</code>, preparar su <code>.env</code> en modo desarrollo, comprobar sus rutas y subirlo a un repositorio nuevo de GitHub. Después compruébala y corrige <strong>en rojo</strong>.</p>
+</div>
+<hr />
+<h3 id="parte-6-rutas-apartado-11-1-h-45-min">PARTE 6 · RUTAS (apartado 11) · 1 h 45 min</h3>
+<div class="admonition tip">
+<p class="admonition-title">📓 En tu libreta: antes de escribir código</p>
+<ol>
+<li>Copia la tabla de rutas del paso 6.2 y añade una columna con la <strong>URL de ejemplo</strong> que usarías para probar cada una.</li>
+<li>Dibuja el <strong>recorrido</strong> de la petición <code>GET /laboratorio/autor/galdos/obra/3</code>: navegador → <code>public/index.php</code> → enrutador → controlador y método (con sus argumentos) → respuesta.</li>
+</ol>
+</div>
+<p><strong>6.1. El controlador del laboratorio.</strong></p>
+<p>Para probar las rutas necesitas un «destino». Crea el controlador provisional <code>app/Controllers/Laboratorio.php</code>. Cada método solo devuelve un texto que dice <strong>qué se ha ejecutado y con qué argumentos</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
+
+<span class="k">namespace</span> <span class="nx">App\Controllers</span><span class="p">;</span>
+
+<span class="sd">/**</span>
+<span class="sd"> * Controlador provisional para probar las rutas (UT5 · P01).</span>
+<span class="sd"> * Cada método devuelve un texto que indica qué se ha ejecutado.</span>
+<span class="sd"> */</span>
+<span class="k">class</span> <span class="nc">Laboratorio</span> <span class="k">extends</span> <span class="nx">BaseController</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">index</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="s1">'Laboratorio::index()'</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">ficha</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$id</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="s1">'Laboratorio::ficha('</span> <span class="o">.</span> <span class="nx">esc</span><span class="p">(</span><span class="nv">$id</span><span class="p">)</span> <span class="o">.</span> <span class="s1">')'</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// TODO: nuevo(), guardar(), autor($slug), idioma($codigo),</span>
+    <span class="c1">//       obra($autor, $numero), documento(...$partes), contacto() y enlaces()</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Requisitos de los métodos que faltan:</p>
+<ul>
+<li><code>guardar()</code> devuelve el valor del campo <code>titulo</code> recibido por POST (<code>$this-&gt;request-&gt;getPost('titulo')</code>), escapado.</li>
+<li><code>contacto()</code> devuelve también el <strong>método HTTP</strong> de la petición (<code>$this-&gt;request-&gt;getMethod()</code>).</li>
+<li><code>documento(string ...$partes)</code> recibe un número variable de segmentos y los muestra unidos con <code>/</code>.</li>
+<li><code>enlaces()</code> devuelve tres enlaces generados con <code>url_to()</code> a partir de <strong>nombres de ruta</strong>: el listado, el formulario de alta y la ficha 7.</li>
+</ul>
+<p>Crea también, con Spark, los controladores <code>Admin\Panel</code> y <code>Admin\Usuarios</code>, cada uno con un <code>index()</code> que devuelva su nombre.</p>
+<p><strong>6.2. El fichero <code>Routes.php</code>.</strong> 📸 <strong>C15</strong></p>
+<p>Escribe en <code>app/Config/Routes.php</code> las rutas necesarias para que la aplicación se comporte así (el código lo escribes tú):</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>URL</th>
+<th>Se ejecuta</th>
+<th>Nombre de la ruta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>laboratorio</code></td>
+<td><code>Laboratorio::index()</code></td>
+<td><code>lab.index</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>laboratorio/nuevo</code></td>
+<td><code>Laboratorio::nuevo()</code></td>
+<td><code>lab.nuevo</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>laboratorio</code></td>
+<td><code>Laboratorio::guardar()</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>laboratorio/</code> + número</td>
+<td><code>Laboratorio::ficha(número)</code></td>
+<td><code>lab.ficha</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>laboratorio/autor/</code> + texto sin <code>/</code></td>
+<td><code>Laboratorio::autor(texto)</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>laboratorio/idioma/</code> + solo letras</td>
+<td><code>Laboratorio::idioma(letras)</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>laboratorio/autor/</code> + texto + <code>/obra/</code> + número</td>
+<td><code>Laboratorio::obra(texto, número)</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>laboratorio/docs/</code> + cualquier cosa, con <code>/</code> incluidas</td>
+<td><code>Laboratorio::documento(…)</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>GET y POST</td>
+<td><code>laboratorio/contacto</code></td>
+<td><code>Laboratorio::contacto()</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>laboratorio/enlaces</code></td>
+<td><code>Laboratorio::enlaces()</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>admin</code></td>
+<td><code>Admin\Panel::index()</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>admin/usuarios</code></td>
+<td><code>Admin\Usuarios::index()</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Además:</p>
+<ul>
+<li>Las dos rutas de <code>admin</code> deben definirse en un <strong>grupo</strong>.</li>
+<li>La URL <code>pruebas</code> debe <strong>redirigir</strong> a <code>laboratorio</code>.</li>
+<li>Cualquier URL que no exista debe mostrar una <strong>página 404 propia</strong> con el texto «Página no encontrada» y tu nombre, tomado de tu configuración <code>Proyecto</code>.</li>
+</ul>
+<p>Ejecuta <code>php spark routes</code> y captura la tabla completa.</p>
+<p><strong>6.3. Batería de pruebas.</strong></p>
+<p>Copia esta tabla en la memoria y complétala probando cada URL en el navegador (o con <code>curl</code> cuando se indique):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>Petición</th>
+<th>Resultado esperado</th>
+<th>Resultado obtenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>GET <code>/laboratorio</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>GET <code>/laboratorio/nuevo</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>GET <code>/laboratorio/15</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>GET <code>/laboratorio/quince</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>GET <code>/laboratorio/autor/perez-galdos</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td>GET <code>/laboratorio/autor/galdos/obra/3</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td>GET <code>/laboratorio/idioma/es</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td>GET <code>/laboratorio/idioma/es2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td>GET <code>/laboratorio/docs/ut05/rutas/comodines</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td>GET <code>/admin/usuarios</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td>GET <code>/pruebas</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;">12</td>
+<td>POST <code>/laboratorio</code> con <code>titulo=Marianela</code> (con <code>curl</code>)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td>POST <code>/laboratorio/contacto</code> (con <code>curl</code>)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: center;">14</td>
+<td>POST <code>/laboratorio/15</code> (con <code>curl</code>)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Para las peticiones POST y para ver la redirección:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-i<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-d<span class="w"> </span><span class="s2">"titulo=Marianela"</span><span class="w"> </span>http://proyecto-NRE.test/laboratorio
+curl<span class="w"> </span>-i<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://proyecto-NRE.test/laboratorio/contacto
+curl<span class="w"> </span>-i<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://proyecto-NRE.test/laboratorio/15
+curl<span class="w"> </span>-I<span class="w"> </span>http://proyecto-NRE.test/pruebas
+</code></pre></div>
+<p>📸 <strong>C16</strong>: la página 404 propia (prueba 4 u 8). 📸 <strong>C17</strong>: la salida de los <code>curl</code> de las pruebas 12 y 14.</p>
+<p><em>Justifica:</em></p>
+<ul>
+<li>Las pruebas 4, 8 y 14 fallan. ¿Por qué cada una?</li>
+<li>En la prueba 11, ¿qué código de estado devuelve la redirección? ¿Qué diferencia hay entre un 301 y un 302? ¿Cuál te parece más adecuado aquí?</li>
+<li>¿Por qué las acciones que modifican datos (prueba 12) van por POST y nunca por un enlace GET?</li>
+</ul>
+<p><strong>6.4. El orden importa.</strong> 📸 <strong>C18</strong></p>
+<p>Cambia <strong>temporalmente</strong> el comodín de la ruta <code>lab.ficha</code> de <code>(:num)</code> a <code>(:segment)</code> y colócala <strong>antes</strong> de la ruta <code>laboratorio/nuevo</code>. Abre <code>/laboratorio/nuevo</code> y captura el resultado. Después déjalo como estaba.</p>
+<p><em>Justifica:</em> ¿qué ha pasado y por qué? ¿Qué dos soluciones hay?</p>
+<p><strong>6.5. Rutas con nombre.</strong> 📸 <strong>C19</strong></p>
+<p>Abre <code>/laboratorio/enlaces</code> y comprueba que los tres enlaces funcionan. Ahora cambia <strong>solo en <code>Routes.php</code></strong> la URL de la ficha de <code>laboratorio/(:num)</code> a <code>laboratorio/ficha/(:num)</code>, sin tocar el controlador. Recarga <code>/laboratorio/enlaces</code> y captúrala.</p>
+<p><em>Justifica:</em> ¿qué ventaja tienen las rutas con nombre? ¿Qué habría pasado si hubieras escrito los enlaces a mano en el controlador?</p>
+<p><strong>6.6. Enrutado automático.</strong></p>
+<p>Abre <code>app/Config/Routing.php</code> y busca la propiedad <code>$autoRoute</code>.</p>
+<p><em>Justifica:</em> ¿qué valor tiene? Si lo activaras, ¿qué riesgo tendría tu controlador <code>Laboratorio</code>?</p>
+<p>Haz <em>commit</em>: <code>UT5-P01: rutas del laboratorio</code>, <code>git push</code> y, para terminar, captura <code>git log --oneline</code>. 📸 <strong>C20</strong></p>
+<hr />
+<h2 id="entregables">ENTREGABLES</h2>
+<ol>
+<li><strong>Repositorio <code>proyecto-NRE</code></strong> en GitHub, privado y con el profesor invitado, con:<ul>
+<li>El proyecto CodeIgniter con todo lo pedido: <code>.env</code> <strong>no</strong> subido, <code>README.md</code>, <code>app/Config/Proyecto.php</code>, controladores <code>Info</code>, <code>Laboratorio</code>, <code>Admin\Panel</code> y <code>Admin\Usuarios</code>, y <code>Routes.php</code> completo.</li>
+<li>Al menos <strong>cinco <em>commits</em></strong> con los mensajes indicados (uno por parte, como mínimo).</li>
+</ul>
+</li>
+<li><strong>Memoria</strong> <code>ut05p01-NRE.pdf</code> con:<ul>
+<li>Portada: nombre, NRE, grupo y <strong>enlace al repositorio</strong>.</li>
+<li>Las respuestas de la parte 1 y la tabla del paso 3.2.</li>
+<li>Las capturas <strong>C01 a C20</strong>, cada una con su justificación.</li>
+<li>La tabla de pruebas del paso 6.3 completa.</li>
+</ul>
+</li>
+<li><strong>Libreta:</strong> las tareas 📓 de esta práctica. Se revisa en clase; <strong>no</strong> se sube a Moodle.</li>
+</ol>
+<h2 id="entrega-en-moodle">ENTREGA EN MOODLE</h2>
+<p>En <strong>aulavirtual.murciaeduca.es</strong>, tarea <strong>UT5 · P01 · Tu proyecto CodeIgniter 4</strong>:</p>
+<ul>
+<li>Sube el fichero <code>ut05p01-NRE.pdf</code>.</li>
+<li>En el texto en línea de la entrega, pega el <strong>enlace a tu repositorio</strong> <code>proyecto-NRE</code>.</li>
+<li>Plazo: el que indica la tarea en Moodle. Lo que no esté en GitHub en esa fecha no se corrige.</li>
+</ul>
+<hr />
+<h2 id="rubrica">RÚBRICA</h2>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>RA – CE</th>
+<th style="text-align: center;">Puntos</th>
+<th>Excelente (100 %)</th>
+<th>Adecuado (50 %)</th>
+<th>Insuficiente (0 %)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frameworks</strong> (parte 1)</td>
+<td>RA8 – CE c)</td>
+<td style="text-align: center;">0,5</td>
+<td>Respuestas correctas, razonadas y con ejemplos propios.</td>
+<td>Correctas pero genéricas o copiadas de los apuntes.</td>
+<td>Incorrectas o sin hacer.</td>
+</tr>
+<tr>
+<td><strong>Instalación</strong> (parte 2)</td>
+<td>RA5 – CE b) · RA8 – CE g)</td>
+<td style="text-align: center;">1,5</td>
+<td>Proyecto creado y servido desde <code>public/</code>; prueba de seguridad bien explicada; primer <em>commit</em> sin <code>vendor/</code>.</td>
+<td>Funciona, pero alguna justificación es incorrecta o falta una captura.</td>
+<td>No funciona, o se sirve desde la raíz del proyecto, o se ha subido <code>vendor/</code>.</td>
+</tr>
+<tr>
+<td><strong>Estructura</strong> (parte 3)</td>
+<td>RA5 – CE b)</td>
+<td style="text-align: center;">0,75</td>
+<td>Tabla completa y correcta; justificaciones claras.</td>
+<td>Uno o dos errores en la tabla.</td>
+<td>Tabla incompleta o con errores graves.</td>
+</tr>
+<tr>
+<td><strong>Configuración</strong> (parte 4)</td>
+<td>RA5 – CE e)</td>
+<td style="text-align: center;">2,25</td>
+<td><code>.env</code> correcto y fuera de Git; entornos comparados y explicados; <code>Proyecto</code> con sustitución desde <code>.env</code>; castellano activo; página <code>/info</code> completa.</td>
+<td>Falta algún elemento o alguna justificación es confusa.</td>
+<td><code>.env</code> subido a Git, o la configuración no funciona.</td>
+</tr>
+<tr>
+<td><strong>Spark, Git y depuración</strong> (parte 5)</td>
+<td>RA5 – CE b), e) · RA8 – CE g)</td>
+<td style="text-align: center;">2</td>
+<td><code>README.md</code> válido (el clon funciona); barra de depuración, volcados y registro usados y explicados.</td>
+<td>El clon necesita pasos que no están en el <code>README.md</code>, o falta alguna captura.</td>
+<td>Sin <code>README.md</code> o sin prueba de clonado.</td>
+</tr>
+<tr>
+<td><strong>Rutas</strong> (parte 6)</td>
+<td>RA5 – CE b) · RA8 – CE d), g)</td>
+<td style="text-align: center;">2,5</td>
+<td>Todas las rutas del paso 6.2 correctas (grupo, redirección y 404 incluidos); batería de pruebas completa y bien explicada; orden y rutas con nombre justificados.</td>
+<td>Funcionan la mayoría de las rutas; algún fallo en la batería o en las justificaciones.</td>
+<td>Menos de la mitad de las rutas funcionan.</td>
+</tr>
+<tr>
+<td><strong>Memoria y Git</strong></td>
+<td>—</td>
+<td style="text-align: center;">0,5</td>
+<td>Capturas propias, legibles y numeradas; justificaciones con tus palabras; <em>commits</em> con mensajes claros.</td>
+<td>Alguna captura ilegible o sin el <code>proyecto-NRE</code> visible; justificaciones que repiten la captura.</td>
+<td>Capturas ajenas o justificaciones copiadas.</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td style="text-align: center;"><strong>10</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Justificaciones</p>
+<p>Una captura sin justificación vale la mitad. Una justificación que no sabes explicar en clase no cuenta.</p>
+</div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Construído con <a href="https://properdocs.org/">ProperDocs</a> usando un <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> provisto por <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versiones">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+      <script src="../../../js/copy-button.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
