@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://joaquinalbares.github.io/DWES/ut05-mvc-frameworks/practicas/ut05p01-proyecto-codeigniter/" />
       <link rel="shortcut icon" href="../../../img/favicon.ico" />
-    <title>UT5 · P01 · Tu proyecto CodeIgniter 4: instalación, configuración y rutas - Desarrollo Web en Entorno Servidor 2026/27</title>
+    <title>Instalacion de Codeigniter - Desarrollo Web en Entorno Servidor 2026/27</title>
     <link rel="stylesheet" href="../../../css/theme.css" />
     <link rel="stylesheet" href="../../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -13,7 +13,7 @@
     
       <script>
         // Current page data
-        var properdocs_page_name = "UT5 \u00b7 P01 \u00b7 Tu proyecto CodeIgniter 4: instalaci\u00f3n, configuraci\u00f3n y rutas";
+        var properdocs_page_name = "Instalacion de Codeigniter";
         var properdocs_page_input_path = "ut05-mvc-frameworks/practicas/ut05p01-proyecto-codeigniter.md";
         var properdocs_page_url = "/DWES/ut05-mvc-frameworks/practicas/ut05p01-proyecto-codeigniter/";
       </script>
@@ -112,7 +112,7 @@
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</span></p>
-              <ul>
+              <ul class="current">
                   <li class="toctree-l1"><a class="reference internal" >Teoría</a>
     <ul>
                 <li class="toctree-l2"><a class="reference internal" href="../../teoria/">Presentación</a>
@@ -129,9 +129,41 @@
                 </li>
     </ul>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" >Prácticas</a>
-    <ul>
-                <li class="toctree-l2"><a class="" href="/ut05-mvc-frameworks/practicas/ut05p01-proyecto-codeigniter.md">Instalacion de Codeigniter</a>
+                  <li class="toctree-l1 current"><a class="reference internal current" >Prácticas</a>
+    <ul class="current">
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">Instalacion de Codeigniter</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#objetivos">OBJETIVOS</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#requisitos">REQUISITOS</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#antes-de-empezar-tu-repositorio-proyecto-nre">ANTES DE EMPEZAR: TU REPOSITORIO proyecto-NRE</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#como-documentar-la-practica-la-memoria">CÓMO DOCUMENTAR LA PRÁCTICA: LA MEMORIA</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#enunciado">ENUNCIADO</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#parte-1-frameworks-del-servidor-apartado-6-15-min">PARTE 1 · FRAMEWORKS DEL SERVIDOR (apartado 6) · 15 min</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#parte-2-instalacion-apartado-7-45-min">PARTE 2 · INSTALACIÓN (apartado 7) · 45 min</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#parte-3-estructura-del-proyecto-apartado-8-20-min">PARTE 3 · ESTRUCTURA DEL PROYECTO (apartado 8) · 20 min</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#parte-4-configuracion-apartado-9-1-h-15-min">PARTE 4 · CONFIGURACIÓN (apartado 9) · 1 h 15 min</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#parte-5-spark-git-y-depuracion-apartado-10-1-h-15-min">PARTE 5 · SPARK, GIT Y DEPURACIÓN (apartado 10) · 1 h 15 min</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#parte-6-rutas-apartado-11-1-h-45-min">PARTE 6 · RUTAS (apartado 11) · 1 h 45 min</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#entregables">ENTREGABLES</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#entrega-en-moodle">ENTREGA EN MOODLE</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#rubrica">RÚBRICA</a>
+    </li>
+    </ul>
                 </li>
     </ul>
                   </li>
@@ -150,7 +182,9 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href="../../.." class="icon icon-home" aria-label="Documentos"></a></li>
-      <li class="breadcrumb-item active">UT5 · P01 · Tu proyecto CodeIgniter 4: instalación, configuración y rutas</li>
+          <li class="breadcrumb-item">UT5 · PATRÓN MVC Y FRAMEWORKS SERVIDOR</li>
+          <li class="breadcrumb-item">Prácticas</li>
+      <li class="breadcrumb-item active">Instalacion de Codeigniter</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -837,6 +871,9 @@ curl<span class="w"> </span>-I<span class="w"> </span>http://proyecto-NRE.test/p
               
             </div>
           </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navegación de pie de página">
+        <a href="../../teoria/05-vistas/" class="btn btn-neutral float-left" title="13 · Vistas"><span class="icon icon-circle-arrow-left"></span> Anterior</a>
+    </div>
 
   <hr/>
 
@@ -857,6 +894,8 @@ curl<span class="w"> </span>-I<span class="w"> </span>http://proyecto-NRE.test/p
   <div class="rst-versions" role="note" aria-label="Versiones">
   <span class="rst-current-version" data-toggle="rst-current-version">
     
+    
+      <span><a href="../../teoria/05-vistas/" style="color: #fcfcfc">&laquo; Anterior</a></span>
     
     
   </span>
